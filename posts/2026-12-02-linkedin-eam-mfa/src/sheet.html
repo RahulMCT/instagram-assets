@@ -1,0 +1,236 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>/* Octave Attune EAM LinkedIn cheat-sheet theme
+   Colours from octave.com CSS tokens (--oct-*), Nov 2026.
+   Fonts: Inter / Geist Mono stand in for proprietary Octave Sans / Display.
+   Do NOT embed the Octave logo (trademark). */
+
+@font-face{font-family:'Inter';src:url('file:///usr/share/fonts/truetype/sand-box/google/Inter/Inter-VariableFont_opsz,wght.ttf');font-weight:100 900;font-style:normal}
+@font-face{font-family:'Geist Mono';src:url('file:///usr/share/fonts/truetype/sand-box/google/Geist Mono/GeistMono-VariableFont_wght.ttf');font-weight:100 900;font-style:normal}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1350px;overflow:hidden}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  background:#1a1a1f;
+  color:#e7ebf2;
+  position:relative;
+}
+/* subtle orbit / wireframe feel — no logo */
+body::before{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 80% 50% at 110% -10%, rgba(0,0,255,.18), transparent 55%),
+    radial-gradient(ellipse 60% 40% at -15% 110%, rgba(244,102,0,.14), transparent 50%),
+    radial-gradient(ellipse 50% 35% at 90% 90%, rgba(255,0,199,.10), transparent 55%);
+}
+body::after{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.35;
+  background:
+    repeating-linear-gradient(115deg, transparent 0 46px, rgba(178,183,196,.04) 46px 47px);
+}
+
+.frame{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;padding:18px 24px 14px}
+.accent-bar{
+  height:4px;border-radius:2px;margin-bottom:10px;flex:0 0 auto;
+  background:linear-gradient(90deg,#0000ff 0%,#03ffff 22%,#f46600 48%,#ff00c7 74%,#9933ff 100%);
+}
+
+.header{flex:0 0 auto;margin-bottom:8px}
+.eyebrow{
+  display:flex;align-items:center;gap:10px;margin-bottom:6px;
+  font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#b2b7c4;font-weight:600;
+}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:#03ffff;box-shadow:0 0 8px #03ffff}
+.product{
+  font-size:14px;color:#6f7480;font-weight:500;letter-spacing:.02em;margin-bottom:8px;
+}
+.title{
+  font-size:32px;font-weight:700;color:#fff;letter-spacing:-.02em;line-height:1.15;
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.title .badge{
+  font-size:12px;font-weight:700;letter-spacing:.14em;
+  background:linear-gradient(90deg,#0000ff,#03ffff);
+  color:#fff;padding:5px 10px;border-radius:999px;text-transform:uppercase;
+}
+.tagline{font-size:15px;color:#b2b7c4;margin-top:6px;line-height:1.35;font-weight:450}
+
+.grid{
+  flex:1 1 auto;min-height:0;
+  display:grid;grid-template-columns:1fr 1fr;gap:9px;align-content:stretch;
+}
+.box{
+  background:rgba(62,64,71,.55);
+  border:1px solid rgba(178,183,196,.18);
+  border-radius:10px;
+  padding:9px 11px;
+  position:relative;
+  overflow:hidden;
+  backdrop-filter:blur(2px);
+}
+.box::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--accent,#03ffff);
+}
+.box h2{
+  font-size:17px;font-weight:700;color:var(--accent,#03ffff);
+  margin-bottom:5px;line-height:1.2;letter-spacing:-.01em;
+}
+.box p,.box li{font-size:14.2px;line-height:1.30;color:#e7ebf2;font-weight:450}
+.box ul{list-style:none;padding:0}
+.box li{padding-left:14px;position:relative;margin-bottom:3px}
+.box li:before{
+  content:'';position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:1px;
+  background:var(--accent,#03ffff);opacity:.85;
+}
+.box b,.box strong{color:#fff;font-weight:650}
+
+/* accent cycle for numbered sections */
+.c1{--accent:#03ffff}.c2{--accent:#f46600}.c3{--accent:#7890ee}
+.c4{--accent:#4fff00}.c5{--accent:#ff00c7}.c6{--accent:#fff500}
+.c7{--accent:#03ffff}.c8{--accent:#9933ff}.c9{--accent:#f46600}.c10{--accent:#1e88e5}
+
+.code{
+  font-family:'Geist Mono',ui-monospace,monospace;
+  font-size:12.5px;line-height:1.4;color:#e7ebf2;
+  background:rgba(26,26,31,.75);
+  border:1px dashed rgba(178,183,196,.28);
+  border-radius:6px;padding:6px 8px;margin:4px 0 6px;
+  white-space:pre-wrap;word-break:break-word;
+}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.tbl th,.tbl td{
+  border:1px solid rgba(178,183,196,.22);
+  padding:3px 6px;text-align:left;color:#e7ebf2;
+}
+.tbl th{
+  background:rgba(0,0,255,.22);color:#fff;font-weight:650;
+}
+.flow{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:4px;row-gap:6px}
+.pill{
+  background:rgba(0,0,255,.18);
+  border:1px solid rgba(3,255,255,.35);
+  border-radius:6px;padding:4px 8px;
+  font-size:12.5px;color:#03ffff;font-weight:650;
+}
+.arr{color:#f46600;font-size:14px;font-weight:700}
+
+.bottom{
+  grid-column:1/-1;
+  display:grid;grid-template-columns:1.15fr 1.05fr .9fr;gap:10px;
+}
+.bottom .box{min-height:0}
+.iq h2{color:#f46600}
+.iq{--accent:#f46600}
+.iq ol{padding-left:18px;font-size:13.5px;line-height:1.35;color:#e7ebf2}
+.iq li{margin-bottom:3px;padding-left:0}
+.iq li:before{content:none;display:none}
+.kp{--accent:#4fff00}
+.kp h2{color:#4fff00}
+.flowbox{--accent:#03ffff}
+.flowbox h2{color:#03ffff}
+
+.footer{
+  flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;
+  margin-top:8px;padding-top:7px;
+  border-top:1px solid rgba(178,183,196,.16);
+  font-size:12px;color:#6f7480;
+}
+.footer .handle{font-family:'Geist Mono',monospace;color:#b2b7c4;font-size:13px}
+.footer .note{letter-spacing:.04em}
+</style></head>
+<body>
+<div class="frame">
+  <div class="accent-bar"></div>
+  <div class="header">
+  <div class="eyebrow"><span class="dot"></span>Asset Performance · Attune EAM</div>
+  <div class="product">Octave Attune EAM (formerly HxGN EAM)</div>
+  <div class="title">Multi-Factor Authentication (MFA) <span class="badge">Cheat sheet</span></div>
+  <div class="tagline">Add a second login factor with your own Java driver class: MULTIFAC + MFACLASS.</div>
+</div>
+<div class="grid">
+<style>.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.box li{font-size:15.2px;line-height:1.36}.iq ol{font-size:14.5px}.code{font-size:12.6px;line-height:1.4;white-space:pre}.tbl{font-size:13.5px}</style>
+<div class="box c1"><h2>1. What MFA is</h2><ul>
+<li>Login needs <b>2 or more</b> of 3 factors</li>
+<li><b>Knowledge</b>: something only the user knows (password)</li>
+<li><b>Possession</b>: something the user has (mobile phone, government PIV card)</li>
+<li><b>Inherence</b>: something the user is (fingerprint)</li>
+<li>Only 2 factors = <b>Two Factor Authentication</b> (TFA / 2FA)</li>
+</ul></div>
+<div class="box c2"><h2>2. Why EAM added it</h2><ul>
+<li>Before <b>11.0</b>: one factor only, the password</li>
+<li>Password checked against the <b>EAM database, LDAP</b> or <b>ADFS (SSO)</b></li>
+<li><b>FISMA</b> (federal info security) requires MFA for federal systems</li>
+<li>The extra factor is the <b>customer's choice</b>: time-based one-time password, PIV card, etc.</li>
+</ul></div>
+<div class="box c3"><h2>3. Runtime behaviour</h2><ul>
+<li>MFA ON → login page shows an <b>Authentication Code</b> field</li>
+<li>Next to the usual <b>User Name</b> + <b>Password</b> fields</li>
+<li>User + password checked as usual</li>
+<li>Code checked <b>together with tenant + user name</b> by the customer implementation</li>
+</ul></div>
+<div class="box c4"><h2>4. Install parameters</h2>
+<table class="tbl"><tr><th>Parameter</th><th>Value</th></tr>
+<tr><td><b>MULTIFAC</b></td><td>ON = MFA enabled (default OFF)</td></tr>
+<tr><td><b>MFACLASS</b></td><td>full package name of the driver class</td></tr></table>
+<ul><li>MFA <b>cannot be ON with SSO</b>: both ON = configuration error</li></ul></div>
+<div class="box c5"><h2>5. Build the driver (Java)</h2><ul>
+<li>Customer writes the extra-factor check in <b>Java</b></li>
+<li>At least one <b>driver class</b>, called by the EAM runtime authentication module</li>
+<li>Driver + helper class package names must be <b>unique</b></li>
+<li>Package into a <b>uniquely named JAR</b></li>
+<li>May call an <b>external app</b> at runtime</li>
+<li>Compile with <b>mp_subsystem.jar</b> on the classpath</li>
+</ul></div>
+<div class="box c6"><h2>6. The interface (illustrative)</h2>
+<div class="code">// implements com.dstm.mp.businessprocess
+//   .base.logon.handlers.MfaAuthentication
+public boolean authenticate(
+    com.dstm.mp.businessprocess.LoginRequest request) {
+  String user   = request.getUserId();     // R5USERS.USR_CODE
+  String tenant = request.getTenantId();
+  String code   = request.getMfaPassword();
+  return verify(tenant, user, code); // your check
+}</div></div>
+<div class="box c7"><h2>7. Return rules</h2><ul>
+<li><b>true</b> → extra factor passed</li>
+<li><b>false</b> → authentication fails</li>
+<li><b>Any exception</b> thrown = failure</li>
+<li>Single method: <b>boolean authenticate(LoginRequest)</b></li>
+<li>Runtime passes 3 values: <b>user name, tenant ID, auth code</b></li>
+</ul></div>
+<div class="box c8"><h2>8. Deploy the JAR</h2>
+<table class="tbl"><tr><th>Server</th><th>Drop JAR in</th><th>Then</th></tr>
+<tr><td><b>JBoss</b></td><td>jboss/shared/lib</td><td>restart only when the implementation changes later</td></tr>
+<tr><td><b>WebLogic</b></td><td>depconfig/skeletons/ mp_subsystem.ear</td><td>redeploy required</td></tr></table>
+<ul><li>Get mp_subsystem.jar from the same place you drop your JAR</li></ul></div>
+<div class="bottom">
+<div class="box flowbox"><h2>Flow</h2>
+<div class="flow">
+<span class="pill">Login page</span><span class="arr">→</span>
+<span class="pill">User + Password</span><span class="arr">→</span>
+<span class="pill">Auth Code</span><span class="arr">→</span>
+<span class="pill">MFACLASS driver</span><span class="arr">→</span>
+<span class="pill">authenticate()</span><span class="arr">→</span>
+<span class="pill">true = in</span>
+</div></div>
+<div class="box iq"><h2>Consultant tips</h2>
+<ol>
+<li>Decide SSO or MFA: not both</li>
+<li>Catch external-call errors and return false</li>
+<li>Keep package + JAR names unique</li>
+</ol></div>
+<div class="box kp"><h2>Key points</h2>
+<ul>
+<li>MULTIFAC = ON</li>
+<li>MFACLASS = driver class</li>
+<li>Exception = failure</li>
+</ul></div>
+</div>
+</div>
+  <div class="footer">
+    <span class="note">Not affiliated with Octave · educational summary</span>
+    <span class="handle">Rahul Kumar</span>
+  </div>
+</div>
+</body></html>
