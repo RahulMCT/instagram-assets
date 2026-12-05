@@ -1,0 +1,259 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>/* Octave Attune EAM LinkedIn cheat-sheet theme
+   Colours from octave.com CSS tokens (--oct-*), Nov 2026.
+   Fonts: Inter / Geist Mono stand in for proprietary Octave Sans / Display.
+   Do NOT embed the Octave logo (trademark). */
+
+@font-face{font-family:'Inter';src:url('file:///usr/share/fonts/truetype/sand-box/google/Inter/Inter-VariableFont_opsz,wght.ttf');font-weight:100 900;font-style:normal}
+@font-face{font-family:'Geist Mono';src:url('file:///usr/share/fonts/truetype/sand-box/google/Geist Mono/GeistMono-VariableFont_wght.ttf');font-weight:100 900;font-style:normal}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1620px;overflow:hidden}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  background:#1a1a1f;
+  color:#e7ebf2;
+  position:relative;
+}
+/* subtle orbit / wireframe feel — no logo */
+body::before{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 80% 50% at 110% -10%, rgba(0,0,255,.18), transparent 55%),
+    radial-gradient(ellipse 60% 40% at -15% 110%, rgba(244,102,0,.14), transparent 50%),
+    radial-gradient(ellipse 50% 35% at 90% 90%, rgba(255,0,199,.10), transparent 55%);
+}
+body::after{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.35;
+  background:
+    repeating-linear-gradient(115deg, transparent 0 46px, rgba(178,183,196,.04) 46px 47px);
+}
+
+.frame{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;padding:18px 24px 14px}
+.accent-bar{
+  height:4px;border-radius:2px;margin-bottom:10px;flex:0 0 auto;
+  background:linear-gradient(90deg,#0000ff 0%,#03ffff 22%,#f46600 48%,#ff00c7 74%,#9933ff 100%);
+}
+
+.header{flex:0 0 auto;margin-bottom:8px}
+.eyebrow{
+  display:flex;align-items:center;gap:10px;margin-bottom:6px;
+  font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#b2b7c4;font-weight:600;
+}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:#03ffff;box-shadow:0 0 8px #03ffff}
+.product{
+  font-size:14px;color:#6f7480;font-weight:500;letter-spacing:.02em;margin-bottom:8px;
+}
+.title{
+  font-size:32px;font-weight:700;color:#fff;letter-spacing:-.02em;line-height:1.15;
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.title .badge{
+  font-size:12px;font-weight:700;letter-spacing:.14em;
+  background:linear-gradient(90deg,#0000ff,#03ffff);
+  color:#fff;padding:5px 10px;border-radius:999px;text-transform:uppercase;
+}
+.tagline{font-size:15px;color:#b2b7c4;margin-top:6px;line-height:1.35;font-weight:450}
+
+.grid{
+  flex:1 1 auto;min-height:0;
+  display:grid;grid-template-columns:1fr 1fr;gap:9px;align-content:stretch;
+}
+.box{
+  background:rgba(62,64,71,.55);
+  border:1px solid rgba(178,183,196,.18);
+  border-radius:10px;
+  padding:9px 11px;
+  position:relative;
+  overflow:hidden;
+  backdrop-filter:blur(2px);
+}
+.box::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--accent,#03ffff);
+}
+.box h2{
+  font-size:17px;font-weight:700;color:var(--accent,#03ffff);
+  margin-bottom:5px;line-height:1.2;letter-spacing:-.01em;
+}
+.box p,.box li{font-size:14.2px;line-height:1.30;color:#e7ebf2;font-weight:450}
+.box ul{list-style:none;padding:0}
+.box li{padding-left:14px;position:relative;margin-bottom:3px}
+.box li:before{
+  content:'';position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:1px;
+  background:var(--accent,#03ffff);opacity:.85;
+}
+.box b,.box strong{color:#fff;font-weight:650}
+
+/* accent cycle for numbered sections */
+.c1{--accent:#03ffff}.c2{--accent:#f46600}.c3{--accent:#7890ee}
+.c4{--accent:#4fff00}.c5{--accent:#ff00c7}.c6{--accent:#fff500}
+.c7{--accent:#03ffff}.c8{--accent:#9933ff}.c9{--accent:#f46600}.c10{--accent:#1e88e5}
+
+.code{
+  font-family:'Geist Mono',ui-monospace,monospace;
+  font-size:12.5px;line-height:1.4;color:#e7ebf2;
+  background:rgba(26,26,31,.75);
+  border:1px dashed rgba(178,183,196,.28);
+  border-radius:6px;padding:6px 8px;margin:4px 0 6px;
+  white-space:pre-wrap;word-break:break-word;
+}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.tbl th,.tbl td{
+  border:1px solid rgba(178,183,196,.22);
+  padding:3px 6px;text-align:left;color:#e7ebf2;
+}
+.tbl th{
+  background:rgba(0,0,255,.22);color:#fff;font-weight:650;
+}
+.flow{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:4px;row-gap:6px}
+.pill{
+  background:rgba(0,0,255,.18);
+  border:1px solid rgba(3,255,255,.35);
+  border-radius:6px;padding:4px 8px;
+  font-size:12.5px;color:#03ffff;font-weight:650;
+}
+.arr{color:#f46600;font-size:14px;font-weight:700}
+
+.bottom{
+  grid-column:1/-1;
+  display:grid;grid-template-columns:1.15fr 1.05fr .9fr;gap:10px;
+}
+.bottom .box{min-height:0}
+.iq h2{color:#f46600}
+.iq{--accent:#f46600}
+.iq ol{padding-left:18px;font-size:13.5px;line-height:1.35;color:#e7ebf2}
+.iq li{margin-bottom:3px;padding-left:0}
+.iq li:before{content:none;display:none}
+.kp{--accent:#4fff00}
+.kp h2{color:#4fff00}
+.flowbox{--accent:#03ffff}
+.flowbox h2{color:#03ffff}
+
+.footer{
+  flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;
+  margin-top:8px;padding-top:7px;
+  border-top:1px solid rgba(178,183,196,.16);
+  font-size:12px;color:#6f7480;
+}
+.footer .handle{font-family:'Geist Mono',monospace;color:#b2b7c4;font-size:13px}
+.footer .note{letter-spacing:.04em}
+</style></head>
+<body>
+<div class="frame">
+  <div class="accent-bar"></div>
+  <div class="header">
+  <div class="eyebrow"><span class="dot"></span>Asset Performance · Attune EAM</div>
+  <div class="product">Octave Attune EAM (formerly HxGN EAM)</div>
+  <div class="title">Checklists on Mobile <span class="badge">Cheat sheet</span></div>
+  <div class="tagline">Item types, sign-offs, follow-ups and the org options behind paperless inspections.</div>
+</div>
+<div class="grid">
+<style>.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.box li{font-size:14.6px;line-height:1.33}.iq ol{font-size:14px}.tbl{font-size:12.8px}.code{font-size:12.2px;line-height:1.38;white-space:pre}</style>
+<div class="box c1"><h2>1. Why mobile checklists</h2><ul>
+<li>PM inspections need <b>proof</b> each step was done + what was measured</li>
+<li>Task Plan instructions = free text: can't show a step is complete</li>
+<li>Splitting Task Plans = too many activities per WO</li>
+<li>Checklist = Task Plan broken into <b>items</b>, each with its own result</li>
+<li>Also: follow-up WOs / deferred maint., <b>nonconformities</b>, meter readings + inspection results</li>
+</ul></div>
+<div class="box c2"><h2>2. Setup &amp; where it runs</h2><ul>
+<li>Defined on the <b>Task Plans</b> screen (subset of Task Plan / Job Plan)</li>
+<li>Created by picking a Task Plan with an <b>Active Checklist</b></li>
+</ul>
+<table class="tbl"><tr><th>Mobile: supported</th><th>Not on mobile</th></tr>
+<tr><td>Work Order → Activities</td><td>Case Management</td></tr>
+<tr><td>Work Order Checklist screen</td><td>Nonconformities</td></tr>
+<tr><td>Operator Checklist</td><td>Permit to Work (LOTO)</td></tr></table></div>
+<div class="box c3"><h2>3. Checklist popup layout</h2><ul>
+<li><b>Group lines</b>: by Group Label, alphabetical by code (System Codes)</li>
+<li>Blank group line = items without a Group Label</li>
+<li><b>Summary lines</b>: description + result (value, Completed, Yes/No…)</li>
+<li>Order: Route Sequence → Linear Location → Equipment → Inspection Point → Sequence → Occurrence</li>
+<li>Expand a summary line → <b>details</b> for entry</li>
+</ul></div>
+<div class="box c4"><h2>4. Item types → input</h2>
+<table class="tbl"><tr><th>Type</th><th>Mobile input</th></tr>
+<tr><td>Checklist Item</td><td>Completed button</td></tr>
+<tr><td>Question (Yes/No)</td><td>Yes / No</td></tr>
+<tr><td>Qualitative</td><td>Findings lookup</td></tr>
+<tr><td>Quantitative / Meter Reading</td><td>Value field</td></tr>
+<tr><td>Inspection</td><td>Value + Findings</td></tr>
+<tr><td>OK/Repair Needed · Good/Poor</td><td>2 buttons</td></tr>
+<tr><td>OK/Adjusted (+ Measurement)</td><td>OK / Adjusted (+ Value)</td></tr>
+<tr><td>Nonconformity Check (+ Meas.)</td><td>OK / Severity (+ Value)</td></tr>
+<tr><td>Date · Date/Time · Free Text</td><td>Date, Date/Time, Text</td></tr></table></div>
+<div class="box c5"><h2>5. On every item</h2><ul>
+<li><b>Note</b>: free text + pre-configured notes (type-ahead on tablets, lookup on phones)</li>
+<li><b>Paperclip</b>: photo, video or voice memo</li>
+<li><b>Clear</b>: wipes entered data, <b>not</b> documents</li>
+<li><b>Information</b>: equipment, follow-up WO, reference data</li>
+<li>Value may show as <b>sliders</b>: 1/16 or 1/32 (imperial), 1/10 (metric)</li>
+<li>NC Measurement auto-picks OK/severity from tolerances (override allowed)</li>
+</ul></div>
+<div class="box c6"><h2>6. Optional by config</h2><ul>
+<li><b>Not Applicable</b> (clears the line), <b>Direction</b> (Up/Down, Left/Right…)</li>
+<li><b>Follow-up</b>, <b>Final Occurrence</b>, <b>Nonconformity Type</b></li>
+<li>Linear From/To Point + Ref. Description + Geographical Ref.</li>
+<li>View Comment; icons: Regulatory / Required / Warning, Color</li>
+<li>Protected lines: <b>calculated</b> (e.g. 5 × 10 → 50) or another <b>responsibility</b></li>
+</ul></div>
+<div class="box c7"><h2>7. Work Order Checklist screen</h2><ul>
+<li>Lists WO activities with a checklist; filter by Equipment Class, Task Plan Class, Level 1/2/3/3A/4</li>
+<li>Map by equipment <b>X/Y</b>: grey circle = no checklist · <b>orange pin</b> = Performed By pending · <b>blue pin</b> = signed</li>
+</ul>
+<table class="tbl"><tr><th>Install param</th><th>WO status shown</th></tr>
+<tr><td><b>CLPBWOST</b></td><td>after Performed By signed</td></tr>
+<tr><td><b>CLRBWOST</b></td><td>after Reviewed By signed</td></tr>
+<tr><td><b>CLRRWOST</b></td><td>after Performed By rejected</td></tr></table>
+<ul><li>Any blank → actual WO status shows</li></ul></div>
+<div class="box c8"><h2>8. Checklist Approval panel</h2><ul>
+<li><b>Performed By</b>: Sign → password → name + date/time</li>
+<li><b>Performed By 2</b>: only for a <b>joint</b> task plan (2 responsibilities)</li>
+<li>Labels can show the responsibility (Electrician, Supervisor…)</li>
+<li><b>Reviewed By</b>: Sign to accept, or <b>Reject</b> + reason → chosen Performed By signatures wiped</li>
+<li><b>Create Follow-up WO</b> or <b>Create Deferred Maintenance</b> (never both)</li>
+</ul></div>
+<div class="box c9"><h2>9. Organization options</h2>
+<table class="tbl"><tr><th>Option (WO / Operator)</th><th>Effect</th></tr>
+<tr><td><b>CHCKLCPB</b></td><td>ON: required items done/N/A before Performed By + red incomplete marker</td></tr>
+<tr><td><b>CHCKLFUP / OPCKLFUP</b></td><td>ON: auto follow-ups on Reviewed By</td></tr>
+<tr><td><b>CHCKLREG / OPCKLREG</b></td><td>Regulatory repairs: N = resolution needed · P = blank + follow-up · OFF</td></tr>
+<tr><td><b>WOCLFLUP / OCCLFLUP</b></td><td>Close WO with follow-up missing: YES / WARNING / NO</td></tr>
+<tr><td><b>WOFUTYPE / OCFUTYPE</b></td><td>DM = deferred maint. · WO = work order</td></tr></table></div>
+<div class="box c10"><h2>10. Filters &amp; old popup</h2><ul>
+<li>Filter: <b>All</b> · <b>Required</b> (Yes/Regulatory) · <b>Attention</b> (notes, files, NC type, Repairs Needed) · <b>Responsibility</b></li>
+<li><b>Collapse All</b> → group lines only</li>
+<li>EAM <b>≤ 11.3</b> or <b>Enable Enhanced Planning</b> → old popup</li>
+<li>Old popup: no Good/Poor, OK/Adjusted, NC types, groups, N/A, notes, files, sliders, formulas or <b>responsibility security</b>; signatures sit inside it</li>
+</ul></div>
+<div class="bottom">
+<div class="box flowbox"><h2>Flow</h2>
+<div class="flow">
+<span class="pill">Task Plan + Active Checklist</span><span class="arr">→</span>
+<span class="pill">WO activity</span><span class="arr">→</span>
+<span class="pill">Mobile popup</span><span class="arr">→</span>
+<span class="pill">Performed By</span><span class="arr">→</span>
+<span class="pill">Reviewed By</span><span class="arr">→</span>
+<span class="pill">Follow-up / DM</span>
+</div></div>
+<div class="box iq"><h2>Consultant tips</h2>
+<ol>
+<li>Untick Enhanced Planning for the new popup</li>
+<li>Set the 3 CL*WOST params for clear status</li>
+<li>Use WOCLFLUP so follow-ups aren't lost</li>
+</ol></div>
+<div class="box kp"><h2>Key points</h2>
+<ul>
+<li>15 item types, one input each</li>
+<li>Responsibility locks lines</li>
+<li>Sign, review, reject on device</li>
+</ul></div>
+</div>
+</div>
+  <div class="footer">
+    <span class="note">Not affiliated with Octave · educational summary</span>
+    <span class="handle">Rahul Kumar</span>
+  </div>
+</div>
+</body></html>
