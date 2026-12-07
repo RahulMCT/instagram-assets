@@ -1,0 +1,94 @@
+<style>
+@font-face{font-family:'PJS';src:url('file:///usr/share/fonts/truetype/sand-box/google/Plus Jakarta Sans/PlusJakartaSans-VariableFont_wght.ttf');font-weight:200 800}
+@font-face{font-family:'JBM';src:url('file:///usr/share/fonts/truetype/sand-box/google/JetBrains Mono/JetBrainsMono-VariableFont_wght.ttf');font-weight:100 800}
+body{background:#f7f9fc !important;color:#0f1f3d !important;font-family:'PJS',sans-serif !important}
+body::before{background:radial-gradient(ellipse 70% 40% at 105% -5%, rgba(0,82,255,.10), transparent 60%),radial-gradient(ellipse 60% 35% at -10% 105%, rgba(0,82,255,.07), transparent 60%) !important}
+body::after{display:none}
+.accent-bar{height:6px;background:linear-gradient(90deg,#0b1f4d,#0052ff 55%,#3fa9ff) !important}
+.eyebrow{color:#0052ff !important}.eyebrow .dot{background:#0052ff !important;box-shadow:none !important}
+.product{color:#41506b !important;font-weight:600 !important}
+.title{color:#0b1f4d !important;font-weight:800 !important;font-size:34px !important}
+.title .badge{background:#0052ff !important;color:#fff !important}
+.tagline{color:#2c3a55 !important}
+.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.box{background:#ffffff !important;border:1px solid #d5ddeb !important;border-radius:12px !important;box-shadow:0 2px 6px rgba(11,31,77,.06);padding:9px 12px !important}
+.box::before{left:0;right:0;top:0;bottom:auto !important;width:auto !important;height:4px !important}
+.box h2{color:#0b1f4d !important;font-weight:800 !important;font-size:17px !important;display:flex;gap:8px;align-items:center;margin-top:2px}
+.box h2 .n{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:6px;background:var(--accent);color:#fff;font-size:13px;flex:0 0 auto}
+.box p,.box li{color:#1d2b45 !important;font-size:14.4px !important;line-height:1.34 !important;font-weight:500 !important}
+.box b,.box strong{color:#0b1f4d !important;font-weight:750 !important}
+.c1{--accent:#0052ff}.c2{--accent:#0a84c6}.c3{--accent:#3b4fd8}.c4{--accent:#0a8f6c}.c5{--accent:#d9480f}.c6{--accent:#7048e8}.c7{--accent:#0052ff}.c8{--accent:#0a84c6}
+.code{font-family:'JBM',monospace !important;background:#eef3fb !important;color:#0b1f4d !important;border:1px solid #c9d5ea !important;font-size:12.6px !important;white-space:pre !important}
+.tbl td,.tbl th{border:1px solid #d5ddeb !important;color:#1d2b45 !important;font-size:12.6px}
+.tbl th{background:#0b1f4d !important;color:#fff !important}
+.tbl td code{font-family:'JBM',monospace;font-size:12px;color:#0b3fbf;font-weight:600}
+.pill{background:#e8f0ff !important;border:1px solid #9fbaf5 !important;color:#0b1f4d !important;font-size:12.8px !important}
+.arr{color:#0052ff !important}
+.iq{--accent:#d9480f}.kp{--accent:#0a8f6c}.flowbox{--accent:#0052ff}
+.iq h2,.kp h2,.flowbox h2{color:#0b1f4d !important}
+.iq ol{color:#1d2b45 !important;font-size:13.8px !important}
+.footer{border-top:1px solid #d5ddeb !important;color:#5a6782 !important}
+.footer .handle{color:#0b1f4d !important;font-family:'JBM',monospace !important;font-weight:700}
+</style>
+<div class="box c1"><h2><span class="n">1</span>What it is</h2><ul>
+<li>An action in EAM (insert, update, delete or <b>status change</b> on a table) sends a message to a <b>specific user's mobile device</b></li>
+<li>Delivered through <b>Apple Push Notification (APN)</b> and <b>Google Cloud Messaging (GCM)</b>; the device OS displays it</li>
+<li>Runs alongside the existing <b>E-mail Messenger</b>; same templates, same triggers</li>
+<li>Receivers: <b>Digital Work</b> and <b>Mobile Offline</b> users (12.1 brief); EAM Mobile on iPad, iPhone, Android tablet/phone (11.x brief)</li></ul></div>
+<div class="box c2"><h2><span class="n">2</span>Requirements</h2><ul>
+<li><b>EAM server needs internet</b>: it sends straight to Apple and Google push services</li>
+<li><b>Device needs internet</b> to receive</li>
+<li>11.x brief: EAM + EAM Mobile <b>v11.2+</b> (initial 11.2 needs hotfix <b>EAM-20563</b>); brief prerequisites list EAM 11.3+ and <b>iOS 10.x</b> minimum</li>
+<li><b>Dispatch Feedback Notification</b> is a special push for dispatched Digital Work users. It is <b>not</b> database-triggered (separate brief)</li></ul></div>
+<div class="box c3"><h2><span class="n">3</span>E-mail Templates screen</h2><ul>
+<li>Set recipients, subject and body (subject + body show on the device)</li>
+<li>Tick <b>Push Notification</b>, <b>E-mail</b> or both. One is mandatory: clear one and EAM re-ticks the other</li>
+<li>Recipient lookup follows the boxes. Both ticked → <b>Employee;User ID;User E-mail</b></li>
+<li>Push does <b>not</b> support <b>Include URL</b></li>
+<li>Dispatch Feedback ticked → others cleared, From E-mail + Recipients protected</li></ul></div>
+<div class="box c4"><h2><span class="n">4</span>Recipient substitution (push)</h2>
+<table class="tbl"><tr><th>Table – column</th><th>Field</th></tr>
+<tr><td><code>R5EVENTS.EVT_PERSON</code></td><td>WO Assigned To</td></tr>
+<tr><td><code>R5ACTSCHEDULES.ACS_RESPONSIBLE</code></td><td>WO Schedule Labor – Employee</td></tr>
+<tr><td><code>R5OBJECTS.OBJ_PERSON</code></td><td>Asset/System/Position Assigned To</td></tr>
+<tr><td><code>R5ASSETINVENTORYPARAMS.AIP_PERSON / AIP_USER</code></td><td>Asset Inventory Assigned To / Created By</td></tr>
+<tr><td><code>R5TRANSACTIONS.TRA_AUTH / TRA_PERS</code></td><td>Physical Inventory Approved By / Assigned To</td></tr>
+<tr><td><code>R5OPERATORCHECKLISTS.OCK_*</code></td><td>Operator Checklist Created / Performed / Reviewed By</td></tr>
+<tr><td><code>R5DOCKRECEIPTS.DCK_RECEIVER</code></td><td>PO Receipt Received By</td></tr></table>
+<p style="font-size:12.6px!important;margin-top:4px">No substitution needed? Any table works with fixed recipients.</p></div>
+<div class="box c5"><h2><span class="n">5</span>E-mail Notification Setup</h2><ul>
+<li>Pick the <b>table</b> that fires, map the <b>template</b>, set the trigger</li>
+<li>Trigger = plain <b>Insert / Update / Delete</b> or a <b>status change</b> (e.g. Released → Completed)</li>
+<li>Add parameters/conditions if needed, mark the trigger <b>Active</b></li>
+<li><b>Multiple templates</b> can hang off the same table</li>
+<li>Dispatch Feedback templates can't be linked here</li></ul></div>
+<div class="box c6"><h2><span class="n">6</span>Create Parameters (%n → column)</h2>
+<div class="code">E-mail Template  Recipients: %1
+Notification     Table: R5EVENTS (Work Orders)
+Setup ▸ Actions ▸ Create Parameters
+  Parameter 1  →  Column EVT_CREATEDBY</div><ul>
+<li>The number after <b>%</b> on the template = <b>Parameter</b> number in the popup</li>
+<li>The chosen column should always resolve to a user with a <b>valid e-mail address</b></li></ul></div>
+<div class="box c7"><h2><span class="n">7</span>Further setup &amp; E-mail Viewer</h2><ul>
+<li><b>MAIL job</b> active on Job Setup + install param <b>SMTPSERV</b>: e-mail only (12.1). The 11.x brief also lists the MAIL job (Extended Mail Driver) for push</li>
+<li>Push only: user is flagged as a <b>mobile user</b> (Mobile Offline) or has a <b>Digital Work App</b> value</li>
+<li><b>E-mail Viewer</b> lists every outbound mail/push, with separate <b>sent</b> boxes and <b>error</b> text; purge by date range from Actions</li></ul></div>
+<div class="box c8"><h2><span class="n">8</span>On the device</h2><ul>
+<li>Logging in to the app <b>pairs</b> user + device until the app is uninstalled or <b>another user logs in</b></li>
+<li>Logged in to several EAM apps → <b>one copy per app</b></li>
+<li>Allow notifications for the app. Shows in Notification Center + app icon: <b>Android</b> shows the count, <b>iOS</b> shows 1</li>
+<li>Tap or clear = acknowledged. Tap opens the last screen (logged in) or the login page</li></ul></div>
+<div class="bottom">
+<div class="box flowbox"><h2>Flow</h2><div class="flow">
+<span class="pill">E-mail Template ☑ Push</span><span class="arr">→</span><span class="pill">Notification Setup: table + trigger</span><span class="arr">→</span><span class="pill">Parameters %1 → column</span><span class="arr">→</span><span class="pill">Record change / status</span><span class="arr">→</span><span class="pill">APN / GCM</span><span class="arr">→</span><span class="pill">Device</span><span class="arr">→</span><span class="pill">E-mail Viewer</span></div></div>
+<div class="box iq"><h2>Consultant tips</h2><ol>
+<li>No push? Open <b>E-mail Viewer</b> first and read the push error</li>
+<li>Ask the user to log in again: another login on that device breaks the pairing</li>
+<li>Get firewall egress from the app server to Apple/Google cleared early</li>
+<li>Keep subjects short; that's what the lock screen shows</li></ol></div>
+<div class="box kp"><h2>Key points</h2><ul>
+<li>Same engine as e-mail alerts</li>
+<li>Push recipients = users, not addresses</li>
+<li>Trigger Active or nothing fires</li>
+<li>No Include URL on push</li></ul></div>
+</div><style>.box p,.box li{font-size:15.8px !important;line-height:1.4 !important}.box h2{font-size:19px !important;margin-bottom:7px}.tbl td,.tbl th{font-size:13.6px !important;padding:4px 6px}.tbl td code{font-size:12.8px}.code{font-size:13.6px !important;line-height:1.5 !important}.iq ol{font-size:15px !important;line-height:1.4 !important}.pill{font-size:13.6px !important}.box li{margin-bottom:5px}</style>
