@@ -1,0 +1,259 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>/* Octave Attune EAM LinkedIn cheat-sheet theme
+   Colours from octave.com CSS tokens (--oct-*), Nov 2026.
+   Fonts: Inter / Geist Mono stand in for proprietary Octave Sans / Display.
+   Do NOT embed the Octave logo (trademark). */
+
+@font-face{font-family:'Inter';src:url('file:///usr/share/fonts/truetype/sand-box/google/Inter/Inter-VariableFont_opsz,wght.ttf');font-weight:100 900;font-style:normal}
+@font-face{font-family:'Geist Mono';src:url('file:///usr/share/fonts/truetype/sand-box/google/Geist Mono/GeistMono-VariableFont_wght.ttf');font-weight:100 900;font-style:normal}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1620px;overflow:hidden}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  background:#1a1a1f;
+  color:#e7ebf2;
+  position:relative;
+}
+/* subtle orbit / wireframe feel — no logo */
+body::before{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 80% 50% at 110% -10%, rgba(0,0,255,.18), transparent 55%),
+    radial-gradient(ellipse 60% 40% at -15% 110%, rgba(244,102,0,.14), transparent 50%),
+    radial-gradient(ellipse 50% 35% at 90% 90%, rgba(255,0,199,.10), transparent 55%);
+}
+body::after{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.35;
+  background:
+    repeating-linear-gradient(115deg, transparent 0 46px, rgba(178,183,196,.04) 46px 47px);
+}
+
+.frame{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;padding:18px 24px 14px}
+.accent-bar{
+  height:4px;border-radius:2px;margin-bottom:10px;flex:0 0 auto;
+  background:linear-gradient(90deg,#0000ff 0%,#03ffff 22%,#f46600 48%,#ff00c7 74%,#9933ff 100%);
+}
+
+.header{flex:0 0 auto;margin-bottom:8px}
+.eyebrow{
+  display:flex;align-items:center;gap:10px;margin-bottom:6px;
+  font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#b2b7c4;font-weight:600;
+}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:#03ffff;box-shadow:0 0 8px #03ffff}
+.product{
+  font-size:14px;color:#6f7480;font-weight:500;letter-spacing:.02em;margin-bottom:8px;
+}
+.title{
+  font-size:32px;font-weight:700;color:#fff;letter-spacing:-.02em;line-height:1.15;
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.title .badge{
+  font-size:12px;font-weight:700;letter-spacing:.14em;
+  background:linear-gradient(90deg,#0000ff,#03ffff);
+  color:#fff;padding:5px 10px;border-radius:999px;text-transform:uppercase;
+}
+.tagline{font-size:15px;color:#b2b7c4;margin-top:6px;line-height:1.35;font-weight:450}
+
+.grid{
+  flex:1 1 auto;min-height:0;
+  display:grid;grid-template-columns:1fr 1fr;gap:9px;align-content:stretch;
+}
+.box{
+  background:rgba(62,64,71,.55);
+  border:1px solid rgba(178,183,196,.18);
+  border-radius:10px;
+  padding:9px 11px;
+  position:relative;
+  overflow:hidden;
+  backdrop-filter:blur(2px);
+}
+.box::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--accent,#03ffff);
+}
+.box h2{
+  font-size:17px;font-weight:700;color:var(--accent,#03ffff);
+  margin-bottom:5px;line-height:1.2;letter-spacing:-.01em;
+}
+.box p,.box li{font-size:14.2px;line-height:1.30;color:#e7ebf2;font-weight:450}
+.box ul{list-style:none;padding:0}
+.box li{padding-left:14px;position:relative;margin-bottom:3px}
+.box li:before{
+  content:'';position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:1px;
+  background:var(--accent,#03ffff);opacity:.85;
+}
+.box b,.box strong{color:#fff;font-weight:650}
+
+/* accent cycle for numbered sections */
+.c1{--accent:#03ffff}.c2{--accent:#f46600}.c3{--accent:#7890ee}
+.c4{--accent:#4fff00}.c5{--accent:#ff00c7}.c6{--accent:#fff500}
+.c7{--accent:#03ffff}.c8{--accent:#9933ff}.c9{--accent:#f46600}.c10{--accent:#1e88e5}
+
+.code{
+  font-family:'Geist Mono',ui-monospace,monospace;
+  font-size:12.5px;line-height:1.4;color:#e7ebf2;
+  background:rgba(26,26,31,.75);
+  border:1px dashed rgba(178,183,196,.28);
+  border-radius:6px;padding:6px 8px;margin:4px 0 6px;
+  white-space:pre-wrap;word-break:break-word;
+}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.tbl th,.tbl td{
+  border:1px solid rgba(178,183,196,.22);
+  padding:3px 6px;text-align:left;color:#e7ebf2;
+}
+.tbl th{
+  background:rgba(0,0,255,.22);color:#fff;font-weight:650;
+}
+.flow{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:4px;row-gap:6px}
+.pill{
+  background:rgba(0,0,255,.18);
+  border:1px solid rgba(3,255,255,.35);
+  border-radius:6px;padding:4px 8px;
+  font-size:12.5px;color:#03ffff;font-weight:650;
+}
+.arr{color:#f46600;font-size:14px;font-weight:700}
+
+.bottom{
+  grid-column:1/-1;
+  display:grid;grid-template-columns:1.15fr 1.05fr .9fr;gap:10px;
+}
+.bottom .box{min-height:0}
+.iq h2{color:#f46600}
+.iq{--accent:#f46600}
+.iq ol{padding-left:18px;font-size:13.5px;line-height:1.35;color:#e7ebf2}
+.iq li{margin-bottom:3px;padding-left:0}
+.iq li:before{content:none;display:none}
+.kp{--accent:#4fff00}
+.kp h2{color:#4fff00}
+.flowbox{--accent:#03ffff}
+.flowbox h2{color:#03ffff}
+
+.footer{
+  flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;
+  margin-top:8px;padding-top:7px;
+  border-top:1px solid rgba(178,183,196,.16);
+  font-size:12px;color:#6f7480;
+}
+.footer .handle{font-family:'Geist Mono',monospace;color:#b2b7c4;font-size:13px}
+.footer .note{letter-spacing:.04em}
+</style></head>
+<body>
+<div class="frame">
+  <div class="accent-bar"></div>
+  <div class="header">
+  <div class="eyebrow"><span class="dot"></span>Upgrades · Attune EAM</div>
+  <div class="product">Octave Attune EAM (formerly HxGN EAM)</div>
+  <div class="title">Zero Downtime Upgrade <span class="badge">Cheat sheet</span></div>
+  <div class="tagline">Patch or upgrade EAM while users stay logged in: two servers, one load balancer, one Couchbase cluster.</div>
+</div>
+<div class="grid">
+<style>
+@font-face{font-family:'JBM';src:url('file:///usr/share/fonts/truetype/sand-box/google/JetBrains Mono/JetBrainsMono-VariableFont_wght.ttf');font-weight:100 800}
+@font-face{font-family:'PJS';src:url('file:///usr/share/fonts/truetype/sand-box/google/Plus Jakarta Sans/PlusJakartaSans-VariableFont_wght.ttf');font-weight:200 800}
+body{background:#07090a !important;color:#e4efe6 !important;font-family:'PJS',sans-serif !important}
+body::before{background:repeating-linear-gradient(0deg,rgba(57,255,106,.025) 0 1px,transparent 1px 4px),radial-gradient(ellipse 70% 40% at 100% 0%,rgba(57,255,106,.10),transparent 60%),radial-gradient(ellipse 60% 35% at 0% 100%,rgba(255,176,0,.08),transparent 60%) !important}
+body::after{display:none}
+.accent-bar{height:6px;background:linear-gradient(90deg,#39ff6a,#b6ff3b 50%,#ffb000) !important}
+.eyebrow{color:#39ff6a !important;font-family:'JBM',monospace !important}.eyebrow .dot{background:#39ff6a !important;box-shadow:0 0 8px #39ff6a !important}
+.product{color:#9fb3a5 !important;font-family:'JBM',monospace !important;font-weight:600 !important}
+.title{color:#f2fff4 !important;font-family:'JBM',monospace !important;font-weight:800 !important;font-size:33px !important}
+.title::before{content:'$ ';color:#39ff6a}
+.title .badge{background:#ffb000 !important;color:#07090a !important;font-family:'JBM',monospace !important}
+.tagline{color:#c9d8cd !important}
+.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.box{background:#0e1311 !important;border:1px solid #27402f !important;border-radius:6px !important;box-shadow:none;padding:9px 12px !important}
+.box::before{top:0;bottom:0;left:0;width:3px !important}
+.box h2{color:var(--accent) !important;font-family:'JBM',monospace !important;font-weight:800 !important;font-size:17px !important;display:flex;gap:8px;align-items:center;margin-top:2px}
+.box h2 .n{color:#07090a;background:var(--accent);padding:0 6px;border-radius:3px;font-size:13px}
+.box h2 .n::before{content:'0'}
+.box p,.box li{color:#dbe7de !important;font-weight:500 !important}
+.box b,.box strong{color:#ffffff !important;font-weight:750 !important}
+.c1,.c3,.c5,.c7{--accent:#39ff6a}.c2,.c4,.c6,.c8{--accent:#ffb000}
+.code{font-family:'JBM',monospace !important;background:#030504 !important;color:#7dffa0 !important;border:1px solid #27402f !important;white-space:pre !important}
+.tbl td,.tbl th{border:1px solid #27402f !important;color:#dbe7de !important}
+.tbl th{background:#173022 !important;color:#39ff6a !important;font-family:'JBM',monospace}
+.tbl td code,.box li code{font-family:'JBM',monospace;color:#ffcc55;font-weight:600}
+.pill{background:#102018 !important;border:1px solid #39ff6a !important;color:#e9ffee !important;font-family:'JBM',monospace}
+.arr{color:#ffb000 !important}
+.iq{--accent:#ffb000}.kp{--accent:#39ff6a}.flowbox{--accent:#39ff6a}
+.iq ol{color:#dbe7de !important}
+.footer{border-top:1px solid #27402f !important;color:#8fa496 !important}
+.footer .handle{color:#39ff6a !important;font-family:'JBM',monospace !important;font-weight:700}
+.box p,.box li{font-size:15.4px !important;line-height:1.38 !important}.box h2{font-size:18.5px !important;margin-bottom:6px}.tbl td,.tbl th{font-size:13.6px !important;padding:4px 6px}.code{font-size:13.2px !important;line-height:1.5 !important}.iq ol{font-size:14.8px !important;line-height:1.38 !important}.pill{font-size:13.4px !important}.box li{margin-bottom:4px}
+</style>
+<div class="box c1"><h2><span class="n">1</span>What ZDU is</h2><ul>
+<li>Since <b>version 11</b>, EAM can be upgraded <b>while users stay logged in</b></li>
+<li>"Upgrade" = config change, hot fix, patch or <b>major version</b> migration</li>
+<li>Works <b>only in stateless mode</b> (session data in an external <b>Couchbase</b> cache)</li>
+<li>Stateless + ZDU need EAM on <b>JBoss</b></li>
+<li>Base rule: <b>two EAM installs (E1, E2) behind a load balancer</b></li></ul></div>
+<div class="box c2"><h2><span class="n">2</span>The Couchbase rule</h2><ul>
+<li>Every server running <b>V1 or V2</b> must use the <b>same Couchbase cluster</b></li>
+<li>Different clusters → ZDU between them is <b>impossible</b></li>
+<li>Unrelated installs (PROD vs TEST) → <b>separate</b> clusters</li>
+<li>Two installs meant to upgrade into each other → <b>shared</b> cluster</li></ul></div>
+<div class="box c3"><h2><span class="n">3</span>4 change types, 2 procedures</h2>
+<table class="tbl"><tr><th>Change</th><th>Procedure</th><th>Users</th></tr>
+<tr><td>Config change + redeploy</td><td>LB swap</td><td>Transparent</td></tr>
+<tr><td>Hot fix</td><td>LB swap*</td><td>Transparent</td></tr>
+<tr><td>Patch</td><td>LB swap + DB replication</td><td>Stay logged in</td></tr>
+<tr><td>Major version</td><td>LB swap + DB replication</td><td>Stay logged in</td></tr></table>
+<p style="font-size:13.4px!important;margin-top:4px">* A complex hot fix is handled like a patch. In some cases users can lose <b>unsaved</b> data.</p></div>
+<div class="box c4"><h2><span class="n">4</span>Config change / hot fix</h2><ul>
+<li><b>Disable ejcron</b> on E1</li>
+<li>Remove E1 from LB → all traffic to <b>E2</b></li>
+<li>Wait for E1's pending requests, apply the change to E1</li>
+<li>LB → all traffic to <b>E1</b>, take E2 offline, let it drain</li>
+<li>Change E2, add it back to the LB</li>
+<li>No data loss, users never notice</li></ul></div>
+<div class="box c5"><h2><span class="n">5</span>Patch / major: all tenants</h2><ul>
+<li>DB replication: <b>clone DB</b> → upgrade clone → <b>real-time migrate</b> changes → upgraded app server on new DB → redirect users</li>
+<li>Same LB swap, but E1 is upgraded <b>and connected to the cloned DB</b>; stop replication once the old DB is unused</li>
+<li>3+ installs? Take <b>half</b> offline at once</li>
+<li><b>Never</b> let users reach servers on two versions at the same time</li></ul></div>
+<div class="box c6"><h2><span class="n">6</span>Change the base URI</h2>
+<div class="code">&lt;!-- depconfig/extended_properties.xml (E2) --&gt;
+&lt;web&gt; ...
+  &lt;servername&gt;host.domain&lt;/servername&gt;
+  &lt;base_URI&gt;/eamv2&lt;/base_URI&gt;
+&lt;/web&gt;
+&lt;!-- eamcache section --&gt;
+  &lt;oldbaseURI&gt;E1's base URI&lt;/oldbaseURI&gt;</div><ul>
+<li><b>E2 must</b> have one, starting with <b>/</b>; if E1 has one, E2's must differ</li>
+<li>LB must accept <b>both</b> base URIs</li>
+<li>Why: stops browsers reusing E1's old HTML/JS. Skip it and users log out + clear cache</li></ul></div>
+<div class="box c7"><h2><span class="n">7</span>Single-tenant move (E1 → E2)</h2><ul>
+<li>New schema on D2, replicate the tenant from D1, add tenant to E2</li>
+<li>Install params <code>ZDTURL</code> = E2/LB URL (+ base URI), <code>ZDTUPG</code> = <code>'R'</code>, set <b>directly in the DB</b> (not on the screen)</li>
+<li><code>zdt-invalid-schema.properties</code> in <code>&lt;eamhome&gt;/jboss/server/jboss01/conf</code>, one copy <b>per JVM</b>: <code>tenant=token</code> (token <b>20+ chars</b>)</li></ul>
+<div class="code">/web/jsp/zdtInvalidateSchema.jsp?tenant=xxx&amp;token=yyy
+   (+ &amp;revert=true to undo; up to 1 min)</div></div>
+<div class="box c8"><h2><span class="n">8</span>Is the server drained?</h2><ul>
+<li>Disabled ejcron starts <b>no new jobs</b>; running jobs finish</li>
+<li>Simple: wait <b>5–10 minutes</b> after leaving the LB, then shut down</li>
+<li>Rigorous (JDK 7+):</li></ul>
+<div class="code">jstack -l &lt;pid&gt; | grep com.dstm.mp.businessprocess
+# Windows: | findstr ...   empty = probably idle</div></div>
+<div class="bottom">
+<div class="box flowbox"><h2>Flow</h2><div class="flow">
+<span class="pill">Disable ejcron E1</span><span class="arr">→</span><span class="pill">E1 off LB</span><span class="arr">→</span><span class="pill">Drain + upgrade E1</span><span class="arr">→</span><span class="pill">Traffic → E1</span><span class="arr">→</span><span class="pill">Drain + upgrade E2</span><span class="arr">→</span><span class="pill">E2 back on LB</span></div></div>
+<div class="box iq"><h2>Consultant tips</h2><ol>
+<li>Decide Couchbase sharing at design time, not upgrade night</li>
+<li>Always give the patched server a new base URI</li>
+<li>Make the tenant token long, random, secret</li>
+<li>Time ejcron jobs from your site's history</li></ol></div>
+<div class="box kp"><h2>Key points</h2><ul>
+<li>Stateless + JBoss only</li>
+<li>One Couchbase cluster</li>
+<li>One version reachable at a time</li>
+<li>ZDTURL/ZDTUPG: DB only</li></ul></div>
+</div>
+</div>
+  <div class="footer">
+    <span class="note">Not affiliated with Octave · educational summary</span>
+    <span class="handle">Rahul Kumar</span>
+  </div>
+</div>
+</body></html>
