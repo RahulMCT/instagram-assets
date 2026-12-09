@@ -1,0 +1,261 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>/* Octave Attune EAM LinkedIn cheat-sheet theme
+   Colours from octave.com CSS tokens (--oct-*), Nov 2026.
+   Fonts: Inter / Geist Mono stand in for proprietary Octave Sans / Display.
+   Do NOT embed the Octave logo (trademark). */
+
+@font-face{font-family:'Inter';src:url('file:///usr/share/fonts/truetype/sand-box/google/Inter/Inter-VariableFont_opsz,wght.ttf');font-weight:100 900;font-style:normal}
+@font-face{font-family:'Geist Mono';src:url('file:///usr/share/fonts/truetype/sand-box/google/Geist Mono/GeistMono-VariableFont_wght.ttf');font-weight:100 900;font-style:normal}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1620px;overflow:hidden}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  background:#1a1a1f;
+  color:#e7ebf2;
+  position:relative;
+}
+/* subtle orbit / wireframe feel — no logo */
+body::before{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 80% 50% at 110% -10%, rgba(0,0,255,.18), transparent 55%),
+    radial-gradient(ellipse 60% 40% at -15% 110%, rgba(244,102,0,.14), transparent 50%),
+    radial-gradient(ellipse 50% 35% at 90% 90%, rgba(255,0,199,.10), transparent 55%);
+}
+body::after{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.35;
+  background:
+    repeating-linear-gradient(115deg, transparent 0 46px, rgba(178,183,196,.04) 46px 47px);
+}
+
+.frame{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;padding:18px 24px 14px}
+.accent-bar{
+  height:4px;border-radius:2px;margin-bottom:10px;flex:0 0 auto;
+  background:linear-gradient(90deg,#0000ff 0%,#03ffff 22%,#f46600 48%,#ff00c7 74%,#9933ff 100%);
+}
+
+.header{flex:0 0 auto;margin-bottom:8px}
+.eyebrow{
+  display:flex;align-items:center;gap:10px;margin-bottom:6px;
+  font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#b2b7c4;font-weight:600;
+}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:#03ffff;box-shadow:0 0 8px #03ffff}
+.product{
+  font-size:14px;color:#6f7480;font-weight:500;letter-spacing:.02em;margin-bottom:8px;
+}
+.title{
+  font-size:32px;font-weight:700;color:#fff;letter-spacing:-.02em;line-height:1.15;
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.title .badge{
+  font-size:12px;font-weight:700;letter-spacing:.14em;
+  background:linear-gradient(90deg,#0000ff,#03ffff);
+  color:#fff;padding:5px 10px;border-radius:999px;text-transform:uppercase;
+}
+.tagline{font-size:15px;color:#b2b7c4;margin-top:6px;line-height:1.35;font-weight:450}
+
+.grid{
+  flex:1 1 auto;min-height:0;
+  display:grid;grid-template-columns:1fr 1fr;gap:9px;align-content:stretch;
+}
+.box{
+  background:rgba(62,64,71,.55);
+  border:1px solid rgba(178,183,196,.18);
+  border-radius:10px;
+  padding:9px 11px;
+  position:relative;
+  overflow:hidden;
+  backdrop-filter:blur(2px);
+}
+.box::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--accent,#03ffff);
+}
+.box h2{
+  font-size:17px;font-weight:700;color:var(--accent,#03ffff);
+  margin-bottom:5px;line-height:1.2;letter-spacing:-.01em;
+}
+.box p,.box li{font-size:14.2px;line-height:1.30;color:#e7ebf2;font-weight:450}
+.box ul{list-style:none;padding:0}
+.box li{padding-left:14px;position:relative;margin-bottom:3px}
+.box li:before{
+  content:'';position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:1px;
+  background:var(--accent,#03ffff);opacity:.85;
+}
+.box b,.box strong{color:#fff;font-weight:650}
+
+/* accent cycle for numbered sections */
+.c1{--accent:#03ffff}.c2{--accent:#f46600}.c3{--accent:#7890ee}
+.c4{--accent:#4fff00}.c5{--accent:#ff00c7}.c6{--accent:#fff500}
+.c7{--accent:#03ffff}.c8{--accent:#9933ff}.c9{--accent:#f46600}.c10{--accent:#1e88e5}
+
+.code{
+  font-family:'Geist Mono',ui-monospace,monospace;
+  font-size:12.5px;line-height:1.4;color:#e7ebf2;
+  background:rgba(26,26,31,.75);
+  border:1px dashed rgba(178,183,196,.28);
+  border-radius:6px;padding:6px 8px;margin:4px 0 6px;
+  white-space:pre-wrap;word-break:break-word;
+}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.tbl th,.tbl td{
+  border:1px solid rgba(178,183,196,.22);
+  padding:3px 6px;text-align:left;color:#e7ebf2;
+}
+.tbl th{
+  background:rgba(0,0,255,.22);color:#fff;font-weight:650;
+}
+.flow{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:4px;row-gap:6px}
+.pill{
+  background:rgba(0,0,255,.18);
+  border:1px solid rgba(3,255,255,.35);
+  border-radius:6px;padding:4px 8px;
+  font-size:12.5px;color:#03ffff;font-weight:650;
+}
+.arr{color:#f46600;font-size:14px;font-weight:700}
+
+.bottom{
+  grid-column:1/-1;
+  display:grid;grid-template-columns:1.15fr 1.05fr .9fr;gap:10px;
+}
+.bottom .box{min-height:0}
+.iq h2{color:#f46600}
+.iq{--accent:#f46600}
+.iq ol{padding-left:18px;font-size:13.5px;line-height:1.35;color:#e7ebf2}
+.iq li{margin-bottom:3px;padding-left:0}
+.iq li:before{content:none;display:none}
+.kp{--accent:#4fff00}
+.kp h2{color:#4fff00}
+.flowbox{--accent:#03ffff}
+.flowbox h2{color:#03ffff}
+
+.footer{
+  flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;
+  margin-top:8px;padding-top:7px;
+  border-top:1px solid rgba(178,183,196,.16);
+  font-size:12px;color:#6f7480;
+}
+.footer .handle{font-family:'Geist Mono',monospace;color:#b2b7c4;font-size:13px}
+.footer .note{letter-spacing:.04em}
+</style></head>
+<body>
+<div class="frame">
+  <div class="accent-bar"></div>
+  <div class="header">
+  <div class="eyebrow"><span class="dot"></span>Reporting · Attune EAM</div>
+  <div class="product">Octave Attune EAM (formerly HxGN EAM)</div>
+  <div class="title">Business Intelligence (BI) <span class="badge">Cheat sheet</span></div>
+  <div class="tagline">Apache Superset inside EAM: build datasets, charts and dashboards on live EAM data, then publish them to users.</div>
+</div>
+<div class="grid">
+<style>
+@font-face{font-family:'MR';src:url('file:///usr/share/fonts/truetype/sand-box/google/Manrope/Manrope-VariableFont_wght.ttf');font-weight:200 800}
+@font-face{font-family:'PM';src:url('file:///usr/share/fonts/truetype/sand-box/google/IBM Plex Mono/IBMPlexMono-Medium.ttf');font-weight:500}
+@font-face{font-family:'PM';src:url('file:///usr/share/fonts/truetype/sand-box/google/IBM Plex Mono/IBMPlexMono-SemiBold.ttf');font-weight:600 800}
+body{background:#eef0fa !important;color:#1d1f3a !important;font-family:'MR',sans-serif !important}
+body::before{background:radial-gradient(ellipse 60% 30% at 100% 100%,rgba(91,76,255,.08),transparent 60%) !important}
+body::after{display:none}
+.accent-bar{height:0 !important;display:none}
+.header{background:linear-gradient(115deg,#5b21b6 0%,#4f46e5 50%,#2563eb 100%) !important;border-radius:16px;padding:16px 22px 14px !important;margin-bottom:12px !important;box-shadow:0 6px 18px rgba(79,70,229,.25)}
+.eyebrow{color:#e0d9ff !important;font-family:'PM',monospace !important;font-weight:600}.eyebrow .dot{background:#a5f3fc !important;box-shadow:none !important}
+.product{color:#e9e6ff !important;font-weight:700 !important}
+.title{color:#ffffff !important;font-weight:800 !important;font-size:36px !important}
+.title .badge{background:#ffffff !important;color:#4f46e5 !important;font-weight:800 !important}
+.tagline{color:#eef0ff !important;font-weight:500 !important}
+.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.box{background:#ffffff !important;border:1px solid #dcdff2 !important;border-radius:12px !important;box-shadow:0 2px 8px rgba(40,40,90,.07) !important;padding:9px 12px !important}
+.box::before{display:none !important}
+.box h2{color:#1d1f3a !important;font-weight:800 !important;display:flex;gap:8px;align-items:center;margin-top:1px}
+.box h2 .n{color:#fff;background:var(--accent);min-width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+.box p,.box li{color:#2b2e4a !important;font-weight:550 !important}
+.box b,.box strong{color:var(--accent) !important;font-weight:800 !important}
+.c1,.c6{--accent:#6d28d9}.c2,.c7{--accent:#2563eb}.c3,.c8{--accent:#db2777}.c4,.c9{--accent:#0891b2}.c5,.c10{--accent:#4f46e5}
+.box li::marker,.box ul li::before{color:var(--accent) !important;background:var(--accent) !important}
+.code{font-family:'PM',monospace !important;background:#f3f2ff !important;color:#2e1065 !important;border:1px solid #d9d4ff !important;white-space:pre !important;font-weight:500}
+.tbl td,.tbl th{border:1px solid #dcdff2 !important;color:#2b2e4a !important}
+.tbl th{background:#ede9fe !important;color:#4c1d95 !important}
+.tbl td code,.box li code{font-family:'PM',monospace;color:#4338ca;font-weight:600;background:#eef0ff;padding:0 3px;border-radius:3px}
+.bottom .box{background:linear-gradient(180deg,#ffffff,#f6f5ff) !important}
+.pill{background:#4f46e5 !important;border:none !important;color:#fff !important;font-weight:700}
+.arr{color:#6d28d9 !important}
+.iq{--accent:#2563eb}.kp{--accent:#db2777}.flowbox{--accent:#6d28d9}
+.iq ol{color:#2b2e4a !important}
+.footer{border-top:1px solid #cfd3ec !important;color:#5a5f80 !important}
+.footer .handle{color:#4f46e5 !important;font-weight:800}
+.box p,.box li{font-size:15.2px !important;line-height:1.37 !important}.box h2{font-size:18.5px !important;margin-bottom:6px}.tbl td,.tbl th{font-size:13.6px !important;padding:4px 6px}.code{font-size:13.2px !important;line-height:1.5 !important}.iq ol{font-size:14.8px !important;line-height:1.38 !important}.pill{font-size:13.4px !important}.box li{margin-bottom:3px}
+</style>
+<div class="box c1"><h2><span class="n">1</span>What it is</h2><ul>
+<li>BI menu items (EAM <b>12.3</b>) to summarize and explore EAM data as charts and dashboards</li>
+<li>Built on <b>Apache Superset</b>, the open-source data exploration and visualization platform</li>
+<li>Connects straight to your <b>EAM database</b>, no extra DB setup</li>
+<li>Only for <b>Cloud customers hosted by Hexagon</b></li></ul></div>
+<div class="box c2"><h2><span class="n">2</span>Two menu items</h2>
+<table class="tbl"><tr><th></th><th>BI Author</th><th>BI Dashboards</th></tr>
+<tr><td>Screen</td><td><code>BSRSSA</code></td><td><code>BSRSSR</code></td></tr>
+<tr><td>Opens</td><td>New window, auto login</td><td>EAM screen framing the tool</td></tr>
+<tr><td>Can</td><td>Create + update datasets, charts, dashboards</td><td>View <b>published</b> dashboards only</td></tr></table>
+<ul><li>Jump to Screen: <b>CTRL+F2</b> + screen code</li></ul></div>
+<div class="box c3"><h2><span class="n">3</span>Menu setup (admin)</h2><ul>
+<li>Not in default menus of <code>R5</code> / <code>R5REQ</code> groups</li>
+<li>User Groups (<code>BSGROU</code>) → focus group → <b>Menus</b> tab</li>
+<li>Available Screens = <b>Business Intelligence</b> → run dataspy → drag items to the left</li>
+<li>Repeat per group; log out + in to see it</li></ul></div>
+<div class="box c4"><h2><span class="n">4</span>Licensing &amp; login</h2><ul>
+<li>BI Author is licensed: user needs the <b>Author</b> checkbox on <b>User Setup</b></li>
+<li>Existing <b>Advanced Reporting Author</b> licenses also give BI Author access</li>
+<li>Initial release: every EAM user who opens BI Author logs in as the <b>same</b> BI user</li></ul></div>
+<div class="box c5"><h2><span class="n">5</span>Datasets</h2><ul>
+<li>Pre-configured connection named after your <b>Tenant ID</b>, backend <code>oracle</code></li>
+<li>Datasets → <b>+ Dataset</b>: DATABASE, SCHEMA (one value each), TABLE = table/view</li>
+<li><b>Physical</b> = a table/view; <b>virtual</b> = a SQL Lab query saved as a dataset</li>
+<li>One dataset can feed many charts</li></ul></div>
+<div class="box c6"><h2><span class="n">6</span>Charts → dashboards</h2><ul>
+<li>Charts → <b>+ Chart</b>: choose dataset + chart type (no-code Explore view)</li>
+<li>Bar, pie, line, table, time series, pivot, map, treemap, gauge, heatmap, funnel, waterfall…</li>
+<li>Dashboard = 1+ charts, arranged + resized; one chart can sit on <b>many</b> dashboards</li>
+<li>New dashboards are <b>Draft</b>; click to make <b>Published</b></li></ul></div>
+<div class="box c7"><h2><span class="n">7</span>Two kinds of filter</h2>
+<table class="tbl"><tr><th>Native</th><th>Ad hoc</th></tr>
+<tr><td>Set by the author on the chart's <b>Data</b> tab</td><td>Set by the author on the dashboard's <b>left filter panel</b></td></tr>
+<tr><td>Fixed when viewing, e.g. "Work Orders – Past 30 Days"</td><td>Viewers can use it, e.g. pick Organization</td></tr></table>
+<ul><li>Charts a filter doesn't touch turn <b>grey</b> while you set it</li></ul></div>
+<div class="box c8"><h2><span class="n">8</span>Example: WO bar chart</h2>
+<div class="code">Dataset    : r5events  (Create Dataset and Create Chart)
+Chart type : Bar Chart
+X-axis     : EVT_STATUS
+Metrics    : COUNT(*)
+Dimensions : EVT_JOBTYPE
+Customize  : Horizontal, Stack, Show Value
+Save       : "WO Count by Status and Job Type"
+             → dashboard "Sample" → Published</div></div>
+<div class="box c9"><h2><span class="n">9</span>What viewers get</h2><ul>
+<li>List of dashboards that are <b>Published</b> + have <b>1+ chart</b> (list or tiles)</li>
+<li>Dashboard ⋯ : refresh, fullscreen, download, <b>auto-refresh interval</b></li>
+<li>Chart ⋯ : force refresh, fullscreen, <b>view query</b>, view as table</li>
+<li>Drill in by clicking pie slices or area sections</li></ul></div>
+<div class="box c10"><h2><span class="n">10</span>Limitations</h2><ul>
+<li><b>Cloud only</b>, hosted by Hexagon</li>
+<li>Export/Import only <b>backs up / restores within the same tenant</b>, so no TEST → PROD move yet</li>
+<li>Both are expected to be addressed in future releases</li></ul></div>
+<div class="bottom">
+<div class="box flowbox"><h2>Flow</h2><div class="flow">
+<span class="pill">Menus in BSGROU</span><span class="arr">→</span><span class="pill">Author checkbox</span><span class="arr">→</span><span class="pill">Dataset</span><span class="arr">→</span><span class="pill">Chart</span><span class="arr">→</span><span class="pill">Dashboard</span><span class="arr">→</span><span class="pill">Publish</span><span class="arr">→</span><span class="pill">BI Dashboards</span></div></div>
+<div class="box iq"><h2>Consultant tips</h2><ol>
+<li>Build datasets on views, not raw joins in every chart</li>
+<li>Add an Organization ad hoc filter for multi-org sites</li>
+<li>Give only true authors the Author licence</li>
+<li>Rebuild per tenant: export/import won't cross</li></ol></div>
+<div class="box kp"><h2>Key points</h2><ul>
+<li>Superset inside EAM</li>
+<li>BSRSSA author · BSRSSR view</li>
+<li>Draft → Published</li>
+<li>Cloud only (12.3)</li></ul></div>
+</div>
+</div>
+  <div class="footer">
+    <span class="note">Not affiliated with Octave · educational summary</span>
+    <span class="handle">Rahul Kumar</span>
+  </div>
+</div>
+</body></html>
