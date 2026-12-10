@@ -1,0 +1,268 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>/* Octave Attune EAM LinkedIn cheat-sheet theme
+   Colours from octave.com CSS tokens (--oct-*), Nov 2026.
+   Fonts: Inter / Geist Mono stand in for proprietary Octave Sans / Display.
+   Do NOT embed the Octave logo (trademark). */
+
+@font-face{font-family:'Inter';src:url('file:///usr/share/fonts/truetype/sand-box/google/Inter/Inter-VariableFont_opsz,wght.ttf');font-weight:100 900;font-style:normal}
+@font-face{font-family:'Geist Mono';src:url('file:///usr/share/fonts/truetype/sand-box/google/Geist Mono/GeistMono-VariableFont_wght.ttf');font-weight:100 900;font-style:normal}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1620px;overflow:hidden}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  background:#1a1a1f;
+  color:#e7ebf2;
+  position:relative;
+}
+/* subtle orbit / wireframe feel — no logo */
+body::before{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 80% 50% at 110% -10%, rgba(0,0,255,.18), transparent 55%),
+    radial-gradient(ellipse 60% 40% at -15% 110%, rgba(244,102,0,.14), transparent 50%),
+    radial-gradient(ellipse 50% 35% at 90% 90%, rgba(255,0,199,.10), transparent 55%);
+}
+body::after{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.35;
+  background:
+    repeating-linear-gradient(115deg, transparent 0 46px, rgba(178,183,196,.04) 46px 47px);
+}
+
+.frame{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;padding:18px 24px 14px}
+.accent-bar{
+  height:4px;border-radius:2px;margin-bottom:10px;flex:0 0 auto;
+  background:linear-gradient(90deg,#0000ff 0%,#03ffff 22%,#f46600 48%,#ff00c7 74%,#9933ff 100%);
+}
+
+.header{flex:0 0 auto;margin-bottom:8px}
+.eyebrow{
+  display:flex;align-items:center;gap:10px;margin-bottom:6px;
+  font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#b2b7c4;font-weight:600;
+}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:#03ffff;box-shadow:0 0 8px #03ffff}
+.product{
+  font-size:14px;color:#6f7480;font-weight:500;letter-spacing:.02em;margin-bottom:8px;
+}
+.title{
+  font-size:32px;font-weight:700;color:#fff;letter-spacing:-.02em;line-height:1.15;
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.title .badge{
+  font-size:12px;font-weight:700;letter-spacing:.14em;
+  background:linear-gradient(90deg,#0000ff,#03ffff);
+  color:#fff;padding:5px 10px;border-radius:999px;text-transform:uppercase;
+}
+.tagline{font-size:15px;color:#b2b7c4;margin-top:6px;line-height:1.35;font-weight:450}
+
+.grid{
+  flex:1 1 auto;min-height:0;
+  display:grid;grid-template-columns:1fr 1fr;gap:9px;align-content:stretch;
+}
+.box{
+  background:rgba(62,64,71,.55);
+  border:1px solid rgba(178,183,196,.18);
+  border-radius:10px;
+  padding:9px 11px;
+  position:relative;
+  overflow:hidden;
+  backdrop-filter:blur(2px);
+}
+.box::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--accent,#03ffff);
+}
+.box h2{
+  font-size:17px;font-weight:700;color:var(--accent,#03ffff);
+  margin-bottom:5px;line-height:1.2;letter-spacing:-.01em;
+}
+.box p,.box li{font-size:14.2px;line-height:1.30;color:#e7ebf2;font-weight:450}
+.box ul{list-style:none;padding:0}
+.box li{padding-left:14px;position:relative;margin-bottom:3px}
+.box li:before{
+  content:'';position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:1px;
+  background:var(--accent,#03ffff);opacity:.85;
+}
+.box b,.box strong{color:#fff;font-weight:650}
+
+/* accent cycle for numbered sections */
+.c1{--accent:#03ffff}.c2{--accent:#f46600}.c3{--accent:#7890ee}
+.c4{--accent:#4fff00}.c5{--accent:#ff00c7}.c6{--accent:#fff500}
+.c7{--accent:#03ffff}.c8{--accent:#9933ff}.c9{--accent:#f46600}.c10{--accent:#1e88e5}
+
+.code{
+  font-family:'Geist Mono',ui-monospace,monospace;
+  font-size:12.5px;line-height:1.4;color:#e7ebf2;
+  background:rgba(26,26,31,.75);
+  border:1px dashed rgba(178,183,196,.28);
+  border-radius:6px;padding:6px 8px;margin:4px 0 6px;
+  white-space:pre-wrap;word-break:break-word;
+}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.tbl th,.tbl td{
+  border:1px solid rgba(178,183,196,.22);
+  padding:3px 6px;text-align:left;color:#e7ebf2;
+}
+.tbl th{
+  background:rgba(0,0,255,.22);color:#fff;font-weight:650;
+}
+.flow{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:4px;row-gap:6px}
+.pill{
+  background:rgba(0,0,255,.18);
+  border:1px solid rgba(3,255,255,.35);
+  border-radius:6px;padding:4px 8px;
+  font-size:12.5px;color:#03ffff;font-weight:650;
+}
+.arr{color:#f46600;font-size:14px;font-weight:700}
+
+.bottom{
+  grid-column:1/-1;
+  display:grid;grid-template-columns:1.15fr 1.05fr .9fr;gap:10px;
+}
+.bottom .box{min-height:0}
+.iq h2{color:#f46600}
+.iq{--accent:#f46600}
+.iq ol{padding-left:18px;font-size:13.5px;line-height:1.35;color:#e7ebf2}
+.iq li{margin-bottom:3px;padding-left:0}
+.iq li:before{content:none;display:none}
+.kp{--accent:#4fff00}
+.kp h2{color:#4fff00}
+.flowbox{--accent:#03ffff}
+.flowbox h2{color:#03ffff}
+
+.footer{
+  flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;
+  margin-top:8px;padding-top:7px;
+  border-top:1px solid rgba(178,183,196,.16);
+  font-size:12px;color:#6f7480;
+}
+.footer .handle{font-family:'Geist Mono',monospace;color:#b2b7c4;font-size:13px}
+.footer .note{letter-spacing:.04em}
+</style></head>
+<body>
+<div class="frame">
+  <div class="accent-bar"></div>
+  <div class="header">
+  <div class="eyebrow"><span class="dot"></span>Integration · Attune EAM</div>
+  <div class="product">Octave Attune EAM (formerly HxGN EAM)</div>
+  <div class="title">Databridge Pro <span class="badge">Cheat sheet</span></div>
+  <div class="tagline">Apache NiFi-powered integrations: build EAM data pipelines visually and trace every message end to end.</div>
+</div>
+<div class="grid">
+<style>
+@font-face{font-family:'SG';src:url('file:///usr/share/fonts/truetype/sand-box/google/Space Grotesk/SpaceGrotesk-VariableFont_wght.ttf');font-weight:300 700}
+@font-face{font-family:'PM';src:url('file:///usr/share/fonts/truetype/sand-box/google/IBM Plex Mono/IBMPlexMono-Medium.ttf');font-weight:500}
+@font-face{font-family:'PM';src:url('file:///usr/share/fonts/truetype/sand-box/google/IBM Plex Mono/IBMPlexMono-SemiBold.ttf');font-weight:600 800}
+body{background:#0b1d3a !important;color:#e6f1ff !important;font-family:'SG','Inter',sans-serif !important}
+body::before{background:linear-gradient(rgba(94,200,255,.07) 1px,transparent 1px) 0 0/27px 27px,linear-gradient(90deg,rgba(94,200,255,.07) 1px,transparent 1px) 0 0/27px 27px,radial-gradient(ellipse 70% 40% at 100% 0%,rgba(56,189,248,.18),transparent 60%) !important}
+body::after{display:none}
+.accent-bar{background:repeating-linear-gradient(90deg,#5ec8ff 0 18px,transparent 18px 26px) !important;height:3px !important}
+.eyebrow{color:#7dd3fc !important;font-family:'PM',monospace !important}.eyebrow .dot{background:#fbbf24 !important;box-shadow:0 0 8px #fbbf24 !important}
+.product{color:#9fb8d9 !important;font-weight:600 !important}
+.title{color:#ffffff !important;font-size:36px !important;font-weight:700 !important}
+.title .badge{background:transparent !important;border:2px solid #5ec8ff;color:#5ec8ff !important;font-family:'PM',monospace;border-radius:4px !important}
+.tagline{color:#c7dcf5 !important}
+.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.box{background:rgba(12,38,77,.82) !important;border:1px solid rgba(94,200,255,.45) !important;border-radius:3px !important;padding:9px 12px !important}
+.box::before{width:100% !important;height:2px !important;bottom:auto !important;background:var(--accent) !important}
+.box::after{content:'';position:absolute;right:6px;bottom:6px;width:10px;height:10px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);opacity:.7}
+.box h2{color:var(--accent) !important;font-weight:700 !important;font-family:'SG',sans-serif}
+.box h2 .n{font-family:'PM',monospace;color:#0b1d3a;background:var(--accent);padding:0 6px;border-radius:2px;margin-right:7px;font-size:14px}
+.box p,.box li{color:#e6f1ff !important;font-weight:450 !important}
+.box b,.box strong{color:#ffffff !important;font-weight:700 !important}
+.c1,.c6{--accent:#5ec8ff}.c2,.c7{--accent:#fbbf24}.c3,.c8{--accent:#4ade80}.c4,.c9{--accent:#f472b6}.c5,.c10{--accent:#a5b4fc}
+.box li:before{background:var(--accent) !important;border-radius:50% !important}
+.code{font-family:'PM',monospace !important;background:rgba(4,16,36,.9) !important;color:#bae6fd !important;border:1px dashed rgba(94,200,255,.5) !important;white-space:pre !important}
+.tbl td,.tbl th{border:1px solid rgba(94,200,255,.35) !important;color:#e6f1ff !important}
+.tbl th{background:rgba(94,200,255,.18) !important;color:#ffffff !important}
+.box li code,.tbl td code{font-family:'PM',monospace;color:#fde68a;font-weight:600}
+.pill{background:rgba(94,200,255,.14) !important;border:1px solid #5ec8ff !important;color:#ffffff !important;font-weight:600}
+.arr{color:#fbbf24 !important}
+.iq{--accent:#fbbf24}.kp{--accent:#4ade80}.flowbox{--accent:#5ec8ff}
+.iq ol{color:#e6f1ff !important}
+.footer{border-top:1px dashed rgba(94,200,255,.45) !important;color:#9fb8d9 !important}
+.footer .handle{color:#5ec8ff !important;font-weight:700}
+.box p,.box li{font-size:15.2px !important;line-height:1.37 !important}.box h2{font-size:18.5px !important;margin-bottom:6px}.tbl td,.tbl th{font-size:13.6px !important;padding:4px 6px}.code{font-size:13.2px !important;line-height:1.5 !important}.iq ol{font-size:14.8px !important;line-height:1.38 !important}.pill{font-size:13.4px !important}.box li{margin-bottom:3px}
+</style>
+<div class="box c1"><h2><span class="n">01</span>What it is</h2><ul>
+<li>Next generation of <b>EAM Databridge</b>, powered by <b>Apache NiFi</b></li>
+<li>Builds + manages custom <b>data pipelines</b> between EAM and external apps</li>
+<li>Shows the complete <b>EAM message journey</b> for troubleshooting</li>
+<li>Prerequisite: tenant provisioned in <b>Hexagon Cloud</b></li></ul></div>
+<div class="box c2"><h2><span class="n">02</span>Three parts</h2>
+<table class="tbl"><tr><th>Part</th><th>Where</th><th>For</th></tr>
+<tr><td><b>Dataflow Studio</b></td><td>Standalone, no-code canvas</td><td>Data engineers</td></tr>
+<tr><td><b>Endpoint Catalog</b></td><td>Inside EAM</td><td>Admins / ops</td></tr>
+<tr><td><b>360 Transaction view</b></td><td>Extends Message Status</td><td>Admins / ops</td></tr></table>
+<ul><li>One canvas per tenant, shared by all its users</li></ul></div>
+<div class="box c3"><h2><span class="n">03</span>Canvas building blocks</h2><ul>
+<li><b>Processor</b>: ingest, transform, route, call systems</li>
+<li><b>EAM Endpoint Processor</b>: tied to a catalog connection</li>
+<li><b>Connection</b> = link + queue (back pressure, expiry)</li>
+<li><b>Process Group</b>: folder for flows; <b>Ports</b> pass data between flows</li>
+<li><b>Controller Services</b>: shared config, e.g. credentials</li>
+<li><b>Templates</b>, <b>Bulletins</b>, <b>Provenance</b> (FlowFile history)</li></ul></div>
+<div class="box c4"><h2><span class="n">04</span>EAM BODs in flows</h2><ul>
+<li>Uses EAM's event-driven <b>BOD</b> messages from Databridge queues</li>
+<li>Built-in processors: <code>BODFromEAM_V2</code> + <code>BODToEAM</code></li>
+<li><code>BODFromEAM_V2</code> (24.1) reads <b>all</b> BODs in the tenant outbox, one relationship per enabled BOD type</li>
+<li>BOD subscriptions only needed if the flow uses BODs</li></ul></div>
+<div class="box c5"><h2><span class="n">05</span>Endpoint Catalog: 8 types</h2>
+<div class="code">BOD                  S3
+AWS Kinesis          SFTP
+Azure DataLake       HTTP-General
+Azure Blob Storage   HTTP-AWS Signature</div>
+<ul><li>Each type maps to a built-in processor</li>
+<li>HTTP-General goes through API Gateway; headers set in Dataflow Studio</li></ul></div>
+<div class="box c6"><h2><span class="n">06</span>Connectors (90+)</h2><ul>
+<li>EAM REST/SOAP, any HTTPS API</li>
+<li>AWS S3 + Kinesis; Azure Data Lake, Blob, Event Hub</li>
+<li>FTP/SFTP, SMB, Box, Snowflake, MongoDB</li>
+<li>Oracle, SQL Server, Postgres, DynamoDB</li>
+<li>Kafka, MQTT, Elasticsearch, Salesforce, Workday</li></ul></div>
+<div class="box c7"><h2><span class="n">07</span>Processors you'll use daily</h2>
+<table class="tbl"><tr><th>Need</th><th>Processor</th></tr>
+<tr><td>Transform</td><td><code>JoltTransformJSON</code>, <code>ReplaceText</code></td></tr>
+<tr><td>Route</td><td><code>RouteOnAttribute</code>, <code>ControlRate</code></td></tr>
+<tr><td>Extract</td><td><code>EvaluateJsonPath</code>, <code>UpdateAttribute</code></td></tr>
+<tr><td>Split / merge</td><td><code>SplitJson</code>, <code>MergeContent</code></td></tr>
+<tr><td>Alert</td><td><code>PutEmail</code>, <code>PublishSlack</code></td></tr></table></div>
+<div class="box c8"><h2><span class="n">08</span>Setup checklist</h2>
+<div class="code">EAM side
+  activate partner   HXGN-DFS
+  install parameter  DFSCID
+  BOD subscriptions  (only if BODs)
+Dataflow Studio
+  Tenant Admin → Users → + e-mail
+  user sets password from link</div></div>
+<div class="box c9"><h2><span class="n">09</span>Groovy scripting</h2><ul>
+<li><b>Groovy</b> is the only script engine (24.1 removed the others)</li>
+<li>Used in <code>ExecuteScript</code>, <code>ScriptedTransformRecord</code>…</li>
+<li>Octave RN: <b>review + test every Groovy script after each upgrade</b></li>
+<li>FlowFile attribute values capped at <b>0.5 MB</b> from Nov 2026</li></ul></div>
+<div class="box c10"><h2><span class="n">10</span>Troubleshooting</h2><ul>
+<li><b>Provenance</b>: audit trail + lineage of each FlowFile</li>
+<li><b>Bulletins</b> per processor: info / warning / error / debug</li>
+<li><b>List queue</b> on a connection to see what's stuck</li>
+<li><b>360 view</b> in EAM: what happened to a message outside EAM</li></ul></div>
+<div class="bottom">
+<div class="box flowbox"><h2>Flow</h2><div class="flow">
+<span class="pill">HXGN-DFS + DFSCID</span><span class="arr">→</span><span class="pill">Endpoint Catalog</span><span class="arr">→</span><span class="pill">BODFromEAM_V2</span><span class="arr">→</span><span class="pill">Transform / route</span><span class="arr">→</span><span class="pill">Target endpoint</span><span class="arr">→</span><span class="pill">360 view</span></div></div>
+<div class="box iq"><h2>Consultant tips</h2><ol>
+<li>One Process Group per interface</li>
+<li>Keep secrets in Controller Services</li>
+<li>Always build an error route with PutEmail</li>
+<li>Export flows as Templates for reuse</li></ol></div>
+<div class="box kp"><h2>Key points</h2><ul>
+<li>NiFi-based Databridge</li>
+<li>Catalog in EAM, flows in DFS</li>
+<li>BODs via BODFromEAM_V2</li>
+<li>Retest Groovy on upgrade</li></ul></div>
+</div>
+</div>
+  <div class="footer">
+    <span class="note">Not affiliated with Octave · educational summary</span>
+    <span class="handle">Rahul Kumar</span>
+  </div>
+</div>
+</body></html>

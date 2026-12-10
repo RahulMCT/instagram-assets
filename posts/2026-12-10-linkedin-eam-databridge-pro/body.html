@@ -1,0 +1,110 @@
+<style>
+@font-face{font-family:'SG';src:url('file:///usr/share/fonts/truetype/sand-box/google/Space Grotesk/SpaceGrotesk-VariableFont_wght.ttf');font-weight:300 700}
+@font-face{font-family:'PM';src:url('file:///usr/share/fonts/truetype/sand-box/google/IBM Plex Mono/IBMPlexMono-Medium.ttf');font-weight:500}
+@font-face{font-family:'PM';src:url('file:///usr/share/fonts/truetype/sand-box/google/IBM Plex Mono/IBMPlexMono-SemiBold.ttf');font-weight:600 800}
+body{background:#0b1d3a !important;color:#e6f1ff !important;font-family:'SG','Inter',sans-serif !important}
+body::before{background:linear-gradient(rgba(94,200,255,.07) 1px,transparent 1px) 0 0/27px 27px,linear-gradient(90deg,rgba(94,200,255,.07) 1px,transparent 1px) 0 0/27px 27px,radial-gradient(ellipse 70% 40% at 100% 0%,rgba(56,189,248,.18),transparent 60%) !important}
+body::after{display:none}
+.accent-bar{background:repeating-linear-gradient(90deg,#5ec8ff 0 18px,transparent 18px 26px) !important;height:3px !important}
+.eyebrow{color:#7dd3fc !important;font-family:'PM',monospace !important}.eyebrow .dot{background:#fbbf24 !important;box-shadow:0 0 8px #fbbf24 !important}
+.product{color:#9fb8d9 !important;font-weight:600 !important}
+.title{color:#ffffff !important;font-size:36px !important;font-weight:700 !important}
+.title .badge{background:transparent !important;border:2px solid #5ec8ff;color:#5ec8ff !important;font-family:'PM',monospace;border-radius:4px !important}
+.tagline{color:#c7dcf5 !important}
+.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.box{background:rgba(12,38,77,.82) !important;border:1px solid rgba(94,200,255,.45) !important;border-radius:3px !important;padding:9px 12px !important}
+.box::before{width:100% !important;height:2px !important;bottom:auto !important;background:var(--accent) !important}
+.box::after{content:'';position:absolute;right:6px;bottom:6px;width:10px;height:10px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);opacity:.7}
+.box h2{color:var(--accent) !important;font-weight:700 !important;font-family:'SG',sans-serif}
+.box h2 .n{font-family:'PM',monospace;color:#0b1d3a;background:var(--accent);padding:0 6px;border-radius:2px;margin-right:7px;font-size:14px}
+.box p,.box li{color:#e6f1ff !important;font-weight:450 !important}
+.box b,.box strong{color:#ffffff !important;font-weight:700 !important}
+.c1,.c6{--accent:#5ec8ff}.c2,.c7{--accent:#fbbf24}.c3,.c8{--accent:#4ade80}.c4,.c9{--accent:#f472b6}.c5,.c10{--accent:#a5b4fc}
+.box li:before{background:var(--accent) !important;border-radius:50% !important}
+.code{font-family:'PM',monospace !important;background:rgba(4,16,36,.9) !important;color:#bae6fd !important;border:1px dashed rgba(94,200,255,.5) !important;white-space:pre !important}
+.tbl td,.tbl th{border:1px solid rgba(94,200,255,.35) !important;color:#e6f1ff !important}
+.tbl th{background:rgba(94,200,255,.18) !important;color:#ffffff !important}
+.box li code,.tbl td code{font-family:'PM',monospace;color:#fde68a;font-weight:600}
+.pill{background:rgba(94,200,255,.14) !important;border:1px solid #5ec8ff !important;color:#ffffff !important;font-weight:600}
+.arr{color:#fbbf24 !important}
+.iq{--accent:#fbbf24}.kp{--accent:#4ade80}.flowbox{--accent:#5ec8ff}
+.iq ol{color:#e6f1ff !important}
+.footer{border-top:1px dashed rgba(94,200,255,.45) !important;color:#9fb8d9 !important}
+.footer .handle{color:#5ec8ff !important;font-weight:700}
+.box p,.box li{font-size:15.2px !important;line-height:1.37 !important}.box h2{font-size:18.5px !important;margin-bottom:6px}.tbl td,.tbl th{font-size:13.6px !important;padding:4px 6px}.code{font-size:13.2px !important;line-height:1.5 !important}.iq ol{font-size:14.8px !important;line-height:1.38 !important}.pill{font-size:13.4px !important}.box li{margin-bottom:3px}
+</style>
+<div class="box c1"><h2><span class="n">01</span>What it is</h2><ul>
+<li>Next generation of <b>EAM Databridge</b>, powered by <b>Apache NiFi</b></li>
+<li>Builds + manages custom <b>data pipelines</b> between EAM and external apps</li>
+<li>Shows the complete <b>EAM message journey</b> for troubleshooting</li>
+<li>Prerequisite: tenant provisioned in <b>Hexagon Cloud</b></li></ul></div>
+<div class="box c2"><h2><span class="n">02</span>Three parts</h2>
+<table class="tbl"><tr><th>Part</th><th>Where</th><th>For</th></tr>
+<tr><td><b>Dataflow Studio</b></td><td>Standalone, no-code canvas</td><td>Data engineers</td></tr>
+<tr><td><b>Endpoint Catalog</b></td><td>Inside EAM</td><td>Admins / ops</td></tr>
+<tr><td><b>360 Transaction view</b></td><td>Extends Message Status</td><td>Admins / ops</td></tr></table>
+<ul><li>One canvas per tenant, shared by all its users</li></ul></div>
+<div class="box c3"><h2><span class="n">03</span>Canvas building blocks</h2><ul>
+<li><b>Processor</b>: ingest, transform, route, call systems</li>
+<li><b>EAM Endpoint Processor</b>: tied to a catalog connection</li>
+<li><b>Connection</b> = link + queue (back pressure, expiry)</li>
+<li><b>Process Group</b>: folder for flows; <b>Ports</b> pass data between flows</li>
+<li><b>Controller Services</b>: shared config, e.g. credentials</li>
+<li><b>Templates</b>, <b>Bulletins</b>, <b>Provenance</b> (FlowFile history)</li></ul></div>
+<div class="box c4"><h2><span class="n">04</span>EAM BODs in flows</h2><ul>
+<li>Uses EAM's event-driven <b>BOD</b> messages from Databridge queues</li>
+<li>Built-in processors: <code>BODFromEAM_V2</code> + <code>BODToEAM</code></li>
+<li><code>BODFromEAM_V2</code> (24.1) reads <b>all</b> BODs in the tenant outbox, one relationship per enabled BOD type</li>
+<li>BOD subscriptions only needed if the flow uses BODs</li></ul></div>
+<div class="box c5"><h2><span class="n">05</span>Endpoint Catalog: 8 types</h2>
+<div class="code">BOD                  S3
+AWS Kinesis          SFTP
+Azure DataLake       HTTP-General
+Azure Blob Storage   HTTP-AWS Signature</div>
+<ul><li>Each type maps to a built-in processor</li>
+<li>HTTP-General goes through API Gateway; headers set in Dataflow Studio</li></ul></div>
+<div class="box c6"><h2><span class="n">06</span>Connectors (90+)</h2><ul>
+<li>EAM REST/SOAP, any HTTPS API</li>
+<li>AWS S3 + Kinesis; Azure Data Lake, Blob, Event Hub</li>
+<li>FTP/SFTP, SMB, Box, Snowflake, MongoDB</li>
+<li>Oracle, SQL Server, Postgres, DynamoDB</li>
+<li>Kafka, MQTT, Elasticsearch, Salesforce, Workday</li></ul></div>
+<div class="box c7"><h2><span class="n">07</span>Processors you'll use daily</h2>
+<table class="tbl"><tr><th>Need</th><th>Processor</th></tr>
+<tr><td>Transform</td><td><code>JoltTransformJSON</code>, <code>ReplaceText</code></td></tr>
+<tr><td>Route</td><td><code>RouteOnAttribute</code>, <code>ControlRate</code></td></tr>
+<tr><td>Extract</td><td><code>EvaluateJsonPath</code>, <code>UpdateAttribute</code></td></tr>
+<tr><td>Split / merge</td><td><code>SplitJson</code>, <code>MergeContent</code></td></tr>
+<tr><td>Alert</td><td><code>PutEmail</code>, <code>PublishSlack</code></td></tr></table></div>
+<div class="box c8"><h2><span class="n">08</span>Setup checklist</h2>
+<div class="code">EAM side
+  activate partner   HXGN-DFS
+  install parameter  DFSCID
+  BOD subscriptions  (only if BODs)
+Dataflow Studio
+  Tenant Admin → Users → + e-mail
+  user sets password from link</div></div>
+<div class="box c9"><h2><span class="n">09</span>Groovy scripting</h2><ul>
+<li><b>Groovy</b> is the only script engine (24.1 removed the others)</li>
+<li>Used in <code>ExecuteScript</code>, <code>ScriptedTransformRecord</code>…</li>
+<li>Octave RN: <b>review + test every Groovy script after each upgrade</b></li>
+<li>FlowFile attribute values capped at <b>0.5 MB</b> from Nov 2026</li></ul></div>
+<div class="box c10"><h2><span class="n">10</span>Troubleshooting</h2><ul>
+<li><b>Provenance</b>: audit trail + lineage of each FlowFile</li>
+<li><b>Bulletins</b> per processor: info / warning / error / debug</li>
+<li><b>List queue</b> on a connection to see what's stuck</li>
+<li><b>360 view</b> in EAM: what happened to a message outside EAM</li></ul></div>
+<div class="bottom">
+<div class="box flowbox"><h2>Flow</h2><div class="flow">
+<span class="pill">HXGN-DFS + DFSCID</span><span class="arr">→</span><span class="pill">Endpoint Catalog</span><span class="arr">→</span><span class="pill">BODFromEAM_V2</span><span class="arr">→</span><span class="pill">Transform / route</span><span class="arr">→</span><span class="pill">Target endpoint</span><span class="arr">→</span><span class="pill">360 view</span></div></div>
+<div class="box iq"><h2>Consultant tips</h2><ol>
+<li>One Process Group per interface</li>
+<li>Keep secrets in Controller Services</li>
+<li>Always build an error route with PutEmail</li>
+<li>Export flows as Templates for reuse</li></ol></div>
+<div class="box kp"><h2>Key points</h2><ul>
+<li>NiFi-based Databridge</li>
+<li>Catalog in EAM, flows in DFS</li>
+<li>BODs via BODFromEAM_V2</li>
+<li>Retest Groovy on upgrade</li></ul></div>
+</div>
