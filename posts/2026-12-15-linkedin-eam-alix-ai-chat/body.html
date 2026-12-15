@@ -1,0 +1,91 @@
+<style>
+@font-face{font-family:'LX';src:url('file:///usr/share/fonts/truetype/sand-box/google/Lexend/Lexend-VariableFont_wght.ttf');font-weight:300 900}
+@font-face{font-family:'SS3';src:url('file:///usr/share/fonts/truetype/sand-box/google/Source Sans 3/SourceSans3-VariableFont_wght.ttf');font-weight:300 900}
+@font-face{font-family:'JBM';src:url('file:///usr/share/fonts/truetype/sand-box/google/JetBrains Mono/JetBrainsMono-VariableFont_wght.ttf');font-weight:300 900}
+body{background:#eef3f5 !important;color:#1e293b !important;font-family:'SS3','Inter',sans-serif !important}
+body::before{background:linear-gradient(180deg,#134e4a 0,#134e4a 250px,transparent 250px) !important;opacity:1 !important}
+body::after{display:none}
+.accent-bar{background:linear-gradient(90deg,#14b8a6,#5eead4,#f59e0b) !important;height:6px !important}
+.eyebrow{color:#99f6e4 !important;font-family:'LX',sans-serif;font-weight:600 !important;letter-spacing:.1em}.eyebrow .dot{background:#f59e0b !important;box-shadow:none !important}
+.product{color:#ccfbf1 !important;font-weight:600 !important}
+.title{color:#ffffff !important;font-family:'LX',sans-serif !important;font-size:40px !important;font-weight:700 !important}
+.title .badge{background:#f59e0b !important;color:#1c1917 !important;font-family:'LX',sans-serif;border-radius:8px !important}
+.tagline{color:#e2f5f2 !important}
+.box{background:#ffffff !important;border:1px solid #cbd5e1 !important;border-radius:16px !important;padding:10px 13px !important;box-shadow:0 3px 10px rgba(15,23,42,.08) !important}
+.box::before{display:none !important}
+.box h2{color:var(--accent) !important;font-family:'LX',sans-serif !important;font-weight:700 !important;border-bottom:2px solid color-mix(in srgb,var(--accent) 25%,white);padding-bottom:4px}
+.box h2 .n{font-family:'JBM',monospace;color:#fff;background:var(--accent);padding:1px 7px;border-radius:999px;margin-right:8px;font-size:14px}
+.box p,.box li{color:#1e293b !important;font-weight:450 !important}
+.box b,.box strong{color:#0f172a !important;font-weight:700 !important}
+.c1,.c6{--accent:#0f766e}.c2,.c7{--accent:#334155}.c3,.c8{--accent:#b45309}.c4,.c9{--accent:#0e7490}.c5,.c10{--accent:#475569}
+.box li:before{background:var(--accent) !important;border-radius:50% !important}
+.code{font-family:'JBM',monospace !important;background:#f1f5f9 !important;color:#0f172a !important;border:1px solid #cbd5e1 !important;border-left:4px solid #14b8a6 !important;white-space:pre !important;border-radius:8px}
+.tbl td,.tbl th{border:1px solid #d5dee6 !important;color:#1e293b !important}
+.tbl th{background:#e6f4f1 !important;color:#134e4a !important}
+.box li code,.tbl td code,.box p code{font-family:'JBM',monospace;color:#0f766e;font-weight:700}
+.pill{background:#ecfdf5 !important;border:1px solid #0f766e !important;color:#0f172a !important;font-weight:600;border-radius:999px !important}
+.arr{color:#b45309 !important}
+.iq{--accent:#0e7490}.kp{--accent:#b45309}.flowbox{--accent:#0f766e}
+.iq ol{color:#1e293b !important}
+.footer{border-top:1px solid #cbd5e1 !important;color:#475569 !important}
+.footer .handle{color:#0f766e !important;font-weight:700}
+.box p,.box li{font-size:15.4px !important;line-height:1.37 !important}.box h2{font-size:19px !important;margin-bottom:6px}.tbl td,.tbl th{font-size:13.8px !important;padding:4px 6px}.code{font-size:13.4px !important;line-height:1.5 !important}.iq ol{font-size:14.8px !important;line-height:1.38 !important}.pill{font-size:13.4px !important}
+.pill{white-space:nowrap;display:inline-block !important;margin:3px 0 !important}.flowbox p{line-height:2 !important}
+</style>
+<div class="box c1"><h2><span class="n">01</span>What Alix is</h2><ul>
+<li><b>HxGN Alix</b> = Hexagon's AI assistant, opened from the <b>AI Chat icon</b> in the EAM toolbar</li>
+<li>Runs on <b>private LLMs hosted internally by Hexagon</b> (GenAI)</li>
+<li>Helps with: <b>how to use EAM screens/features</b>, <b>code generation</b>, industry processes, regulations and specifications</li>
+<li>Conversational: ask in plain English, get guided steps</li></ul></div>
+<div class="box c2"><h2><span class="n">02</span>Release timeline</h2>
+<table class="tbl"><tr><th>Release</th><th>What changed</th></tr>
+<tr><td><b>12.2</b></td><td>AI Chat arrives; switch on with <code>AICHATOP</code></td></tr>
+<tr><td><b>12.3</b></td><td>Per-user <b>Allow AI</b> checkbox; knowledge base adds <b>Databridge Pro</b> + <b>Python Studio</b>; answers say if from <b>general LLM</b> or <b>Hexagon docs</b></td></tr>
+<tr><td><b>12.3.1</b></td><td><b>Advanced AI</b>, AI Tables, Documents for AI; <b>Allow AI</b> renamed <b>Allow AI Chat</b></td></tr></table></div>
+<div class="box c3"><h2><span class="n">03</span>Enable it in 2 places</h2>
+<div class="code">1 Administration > Security > Install Parameters
+  AICHATOP = YES   (default NO)  -> Save
+2 Administration > Security > User Setup
+  tick Allow AI (Allow AI Chat in 12.3.1) -> Save
+=> AI Chat icon appears in the toolbar</div>
+<ul><li>Both are needed: parameter alone shows nothing</li><li>Checkbox missing? Add it with <b>Screen Designer</b></li></ul></div>
+<div class="box c4"><h2><span class="n">04</span>Base Alix limits (12.3)</h2><ul>
+<li><b>Cloud only</b> (HxGN Cloud environments)</li>
+<li>Uses <b>knowledge base documentation</b> only</li>
+<li><b>No access</b> to customer-specific or tenant data</li>
+<li><b>Accessibility Mode</b> hides the AI Chat icon (and the Bulletin icon)</li>
+<li>Terms of use: Hexagon AI Terms of Use article</li></ul></div>
+<div class="box c5"><h2><span class="n">05</span>Advanced AI (12.3.1)</h2><ul>
+<li>Query <b>your own</b> enabled tables and documents in AI Chat</li>
+<li>User Setup: new <b>Advanced AI</b> checkbox, under <b>Attune EAM Products</b></li>
+<li>Seats limited by the <code>CDKEYAP</code> licence count</li>
+<li>Only records an admin enables get synced to AI</li></ul></div>
+<div class="box c6"><h2><span class="n">06</span>AI Tables</h2><ul>
+<li><b>AI Tables</b> screen: pick tables to sync + add descriptions for AI</li>
+<li><b>Columns</b> tab: enable columns + extra column descriptions</li>
+<li>Enable <b>primary key</b> columns at minimum, or queries fail</li>
+<li><b>User Groups | AI Tables</b> tab: which tables each group may query</li>
+<li>Status fields: <b>Synced to AI</b>, <b>Date Updated in AI</b></li></ul></div>
+<div class="box c7"><h2><span class="n">07</span>Documents for AI</h2><ul>
+<li><b>Documents</b> screen: tick <b>Enable Document for AI</b></li>
+<li>Only uploaded <code>.pdf .md .doc .docx .txt</code> files</li>
+<li>Track: <b>Uploaded to AI</b>, <b>Synced to AI</b>, <b>Date Updated in AI</b></li>
+<li>Ideal for SOPs, manuals and safety procedures</li></ul></div>
+<div class="box c8"><h2><span class="n">08</span>Sync job + new objects</h2><ul>
+<li><b>Job Setup</b>: <b>Advanced AI Processing</b> job syncs enabled records</li>
+<li>Results per record: <b>Advanced AI Synchronization Status</b> screen</li>
+<li>New tables: <code>R5AITABLE</code>, <code>R5AITABLECOLUMN</code>, <code>R5AICHATJOBSTATUS</code></li>
+<li>My Account: <b>Open AI Chat in Separate Window</b> (pick before first open in a session, else next logon)</li></ul></div>
+<div class="bottom">
+<div class="box flowbox"><h2>Flow</h2><p><span class="pill">AICHATOP = YES</span><span class="arr">→</span><span class="pill">Allow AI Chat</span><span class="arr">→</span><span class="pill">Advanced AI seat</span><span class="arr">→</span><span class="pill">Enable tables / docs</span><span class="arr">→</span><span class="pill">Processing job</span><span class="arr">→</span><span class="pill">Check sync status</span><span class="arr">→</span><span class="pill">Ask in AI Chat</span></p></div>
+<div class="box iq"><h2>Consultant tips</h2><ol>
+<li>Roll out base Alix first to key users as an "EAM how-to" helper</li>
+<li>Pilot Advanced AI with a few tables and well-written descriptions</li>
+<li>Give each user group only the AI Tables it really needs</li>
+<li>Check the source label: general LLM vs Hexagon docs</li></ol></div>
+<div class="box kp"><h2>Key points</h2><ul>
+<li>Two switches: <code>AICHATOP</code> + user checkbox</li>
+<li>Base Alix: docs only, no tenant data</li>
+<li>Advanced AI: only what you sync</li>
+<li>PK columns are a must</li></ul></div>
+</div>
