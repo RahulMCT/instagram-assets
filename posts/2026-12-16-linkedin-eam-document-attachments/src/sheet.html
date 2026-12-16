@@ -1,0 +1,268 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>/* Octave Attune EAM LinkedIn cheat-sheet theme
+   Colours from octave.com CSS tokens (--oct-*), Nov 2026.
+   Fonts: Inter / Geist Mono stand in for proprietary Octave Sans / Display.
+   Do NOT embed the Octave logo (trademark). */
+
+@font-face{font-family:'Inter';src:url('file:///usr/share/fonts/truetype/sand-box/google/Inter/Inter-VariableFont_opsz,wght.ttf');font-weight:100 900;font-style:normal}
+@font-face{font-family:'Geist Mono';src:url('file:///usr/share/fonts/truetype/sand-box/google/Geist Mono/GeistMono-VariableFont_wght.ttf');font-weight:100 900;font-style:normal}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1620px;overflow:hidden}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  background:#1a1a1f;
+  color:#e7ebf2;
+  position:relative;
+}
+/* subtle orbit / wireframe feel — no logo */
+body::before{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 80% 50% at 110% -10%, rgba(0,0,255,.18), transparent 55%),
+    radial-gradient(ellipse 60% 40% at -15% 110%, rgba(244,102,0,.14), transparent 50%),
+    radial-gradient(ellipse 50% 35% at 90% 90%, rgba(255,0,199,.10), transparent 55%);
+}
+body::after{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.35;
+  background:
+    repeating-linear-gradient(115deg, transparent 0 46px, rgba(178,183,196,.04) 46px 47px);
+}
+
+.frame{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;padding:18px 24px 14px}
+.accent-bar{
+  height:4px;border-radius:2px;margin-bottom:10px;flex:0 0 auto;
+  background:linear-gradient(90deg,#0000ff 0%,#03ffff 22%,#f46600 48%,#ff00c7 74%,#9933ff 100%);
+}
+
+.header{flex:0 0 auto;margin-bottom:8px}
+.eyebrow{
+  display:flex;align-items:center;gap:10px;margin-bottom:6px;
+  font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#b2b7c4;font-weight:600;
+}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:#03ffff;box-shadow:0 0 8px #03ffff}
+.product{
+  font-size:14px;color:#6f7480;font-weight:500;letter-spacing:.02em;margin-bottom:8px;
+}
+.title{
+  font-size:32px;font-weight:700;color:#fff;letter-spacing:-.02em;line-height:1.15;
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.title .badge{
+  font-size:12px;font-weight:700;letter-spacing:.14em;
+  background:linear-gradient(90deg,#0000ff,#03ffff);
+  color:#fff;padding:5px 10px;border-radius:999px;text-transform:uppercase;
+}
+.tagline{font-size:15px;color:#b2b7c4;margin-top:6px;line-height:1.35;font-weight:450}
+
+.grid{
+  flex:1 1 auto;min-height:0;
+  display:grid;grid-template-columns:1fr 1fr;gap:9px;align-content:stretch;
+}
+.box{
+  background:rgba(62,64,71,.55);
+  border:1px solid rgba(178,183,196,.18);
+  border-radius:10px;
+  padding:9px 11px;
+  position:relative;
+  overflow:hidden;
+  backdrop-filter:blur(2px);
+}
+.box::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--accent,#03ffff);
+}
+.box h2{
+  font-size:17px;font-weight:700;color:var(--accent,#03ffff);
+  margin-bottom:5px;line-height:1.2;letter-spacing:-.01em;
+}
+.box p,.box li{font-size:14.2px;line-height:1.30;color:#e7ebf2;font-weight:450}
+.box ul{list-style:none;padding:0}
+.box li{padding-left:14px;position:relative;margin-bottom:3px}
+.box li:before{
+  content:'';position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:1px;
+  background:var(--accent,#03ffff);opacity:.85;
+}
+.box b,.box strong{color:#fff;font-weight:650}
+
+/* accent cycle for numbered sections */
+.c1{--accent:#03ffff}.c2{--accent:#f46600}.c3{--accent:#7890ee}
+.c4{--accent:#4fff00}.c5{--accent:#ff00c7}.c6{--accent:#fff500}
+.c7{--accent:#03ffff}.c8{--accent:#9933ff}.c9{--accent:#f46600}.c10{--accent:#1e88e5}
+
+.code{
+  font-family:'Geist Mono',ui-monospace,monospace;
+  font-size:12.5px;line-height:1.4;color:#e7ebf2;
+  background:rgba(26,26,31,.75);
+  border:1px dashed rgba(178,183,196,.28);
+  border-radius:6px;padding:6px 8px;margin:4px 0 6px;
+  white-space:pre-wrap;word-break:break-word;
+}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.tbl th,.tbl td{
+  border:1px solid rgba(178,183,196,.22);
+  padding:3px 6px;text-align:left;color:#e7ebf2;
+}
+.tbl th{
+  background:rgba(0,0,255,.22);color:#fff;font-weight:650;
+}
+.flow{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:4px;row-gap:6px}
+.pill{
+  background:rgba(0,0,255,.18);
+  border:1px solid rgba(3,255,255,.35);
+  border-radius:6px;padding:4px 8px;
+  font-size:12.5px;color:#03ffff;font-weight:650;
+}
+.arr{color:#f46600;font-size:14px;font-weight:700}
+
+.bottom{
+  grid-column:1/-1;
+  display:grid;grid-template-columns:1.15fr 1.05fr .9fr;gap:10px;
+}
+.bottom .box{min-height:0}
+.iq h2{color:#f46600}
+.iq{--accent:#f46600}
+.iq ol{padding-left:18px;font-size:13.5px;line-height:1.35;color:#e7ebf2}
+.iq li{margin-bottom:3px;padding-left:0}
+.iq li:before{content:none;display:none}
+.kp{--accent:#4fff00}
+.kp h2{color:#4fff00}
+.flowbox{--accent:#03ffff}
+.flowbox h2{color:#03ffff}
+
+.footer{
+  flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;
+  margin-top:8px;padding-top:7px;
+  border-top:1px solid rgba(178,183,196,.16);
+  font-size:12px;color:#6f7480;
+}
+.footer .handle{font-family:'Geist Mono',monospace;color:#b2b7c4;font-size:13px}
+.footer .note{letter-spacing:.04em}
+</style></head>
+<body>
+<div class="frame">
+  <div class="accent-bar"></div>
+  <div class="header">
+  <div class="eyebrow"><span class="dot"></span>Documents · Attune EAM</div>
+  <div class="product">Octave Attune EAM (formerly HxGN EAM)</div>
+  <div class="title">Document Attachments <span class="badge">Cheat sheet</span></div>
+  <div class="tagline">Upload, attach, lock, approve and control who sees every manual, drawing and photo in EAM.</div>
+</div>
+<div class="grid">
+<style>
+@font-face{font-family:'SG';src:url('file:///usr/share/fonts/truetype/sand-box/google/Space Grotesk/SpaceGrotesk-VariableFont_wght.ttf');font-weight:300 700}
+@font-face{font-family:'PLX';src:url('file:///usr/share/fonts/truetype/sand-box/google/IBM Plex Sans/IBMPlexSans-VariableFont_wdth,wght.ttf');font-weight:100 700}
+@font-face{font-family:'PM';src:url('file:///usr/share/fonts/truetype/sand-box/google/IBM Plex Mono/IBMPlexMono-Regular.ttf');font-weight:400}
+@font-face{font-family:'PM';src:url('file:///usr/share/fonts/truetype/sand-box/google/IBM Plex Mono/IBMPlexMono-SemiBold.ttf');font-weight:600}
+body{background:#0a1a36 !important;color:#e6f0ff !important;font-family:'PLX','Inter',sans-serif !important}
+body::before{background:linear-gradient(rgba(94,200,255,.07) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(94,200,255,.07) 1px,transparent 1px) 0 0/24px 24px,radial-gradient(ellipse 70% 40% at 100% 0,rgba(56,189,248,.16),transparent 60%) !important;opacity:1 !important}
+body::after{background:linear-gradient(rgba(94,200,255,.13) 1px,transparent 1px) 0 0/120px 120px,linear-gradient(90deg,rgba(94,200,255,.13) 1px,transparent 1px) 0 0/120px 120px !important;opacity:1 !important}
+.accent-bar{background:repeating-linear-gradient(90deg,#22d3ee 0 28px,transparent 28px 36px) !important;height:4px !important}
+.eyebrow{color:#7dd3fc !important;font-family:'PM',monospace;font-weight:600 !important;letter-spacing:.14em}.eyebrow .dot{background:#22d3ee !important;box-shadow:0 0 8px #22d3ee !important;border-radius:0 !important}
+.product{color:#bfdbfe !important;font-weight:600 !important;font-size:15px !important}
+.title{color:#ffffff !important;font-family:'SG',sans-serif !important;font-size:40px !important;font-weight:700 !important}
+.title .badge{background:transparent !important;border:2px solid #22d3ee;color:#22d3ee !important;font-family:'PM',monospace;border-radius:4px !important;font-size:13px !important}
+.tagline{color:#dbeafe !important;font-size:16px !important}
+.box{background:rgba(10,32,68,.92) !important;border:1px solid rgba(56,189,248,.55) !important;border-radius:4px !important;padding:10px 13px !important}
+.box::before{width:100% !important;height:3px !important;bottom:auto !important;background:var(--accent) !important}
+.box::after{content:'';position:absolute;right:6px;bottom:6px;width:12px;height:12px;border-right:2px solid var(--accent);border-bottom:2px solid var(--accent);opacity:.7}
+.box h2{color:var(--accent) !important;font-family:'SG',sans-serif !important;font-weight:700 !important;border-bottom:1px dashed rgba(125,211,252,.4);padding-bottom:4px}
+.box h2 .n{font-family:'PM',monospace;color:#0a1a36;background:var(--accent);padding:0 6px;border-radius:2px;margin-right:8px;font-size:14px}
+.box p,.box li{color:#e6f0ff !important;font-weight:420 !important}
+.box b,.box strong{color:#ffffff !important;font-weight:650 !important}
+.c1,.c6{--accent:#22d3ee}.c2,.c7{--accent:#7dd3fc}.c3,.c8{--accent:#fbbf24}.c4,.c9{--accent:#5eead4}.c5,.c10{--accent:#a5b4fc}
+.box li:before{background:var(--accent) !important;border-radius:0 !important}
+.code{font-family:'PM',monospace !important;background:#051229 !important;color:#a5f3fc !important;border:1px solid rgba(34,211,238,.45) !important;white-space:pre !important;border-radius:3px}
+.tbl td,.tbl th{border:1px solid rgba(125,211,252,.3) !important;color:#e6f0ff !important}
+.tbl th{background:rgba(34,211,238,.18) !important;color:#ffffff !important}
+.box li code,.tbl td code,.box p code{font-family:'PM',monospace;color:#67e8f9;font-weight:600}
+.pill{background:rgba(34,211,238,.12) !important;border:1px solid #22d3ee !important;color:#ecfeff !important;font-weight:600;border-radius:3px !important}
+.arr{color:#fbbf24 !important}
+.iq{--accent:#fbbf24}.kp{--accent:#5eead4}.flowbox{--accent:#22d3ee}
+.iq ol{color:#e6f0ff !important}
+.footer{border-top:1px dashed rgba(125,211,252,.4) !important;color:#93c5fd !important}
+.footer .handle{color:#22d3ee !important;font-weight:700}
+.box p,.box li{font-size:15.2px !important;line-height:1.36 !important}.box h2{font-size:19px !important;margin-bottom:6px}.tbl td,.tbl th{font-size:13.8px !important;padding:3px 6px}.code{font-size:13.6px !important;line-height:1.45 !important}.iq ol{font-size:14.8px !important;line-height:1.38 !important}.pill{font-size:13.4px !important}
+.pill{white-space:nowrap;display:inline-block !important;margin:3px 0 !important}.flowbox p{line-height:2 !important}
+</style>
+<div class="box c1"><h2><span class="n">01</span>Documents screen basics</h2><ul>
+<li>Main menu <b>Documents</b>: unique <b>Document</b> code, upload a file, or reference a web site / file location by URL</li>
+<li>Upload stores the file name + <b>yyyymmddhhmm</b> in <b>File Path</b>; original <b>Filename</b> kept</li>
+<li>File Path starting <code>http://</code> <code>https://</code> <code>//</code> <code>\\</code> <code>ftp://</code> opens as a URL</li>
+<li>All editions; <b>upload not in Business Edition</b></li></ul></div>
+<div class="box c2"><h2><span class="n">02</span>External files: URLxxx</h2>
+<div class="code">Install parameter: URL + File Type
+URLPDF = \\mycompany\myserver.com\documents\PDFs
+Documents form File Path: PDFattachment.pdf
+=> ...\documents\PDFs\PDFattachment.pdf</div>
+<ul><li>System finds the URL for the type, then adds the record's File Path</li>
+<li>External source also possible: <b>HxGN AKMS</b> integration</li></ul></div>
+<div class="box c3"><h2><span class="n">03</span>File types &amp; security</h2><ul>
+<li>Optional <b>White List</b> in <code>MPConfiguration.xml</code>: any other type is rejected</li>
+<li>Always blocked: <code>exe com bat dll js</code> + Linux <code>o a so elf prx pff bin</code></li>
+<li>Executable <b>content</b> is rejected even if the extension was renamed</li>
+<li>Print/Copy options only for <code>.pdf .jpg .jpeg .gif .png .doc .docx</code></li></ul></div>
+<div class="box c4"><h2><span class="n">04</span>7 ways to attach</h2>
+<table class="tbl"><tr><th>Where</th><th>How</th></tr>
+<tr><td>Documents tab</td><td><b>Add Document</b> (existing) / <b>Create/Upload Document</b></td></tr>
+<tr><td>Documents tab</td><td><b>Upload Multiple Documents</b> (Ctrl/Shift)</td></tr>
+<tr><td>Toolbar icon</td><td>Click, or drag files onto it</td></tr>
+<tr><td>Preview Sidebar</td><td>Drag &amp; drop on the sidebar</td></tr>
+<tr><td>Import Configuration</td><td><b>Batch Document Upload</b> tab: Organization, Add, In Queue, Upload</td></tr>
+<tr><td>Checklist tabs</td><td>Add/Edit Checklist Item Documents</td></tr>
+<tr><td>Documents List tab</td><td>New or existing documents</td></tr></table>
+<ul><li>Blank code = auto number; blank Description = file name</li></ul></div>
+<div class="box c5"><h2><span class="n">05</span>Lock, history, revert</h2><ul>
+<li><b>Lock Document</b> fills Locked By; only that user can upload or unlock</li>
+<li><b>Break Document Lock</b>: delivered hidden, for document managers</li>
+<li><b>Upload History</b> tab: older files + attribute snapshot, <b>View</b> or <b>Revert Document</b></li>
+<li>History only for <b>Uploaded</b> type, not File system type</li></ul></div>
+<div class="box c6"><h2><span class="n">06</span>Print/Copy related</h2><ul>
+<li><b>Copy to WO</b>, <b>Print with WO</b>, <b>Copy Document</b>, <b>Copy Link</b></li>
+<li><b>Copy to PO</b>, <b>Print with PO</b>, <b>Print with Report</b></li>
+<li>Options depend on parent: Department shows only Print with Report</li>
+<li>Replace with an unsupported type: options auto-unchecked after a warning</li></ul></div>
+<div class="box c7"><h2><span class="n">07</span>Document authorizations</h2>
+<div class="code">DOCUAUTH = ON   (default OFF)
+User Groups > Document Authorizations
+  Add Authorization > Document Class
+  [ ] Insert  [ ] Update  [ ] Delete</div>
+<ul><li>No record for a class = its uploaded docs are <b>invisible</b> to the group</li>
+<li>Update covers replace, revert, lock, unlock, break lock</li>
+<li>File type documents: not controlled</li></ul></div>
+<div class="box c8"><h2><span class="n">08</span>Document Requests</h2><ul>
+<li><b>Document Request</b> screen: <b>New Document</b> or <b>Update Existing</b></li>
+<li>Class + custom fields from <code>DOCU</code> entity; Class protected on Update Existing</li>
+<li>Document created/updated <b>only after approval</b>; Approval Workflow supported</li>
+<li><b>Lock Document on Approval</b> locks it with the approver's User ID</li>
+<li>Approved requests are fully protected</li></ul></div>
+<div class="box c9"><h2><span class="n">09</span>Install parameters</h2>
+<table class="tbl"><tr><th>Param</th><th>ON / values</th><th>Default</th></tr>
+<tr><td><code>DOCOPEN</code></td><td>Open in new browser window (OFF = download)</td><td>OFF</td></tr>
+<tr><td><code>DOCUAUTH</code></td><td>Document authorizations on</td><td>OFF</td></tr>
+<tr><td><code>RELTDOCS</code></td><td>Sidebar adds child-entity docs</td><td>OFF</td></tr>
+<tr><td><code>SCALEFIT</code></td><td>Images auto-scale to window</td><td>OFF</td></tr>
+<tr><td><code>CLSDOCS</code></td><td>BOTH / LIST / OFF: class docs</td><td>OFF</td></tr></table></div>
+<div class="box c10"><h2><span class="n">10</span>Which docs show where</h2><ul>
+<li><b>Where Used</b> tab: view / <b>Remove Document Association</b>; no delete while associations exist</li>
+<li><b>Equipment Classes</b> tab: link to class/category/equipment so task plan docs only show for matching equipment</li>
+<li><b>Documents List</b> tab (grid + Source columns): WO, PO, Case Mgmt (+Tasks), Assets, Positions, Systems, Locations</li></ul></div>
+<div class="bottom">
+<div class="box flowbox"><h2>Flow</h2><p><span class="pill">Document record</span><span class="arr">→</span><span class="pill">Upload / URL</span><span class="arr">→</span><span class="pill">Associate to entity</span><span class="arr">→</span><span class="pill">Class + DOCUAUTH</span><span class="arr">→</span><span class="pill">Request + approve</span><span class="arr">→</span><span class="pill">Upload History</span></p></div>
+<div class="box iq"><h2>Consultant tips</h2><ol>
+<li>Add auth records for every class <b>before</b> DOCUAUTH = ON</li>
+<li>Trim the shared popup: Screen Designer on Documents, tab Create/Upload Document Popup</li>
+<li>CLSDOCS BOTH slow? Use LIST or OFF</li></ol></div>
+<div class="box kp"><h2>Key points</h2><ul>
+<li>One document, many entities</li>
+<li>Lock + Request = control</li>
+<li>5 key params, default OFF</li></ul></div>
+</div>
+
+</div>
+  <div class="footer">
+    <span class="note">Not affiliated with Octave · educational summary</span>
+    <span class="handle">Rahul Kumar</span>
+  </div>
+</div>
+</body></html>
