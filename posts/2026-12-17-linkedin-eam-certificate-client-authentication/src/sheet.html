@@ -1,0 +1,261 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>/* Octave Attune EAM LinkedIn cheat-sheet theme
+   Colours from octave.com CSS tokens (--oct-*), Nov 2026.
+   Fonts: Inter / Geist Mono stand in for proprietary Octave Sans / Display.
+   Do NOT embed the Octave logo (trademark). */
+
+@font-face{font-family:'Inter';src:url('file:///usr/share/fonts/truetype/sand-box/google/Inter/Inter-VariableFont_opsz,wght.ttf');font-weight:100 900;font-style:normal}
+@font-face{font-family:'Geist Mono';src:url('file:///usr/share/fonts/truetype/sand-box/google/Geist Mono/GeistMono-VariableFont_wght.ttf');font-weight:100 900;font-style:normal}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1620px;overflow:hidden}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  background:#1a1a1f;
+  color:#e7ebf2;
+  position:relative;
+}
+/* subtle orbit / wireframe feel — no logo */
+body::before{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 80% 50% at 110% -10%, rgba(0,0,255,.18), transparent 55%),
+    radial-gradient(ellipse 60% 40% at -15% 110%, rgba(244,102,0,.14), transparent 50%),
+    radial-gradient(ellipse 50% 35% at 90% 90%, rgba(255,0,199,.10), transparent 55%);
+}
+body::after{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.35;
+  background:
+    repeating-linear-gradient(115deg, transparent 0 46px, rgba(178,183,196,.04) 46px 47px);
+}
+
+.frame{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;padding:18px 24px 14px}
+.accent-bar{
+  height:4px;border-radius:2px;margin-bottom:10px;flex:0 0 auto;
+  background:linear-gradient(90deg,#0000ff 0%,#03ffff 22%,#f46600 48%,#ff00c7 74%,#9933ff 100%);
+}
+
+.header{flex:0 0 auto;margin-bottom:8px}
+.eyebrow{
+  display:flex;align-items:center;gap:10px;margin-bottom:6px;
+  font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#b2b7c4;font-weight:600;
+}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:#03ffff;box-shadow:0 0 8px #03ffff}
+.product{
+  font-size:14px;color:#6f7480;font-weight:500;letter-spacing:.02em;margin-bottom:8px;
+}
+.title{
+  font-size:32px;font-weight:700;color:#fff;letter-spacing:-.02em;line-height:1.15;
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.title .badge{
+  font-size:12px;font-weight:700;letter-spacing:.14em;
+  background:linear-gradient(90deg,#0000ff,#03ffff);
+  color:#fff;padding:5px 10px;border-radius:999px;text-transform:uppercase;
+}
+.tagline{font-size:15px;color:#b2b7c4;margin-top:6px;line-height:1.35;font-weight:450}
+
+.grid{
+  flex:1 1 auto;min-height:0;
+  display:grid;grid-template-columns:1fr 1fr;gap:9px;align-content:stretch;
+}
+.box{
+  background:rgba(62,64,71,.55);
+  border:1px solid rgba(178,183,196,.18);
+  border-radius:10px;
+  padding:9px 11px;
+  position:relative;
+  overflow:hidden;
+  backdrop-filter:blur(2px);
+}
+.box::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--accent,#03ffff);
+}
+.box h2{
+  font-size:17px;font-weight:700;color:var(--accent,#03ffff);
+  margin-bottom:5px;line-height:1.2;letter-spacing:-.01em;
+}
+.box p,.box li{font-size:14.2px;line-height:1.30;color:#e7ebf2;font-weight:450}
+.box ul{list-style:none;padding:0}
+.box li{padding-left:14px;position:relative;margin-bottom:3px}
+.box li:before{
+  content:'';position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:1px;
+  background:var(--accent,#03ffff);opacity:.85;
+}
+.box b,.box strong{color:#fff;font-weight:650}
+
+/* accent cycle for numbered sections */
+.c1{--accent:#03ffff}.c2{--accent:#f46600}.c3{--accent:#7890ee}
+.c4{--accent:#4fff00}.c5{--accent:#ff00c7}.c6{--accent:#fff500}
+.c7{--accent:#03ffff}.c8{--accent:#9933ff}.c9{--accent:#f46600}.c10{--accent:#1e88e5}
+
+.code{
+  font-family:'Geist Mono',ui-monospace,monospace;
+  font-size:12.5px;line-height:1.4;color:#e7ebf2;
+  background:rgba(26,26,31,.75);
+  border:1px dashed rgba(178,183,196,.28);
+  border-radius:6px;padding:6px 8px;margin:4px 0 6px;
+  white-space:pre-wrap;word-break:break-word;
+}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.tbl th,.tbl td{
+  border:1px solid rgba(178,183,196,.22);
+  padding:3px 6px;text-align:left;color:#e7ebf2;
+}
+.tbl th{
+  background:rgba(0,0,255,.22);color:#fff;font-weight:650;
+}
+.flow{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:4px;row-gap:6px}
+.pill{
+  background:rgba(0,0,255,.18);
+  border:1px solid rgba(3,255,255,.35);
+  border-radius:6px;padding:4px 8px;
+  font-size:12.5px;color:#03ffff;font-weight:650;
+}
+.arr{color:#f46600;font-size:14px;font-weight:700}
+
+.bottom{
+  grid-column:1/-1;
+  display:grid;grid-template-columns:1.15fr 1.05fr .9fr;gap:10px;
+}
+.bottom .box{min-height:0}
+.iq h2{color:#f46600}
+.iq{--accent:#f46600}
+.iq ol{padding-left:18px;font-size:13.5px;line-height:1.35;color:#e7ebf2}
+.iq li{margin-bottom:3px;padding-left:0}
+.iq li:before{content:none;display:none}
+.kp{--accent:#4fff00}
+.kp h2{color:#4fff00}
+.flowbox{--accent:#03ffff}
+.flowbox h2{color:#03ffff}
+
+.footer{
+  flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;
+  margin-top:8px;padding-top:7px;
+  border-top:1px solid rgba(178,183,196,.16);
+  font-size:12px;color:#6f7480;
+}
+.footer .handle{font-family:'Geist Mono',monospace;color:#b2b7c4;font-size:13px}
+.footer .note{letter-spacing:.04em}
+</style></head>
+<body>
+<div class="frame">
+  <div class="accent-bar"></div>
+  <div class="header">
+  <div class="eyebrow"><span class="dot"></span>Security · Attune EAM</div>
+  <div class="product">Octave Attune EAM (formerly HxGN EAM)</div>
+  <div class="title">Certificate-Based Client Authentication <span class="badge">Cheat sheet</span></div>
+  <div class="tagline">Log in to EAM with a PIV/CAC card: Apache mutual TLS, CRL/OCSP checks, CLNTAUTH, CAETYPE and CALOGOUT.</div>
+</div>
+<div class="grid">
+<style>
+@font-face{font-family:'AB';src:url('file:///usr/share/fonts/truetype/sand-box/google/Archivo Black/ArchivoBlack-Regular.ttf')}
+@font-face{font-family:'AR';src:url('file:///usr/share/fonts/truetype/sand-box/google/Archivo/Archivo-VariableFont_wdth,wght.ttf');font-weight:100 900}
+@font-face{font-family:'FC';src:url('file:///usr/share/fonts/truetype/sand-box/google/Fira Code/FiraCode-VariableFont_wght.ttf');font-weight:300 700}
+body{background:#0b0b0b !important;color:#f5f5f5 !important;font-family:'AR','Inter',sans-serif !important}
+body::before{background:none !important;opacity:1 !important}
+body::after{background:repeating-linear-gradient(-45deg, transparent 0 34px, rgba(255,212,0,.035) 34px 36px) !important;opacity:1 !important}
+.accent-bar{background:repeating-linear-gradient(-45deg,#ffd400 0 16px,#0b0b0b 16px 32px) !important;height:10px !important;border-radius:0 !important;border:1px solid #ffd400}
+.eyebrow{color:#ffd400 !important;font-family:'FC',monospace;font-weight:600 !important;letter-spacing:.16em}.eyebrow .dot{background:#ffd400 !important;box-shadow:none !important;border-radius:0 !important;transform:rotate(45deg)}
+.product{color:#ffffff !important;font-weight:700 !important;font-size:16px !important;letter-spacing:.01em}
+.title{color:#ffd400 !important;font-family:'AB','AR',sans-serif !important;font-size:38px !important;font-weight:400 !important;letter-spacing:-.01em;text-transform:uppercase}
+.title .badge{background:#ffd400 !important;color:#0b0b0b !important;font-family:'AB',sans-serif;border-radius:0 !important;font-size:14px !important;padding:6px 12px !important;letter-spacing:.12em}
+.tagline{color:#f1f1f1 !important;font-size:16.5px !important;font-weight:500 !important}
+.box{background:#161616 !important;border:1.5px solid #3a3a3a !important;border-radius:0 !important;padding:10px 13px !important}
+.box::before{width:6px !important;background:var(--accent) !important}
+.box h2{color:#ffd400 !important;font-family:'AR',sans-serif !important;font-weight:800 !important;text-transform:uppercase;letter-spacing:.02em;border-bottom:2px solid #ffd400;padding-bottom:4px}
+.box h2 .n{font-family:'FC',monospace;color:#0b0b0b;background:#ffd400;padding:0 6px;margin-right:8px;font-size:14px;font-weight:700}
+.box p,.box li{color:#f3f3f3 !important;font-weight:450 !important}
+.box b,.box strong{color:#ffe566 !important;font-weight:700 !important}
+.c1,.c2,.c3,.c4,.c5,.c6,.c7,.c8,.c9,.c10{--accent:#ffd400}
+.box li:before{background:#ffd400 !important;border-radius:0 !important}
+.code{font-family:'FC',monospace !important;background:#000000 !important;color:#ffe566 !important;border:1px solid #ffd400 !important;border-left:5px solid #ffd400 !important;white-space:pre-wrap !important;overflow-wrap:anywhere;border-radius:0}
+.tbl td,.tbl th{border:1px solid #4a4a4a !important;color:#f3f3f3 !important}
+.tbl th{background:#ffd400 !important;color:#0b0b0b !important;font-weight:800}
+.box li code,.tbl td code,.box p code{font-family:'FC',monospace;color:#ffe566;font-weight:600}
+.pill{background:#ffd400 !important;border:1px solid #ffd400 !important;color:#0b0b0b !important;font-weight:700;border-radius:0 !important}
+.arr{color:#ffd400 !important}
+.iq,.kp,.flowbox{--accent:#ffd400}
+.iq h2,.kp h2,.flowbox h2{color:#ffd400 !important}
+.iq ol{color:#f3f3f3 !important}
+.footer{border-top:2px solid #ffd400 !important;color:#cfcfcf !important}
+.footer .handle{color:#ffd400 !important;font-weight:700;font-family:'FC',monospace !important}
+.box p,.box li{font-size:15px !important;line-height:1.34 !important}.box h2{font-size:18px !important;margin-bottom:6px}.tbl td,.tbl th{font-size:13.6px !important;padding:3px 6px}.code{font-size:12.4px !important;line-height:1.42 !important}.iq ol{font-size:14.5px !important;line-height:1.36 !important}.pill{font-size:13px !important}
+.pill{white-space:nowrap;display:inline-block !important;margin:3px 0 !important}.flowbox p{line-height:2 !important}
+.grid{gap:7px !important}.box{padding:7px 12px !important}.box h2{margin-bottom:4px !important;padding-bottom:3px !important}.box li{margin-bottom:2px !important}.code{margin:3px 0 4px !important;padding:4px 7px !important;line-height:1.32 !important}.header{margin-bottom:6px !important}
+</style>
+
+<div class="box c1"><h2><span class="n">01</span>What it is</h2><ul>
+<li>Delivered with the <b>EAM 11.3 (201804)</b> patch; a hot fix is supported on 11.3 patch level <b>201802</b></li>
+<li>Supports login with a <b>PIV</b> (personal identity verification) or <b>CAC</b> (common access card)</li>
+<li>Based on <b>mutual authentication</b>: the client presents a certificate, the server validates it, then finds the matching record in the EAM database</li>
+<li><b>No AD/ADFS server</b> needed, and no username/password prompt</li></ul></div>
+<div class="box c2"><h2><span class="n">02</span>Scope &amp; prerequisites</h2><ul>
+<li><b>Only browser logins</b> are covered</li>
+<li><b>Web service calls</b> and <b>eSignature status changes</b> still use username and password</li>
+<li>Apache must already be configured for <b>SSL</b>, with working server certificates</li>
+<li>An EAM admin must <b>create a user record for each user</b> before client authentication is enabled</li></ul></div>
+<div class="box c3"><h2><span class="n">03</span>Apache: minimum settings</h2>
+<p>In <code>ssl.conf</code>, inside <code>&lt;VirtualHost_default_:443&gt;</code>. <code>ca-chain.cert.pem</code> holds the intermediate + root CA certificates.</p>
+<div class="code">SSLVerifyClient require
+SSLVerifyDepth 10
+SSLCACertificateFile C:/inforEAM/apache/certificates/ca-chain.cert.pem</div>
+<p>Web service clients in the install? Set <code>SSLVerifyClient optional</code>. Even then, <b>no browser login works without a certificate</b>.</p></div>
+<div class="box c4"><h2><span class="n">04</span>Revocation: CRL</h2>
+<div class="code">SSLCARevocationCheck chain
+SSLCARevocationFile C:/inforEAM/apache/certificates/ca-chain.crl.pem</div><ul>
+<li>Without <code>no_crl_for_cert_ok</code>, a CRL must exist for <b>each</b> certificate in the chain</li>
+<li>e.g. <code>chain no_crl_for_cert_ok</code>: use a CRL if present, otherwise assume not revoked</li>
+<li>Apache does <b>not</b> refresh expired CRLs: automate a nightly download; <b>restart Apache</b> after replacing a CRL file</li></ul></div>
+<div class="box c5"><h2><span class="n">05</span>Revocation: OCSP</h2>
+<div class="code">SSLOCSPEnable on</div><ul>
+<li>Apache's OCSP check is <b>quite strict</b>: if any certificate in the chain has no OCSP responder, the check fails</li>
+<li>See the mod_ssl docs for more OCSP options, e.g. a self-run global OCSP responder</li></ul></div>
+<div class="box c6"><h2><span class="n">06</span>Pass cert data + header guard</h2>
+<p><code>ssl.conf</code>: pass client cert info to app server</p>
+<div class="code">SSLOptions +StdEnvVars
+&lt;IfModule mod_headers.c&gt;
+RequestHeader set SSL_CLIENT_VERIFY "%{SSL_CLIENT_VERIFY}s"
+RequestHeader set SSL_CLIENT_S_DN "%{SSL_CLIENT_S_DN}s"
+&lt;/IfModule&gt;</div>
+<p><code>httpd.conf</code>: guard <b>right above</b> <code>Include conf/ssl.conf</code></p>
+<div class="code">&lt;IfModule mod_headers.c&gt;
+RequestHeader unset SSL_CLIENT_VERIFY
+RequestHeader unset SSL_CLIENT_S_DN
+&lt;/IfModule&gt;</div></div>
+<div class="box c7"><h2><span class="n">07</span>Install parameters</h2>
+<table class="tbl"><tr><th>Param</th><th>Purpose</th><th>Values</th></tr>
+<tr><td><code>CLNTAUTH</code></td><td>Client authentication on/off</td><td>NO, YES</td></tr>
+<tr><td><code>CAETYPE</code></td><td>External code extracted from the certificate, stored in <code>r5users.usr_externcode</code> (External User ID on Users)</td><td>CN, EDIPI</td></tr>
+<tr><td><code>CALOGOUT</code></td><td>URL the user is sent to on logout</td><td>your company URL</td></tr></table>
+<p style="margin-top:4px"><b>CN</b> = Common Name from the Distinguished Subject Name. <b>EDIPI</b> = 10-digit number extracted from the Common Name.</p></div>
+<div class="box c8"><h2><span class="n">08</span>First login &amp; linking</h2><ul>
+<li>Browser asks the user to <b>pick a personal certificate</b>; no certificate → bad SSL connection error, no page loads</li>
+<li>Certificate already linked → user is logged in</li>
+<li>Not linked → login page: <i>"Client authentication credentials not found. First time manual login is required."</i> User logs in once with username/password</li>
+<li>Then the certificate is linked (per <code>CAETYPE</code>), user + password expiration are set to <b>2099</b>: <i>"Client authentication was successfully linked to your user."</i></li>
+<li>A <b>different certificate</b> + login <b>overwrites the old link without warning</b></li></ul></div>
+<div class="box c9"><h2><span class="n">09</span>Unlink &amp; edge cases</h2><ul>
+<li><b>My Account → Unlink Certificate</b>: user removes their own link, no admin needed; next login follows the first-time flow</li>
+<li>Login page opened <b>without HTTPS</b>: <i>"Client authentication was not successful."</i></li>
+<li><b>Caller/portal users</b> follow the same flow, but to unlink, an admin logs into the main application and blanks <b>External Contact ID / External Caller ID</b></li></ul></div>
+<div class="bottom">
+<div class="box flowbox"><h2>Flow</h2><p><span class="pill">Apache SSL</span><span class="arr">→</span><span class="pill">ssl.conf client verify</span><span class="arr">→</span><span class="pill">Create users</span><span class="arr">→</span><span class="pill">CLNTAUTH = YES</span><span class="arr">→</span><span class="pill">Pick certificate</span><span class="arr">→</span><span class="pill">One manual login</span><span class="arr">→</span><span class="pill">Linked</span></p></div>
+<div class="box iq"><h2>Consultant tips</h2><ol>
+<li>Create every user record <b>before</b> enabling client auth</li>
+<li>Put CRL refresh on a schedule and restart Apache after each refresh</li>
+<li>Keep the <code>RequestHeader unset</code> guard above <code>Include conf/ssl.conf</code></li></ol></div>
+<div class="box kp"><h2>Key points</h2><ul>
+<li>PIV/CAC login, no AD/ADFS</li>
+<li>Browser logins only</li>
+<li>3 params: CLNTAUTH, CAETYPE, CALOGOUT</li></ul></div>
+</div>
+
+</div>
+  <div class="footer">
+    <span class="note">Not affiliated with Octave · educational summary</span>
+    <span class="handle">Rahul Kumar</span>
+  </div>
+</div>
+</body></html>
