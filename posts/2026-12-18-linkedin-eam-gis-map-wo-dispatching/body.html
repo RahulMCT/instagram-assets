@@ -1,0 +1,114 @@
+<style>
+@font-face{font-family:'PJ';src:url('file:///usr/share/fonts/truetype/sand-box/google/Plus Jakarta Sans/PlusJakartaSans-VariableFont_wght.ttf');font-weight:200 800}
+@font-face{font-family:'MA';src:url('file:///usr/share/fonts/truetype/sand-box/google/Manrope/Manrope-VariableFont_wght.ttf');font-weight:200 800}
+@font-face{font-family:'JB';src:url('file:///usr/share/fonts/truetype/sand-box/google/JetBrains Mono/JetBrainsMono-VariableFont_wght.ttf');font-weight:100 800}
+body{background:#f1effb !important;color:#1d1a33 !important;font-family:'MA','Inter',sans-serif !important}
+body::before{background:linear-gradient(115deg,#5b21b6 0%,#4f46e5 45%,#2563eb 100%) !important;opacity:1 !important;bottom:auto !important;height:176px !important}
+body::after{background:none !important;opacity:0 !important}
+.frame{padding-top:14px !important}
+.accent-bar{height:5px !important;border-radius:3px !important;background:linear-gradient(90deg,#f472b6,#c084fc,#60a5fa,#22d3ee) !important;margin-bottom:10px !important}
+.eyebrow{color:#e9d5ff !important;font-weight:700 !important;letter-spacing:.14em}.eyebrow .dot{background:#f0abfc !important;box-shadow:none !important}
+.product{color:#ffffff !important;font-weight:800 !important;font-size:16.5px !important;letter-spacing:.01em}
+.title{color:#ffffff !important;font-family:'PJ',sans-serif !important;font-size:38px !important;font-weight:800 !important;letter-spacing:-.02em}
+.title .badge{background:#ffffff !important;color:#5b21b6 !important;border-radius:999px !important;font-size:13px !important;padding:6px 13px !important;letter-spacing:.12em;font-weight:800}
+.tagline{color:#ede9fe !important;font-size:16px !important;font-weight:500 !important}
+.grid{margin-top:14px !important}
+.box{background:#ffffff !important;border:1px solid #ddd6fe !important;border-radius:14px !important;box-shadow:0 2px 8px rgba(76,29,149,.08) !important;padding:10px 13px !important;backdrop-filter:none !important}
+.box::before{width:5px !important;background:linear-gradient(180deg,#7c3aed,#2563eb) !important;border-radius:14px 0 0 14px}
+.box h2{color:#4c1d95 !important;font-family:'PJ',sans-serif !important;font-weight:800 !important;letter-spacing:-.01em}
+.box h2 .n{display:inline-block;font-family:'JB',monospace;color:#ffffff;background:linear-gradient(135deg,#7c3aed,#2563eb);border-radius:7px;padding:1px 7px;margin-right:8px;font-size:13.5px;font-weight:700}
+.box p,.box li{color:#1f1b33 !important;font-weight:450 !important}
+.box b,.box strong{color:#3b0764 !important;font-weight:750 !important}
+.c1,.c2,.c3,.c4,.c5,.c6,.c7,.c8,.c9,.c10{--accent:#7c3aed}
+.box li:before{background:#7c3aed !important;border-radius:50% !important}
+.code{font-family:'JB',monospace !important;background:#1e1b4b !important;color:#e0e7ff !important;border:none !important;border-left:4px solid #a78bfa !important;white-space:pre-wrap !important;overflow-wrap:anywhere;border-radius:8px}
+.tbl td,.tbl th{border:1px solid #ddd6fe !important;color:#1f1b33 !important}
+.tbl tr:nth-child(even) td{background:#f7f5ff !important}
+.tbl th{background:#ede9fe !important;color:#3b0764 !important;font-weight:800}
+.box li code,.tbl td code,.box p code{font-family:'JB',monospace;color:#5b21b6;font-weight:650;background:#f3f0ff;padding:0 3px;border-radius:3px}
+.pill{background:#ede9fe !important;border:1.5px solid #a78bfa !important;color:#4c1d95 !important;font-weight:700;border-radius:999px !important}
+.arr{color:#7c3aed !important}
+.iq,.kp,.flowbox{--accent:#7c3aed}
+.iq h2,.kp h2,.flowbox h2{color:#4c1d95 !important}
+.iq ol{color:#1f1b33 !important}
+.footer{border-top:1.5px solid #c4b5fd !important;color:#4c4668 !important}
+.footer .handle{color:#4c1d95 !important;font-weight:700;font-family:'JB',monospace !important}
+.box p,.box li{font-size:15px !important;line-height:1.34 !important}.box h2{font-size:18px !important;margin-bottom:6px}.tbl td,.tbl th{font-size:13.6px !important;padding:3px 6px}.code{font-size:12.6px !important;line-height:1.42 !important}.iq ol{font-size:14.5px !important;line-height:1.36 !important}.pill{font-size:13px !important}
+.pill{white-space:nowrap;display:inline-block !important;margin:3px 0 !important}.flowbox p{line-height:2 !important}
+.grid{gap:7px !important}.box{padding:6px 11px 6px 13px !important}.box h2{font-size:16.5px !important;margin-bottom:3px !important}.box p,.box li{font-size:13.6px !important;line-height:1.28 !important}.box li{margin-bottom:1.5px !important}.tbl td,.tbl th{font-size:12.6px !important;padding:2px 5px !important;line-height:1.25}.code{font-size:12px !important;line-height:1.3 !important;margin:2px 0 3px !important;padding:4px 7px !important}.iq ol{font-size:13.2px !important;line-height:1.3 !important}.pill{font-size:12px !important;padding:3px 7px !important}.header{margin-bottom:4px !important}.grid{margin-top:10px !important}.title{font-size:36px !important}
+.grid{align-content:start !important;grid-auto-rows:max-content !important}
+</style>
+
+<div class="box c1"><h2><span class="n">01</span>What it is</h2><ul>
+<li>For <b>work supervisors and dispatchers</b>: map-based view of crew/employee and WO activity locations, to dispatch work fast</li>
+<li>For sites that skip complex scheduling and put activities in a crew/employee <b>work queue</b> to start ASAP, ideally the <b>closest</b> one</li>
+<li>Screen code <code>WSGWOD</code>. <b>GIS is not required</b>; dispatching works without a map</li>
+<li>One WO activity can go to <b>any number of employees and/or crews</b>; Dispatch Date can be a <b>future date</b></li></ul></div>
+<div class="box c2"><h2><span class="n">02</span>Required &amp; optional setup</h2><ul>
+<li><b>Menu</b>: not in the R5 user group menu; add it on the <b>Menus</b> tab for the User Group</li>
+<li><b>Employees MUST be created</b>; crews are optional</li>
+<li>Eligible: WO Status not ‘Awaiting Release’ or ‘Completed’, activity <b>Completed</b> not checked</li>
+<li><b>Dispatch Labor</b> tab for Work Order is a menu option, not flagged to always display</li>
+<li><b>Map</b>: <code>CDKEY</code> without GIS Module, or <code>GISSERV</code> missing/invalid → <b>no error</b>; map minimized, Available Crews/Employees maximized</li></ul></div>
+<div class="box c3"><h2><span class="n">03</span>Organization options</h2>
+<table class="tbl"><tr><th>Option</th><th>What it does</th></tr>
+<tr><td><code>ACTDISST</code></td><td>Activity dispatched status: user status set as the activity <b>Assignment Status</b> when dispatched. Blank = unchanged</td></tr>
+<tr><td><code>ACTDISCP</code></td><td>Activity dispatching complete: <b>comma-delimited</b> user statuses meaning dispatched work is done and the employee/crew is ready for the next activity</td></tr></table><ul>
+<li>Dispatch record flagged <b>complete</b> when Assignment Status = any <code>ACTDISCP</code> value, <b>or</b> Completed is checked</li>
+<li><code>ACTDISCP</code> blank → only the Completed checkbox does it. Multiple values allowed, e.g. Ready for Review, Approved</li></ul></div>
+<div class="box c4"><h2><span class="n">04</span>Locations: mobile breadcrumbs</h2><ul>
+<li>Enable breadcrumb tracking to show last known locations; see install params <code>GPSLSRCD</code> and <code>GPSLSINT</code></li>
+<li>No breadcrumbs → no location on the map, but they <b>can still be dispatched</b></li>
+<li>From <code>r5mobilelbsdata</code> on the EAM server: only as current as each device's <b>last sync</b></li>
+<li>Crew location = the crew employee with <b>‘Determines Crew Location for Dispatching’</b> checked (Employee screen)</li>
+<li>Limitation: <b>no real-time GPS</b>; breadcrumbs are used instead</li></ul></div>
+<div class="box c5"><h2><span class="n">05</span>WO activity list</h2><ul>
+<li>Listed: WO system status not ‘Awaiting Release’ or ‘Completed’, activity not completed, Assignment Status not in <code>ACTDISCP</code></li>
+<li>Select with left click, add with <b>ctrl-click / shift-click</b>; selection refreshes map icons and the Available / Dispatched sections</li>
+<li>Standard grid incl. WO &amp; activity <b>UDFs</b>; Dataspy can auto-run on open; double-click opens the Work Order</li>
+<li>Dispatched → small <b>green checkbox</b> on the priority icon; <b>Dispatched</b> grid field is a Dataspy filter. Icon is <b>gray</b> unless colored by priority</li>
+<li><b>WO Authorization</b>: needs update rights for WO Status and Type. <b>Department Security</b>: affects list and Available Employees, not crews or Dispatched section</li></ul></div>
+<div class="box c6"><h2><span class="n">06</span>Map area</h2><ul>
+<li>ESRI GIS map service, as on <b>GIS Map Search</b>; shows WO activities, employee and crew locations</li>
+<li>Several activities on one equipment → a <b>number</b> next to the icon. Linear equipment → icon at the WO <b>From Point</b></li>
+<li>List ↔ map selection is linked; a map selection <b>re-sorts the list</b> with selected records on top</li>
+<li>Employees/crews show on the map only if in the Available or Dispatched sections</li>
+<li>Right click on employee/crew icon: <b>View/Update Dispatch Labor</b> (sequence, delete dispatch record, hours), <b>Edit Crew</b>, <b>Dispatch</b> (only if activities selected)</li></ul></div>
+<div class="box c7"><h2><span class="n">07</span>Filters &amp; parameters</h2><ul>
+<li><b>Parameters</b> callout: Work Order Org., Dispatch Date, Show Profile Pictures, Shift, Supervisor, Trade, Department, Class (employee), Class (crew)</li>
+<li><b>Work Order Org. and Dispatch Date are required</b>; Dispatch Date defaults to system date</li>
+<li><b>Save Parameters</b> saves user defaults (not WO Org./Dispatch Date) but does <b>not</b> refresh; <b>Run</b> refreshes but does <b>not</b> save</li>
+<li>Multi-select fields: max <b>10</b> values, comma-delimited, <code>%</code> wildcard allowed</li>
+<li>Also: <b>Create Crew</b>, <b>Show Qualified Only</b>, <b>Show Available Only</b>, <b>Match Trade</b>, <b>Quick Search</b></li>
+<li>Profile pictures: max <b>1,000</b> available crews + employees shown with pictures, <b>20,000</b> without</li></ul></div>
+<div class="box c8"><h2><span class="n">08</span>Who shows as available</h2>
+<table class="tbl"><tr><th>Rule</th><th>Effect</th></tr>
+<tr><td>Tradesperson</td><td>Only employees with <b>Tradesperson</b> checked; crew members aren't shown individually</td></tr>
+<tr><td><code>WOQUAL</code></td><td>On → <b>Show Qualified Only</b> shown, selected by default. Employee needs <b>all</b> qualifications; a crew qualifies if members <b>together</b> cover them</td></tr>
+<tr><td>Match Trade</td><td>Selected by default. Employee has 1 trade, so selected activities must share it; crew needs ≥1 member per activity trade</td></tr>
+<tr><td>People Required</td><td>Employees shown only if = 1; crews need members ≥ largest People Required</td></tr>
+<tr><td>Shift param</td><td>If set: only that shift's employees/crews, plus those on no shift</td></tr></table>
+<p style="margin-top:3px">With <code>WOQUAL</code> on, qualifications are enforced on <b>Dispatch</b> even if Show Qualified Only is unselected.</p></div>
+<div class="box c9"><h2><span class="n">09</span>Dispatch hours &amp; availability</h2>
+<div class="code">Dispatch Hrs. = Hours Remaining / (Duration * People Required)</div><ul>
+<li>With booked labor, denominator = <code>[Duration - (System Date - Earliest Date Worked) * People Required]</code>; if 0 or negative, use <b>1</b></li>
+<li>Summed per activity; completed dispatch records excluded; rounded to nearest integer</li>
+<li><b>Show Available Only</b>: only those with Remaining Available Hrs. ≥ total Dispatch Hrs. of selected activities</li>
+<li>Remaining Available Hrs. = available hours for Dispatch Date (from shifts) − total Dispatch Hrs.</li></ul></div>
+<div class="box c10"><h2><span class="n">10</span>Crews, dispatch records &amp; mobile</h2><ul>
+<li><b>Dispatch (+)</b> creates a dispatch record per selected activity, on the <b>Dispatch Labor</b> tab; these records are the <b>only output</b> of the screen</li>
+<li><b>Remove</b> in Dispatched Crews/Employees deletes the dispatch records for the selected activities</li>
+<li>Dispatched section shows only crews/employees dispatched to <b>all</b> selected activities</li>
+<li><b>Create Crew</b> needs ≥1 activity selected; temporary by default; org = WO Org. <b>Create Crew and Dispatch</b> does both at once</li>
+<li><b>Mobile Offline</b> also downloads WOs with an activity dispatched to the employee (Dispatch Date ≤ system date). Crew dispatches reach only the member with <b>Determines Crew Location for Dispatching</b> checked</li></ul></div>
+<div class="bottom">
+<div class="box flowbox"><h2>Flow</h2><p><span class="pill">Add to menu</span><span class="arr">→</span><span class="pill">Set parameters</span><span class="arr">→</span><span class="pill">Filter list / map</span><span class="arr">→</span><span class="pill">Select activities</span><span class="arr">→</span><span class="pill">Pick crew/employee</span><span class="arr">→</span><span class="pill">Dispatch (+)</span><span class="arr">→</span><span class="pill">Mobile download</span></p></div>
+<div class="box iq"><h2>Consultant tips</h2><ol>
+<li>Set <code>ACTDISST</code> and <code>ACTDISCP</code> early so dispatch state shows on the activity</li>
+<li>Mark one member per crew as <b>Determines Crew Location for Dispatching</b>, or crew work never reaches mobile</li>
+<li>Tell dispatchers locations are only as fresh as the last mobile sync</li></ol></div>
+<div class="box kp"><h2>Key points</h2><ul>
+<li>GIS optional, employees required</li>
+<li>2 org options: ACTDISST, ACTDISCP</li>
+<li>Only output: Dispatch Labor records</li></ul></div>
+</div>
