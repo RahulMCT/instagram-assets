@@ -1,0 +1,100 @@
+<style>
+@font-face{font-family:'JBM';src:url('file:///usr/share/fonts/truetype/sand-box/google/JetBrains Mono/JetBrainsMono-VariableFont_wght.ttf');font-weight:100 800}
+@font-face{font-family:'PJS';src:url('file:///usr/share/fonts/truetype/sand-box/google/Plus Jakarta Sans/PlusJakartaSans-VariableFont_wght.ttf');font-weight:200 800}
+body{background:#07090a !important;color:#e4efe6 !important;font-family:'PJS',sans-serif !important}
+body::before{background:repeating-linear-gradient(0deg,rgba(57,255,106,.025) 0 1px,transparent 1px 4px),radial-gradient(ellipse 70% 40% at 100% 0%,rgba(57,255,106,.10),transparent 60%),radial-gradient(ellipse 60% 35% at 0% 100%,rgba(255,176,0,.08),transparent 60%) !important}
+body::after{display:none}
+.accent-bar{height:6px;background:linear-gradient(90deg,#39ff6a,#b6ff3b 50%,#ffb000) !important}
+.eyebrow{color:#39ff6a !important;font-family:'JBM',monospace !important}.eyebrow .dot{background:#39ff6a !important;box-shadow:0 0 8px #39ff6a !important}
+.product{color:#b7c9bc !important;font-family:'JBM',monospace !important;font-weight:700 !important;font-size:16px !important}
+.title{color:#f2fff4 !important;font-family:'JBM',monospace !important;font-weight:800 !important;font-size:36px !important}
+.title::before{content:'$ ';color:#39ff6a}
+.title .badge{background:#ffb000 !important;color:#07090a !important;font-family:'JBM',monospace !important}
+.tagline{color:#c9d8cd !important;font-size:15.5px !important}
+.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;gap:8px !important;margin-top:8px !important}
+.box{background:#0e1311 !important;border:1px solid #2f4d39 !important;border-radius:6px !important;box-shadow:none;padding:7px 11px 8px !important}
+.box::before{top:0;bottom:0;left:0;width:3px !important}
+.box h2{color:var(--accent) !important;font-family:'JBM',monospace !important;font-weight:800 !important;font-size:17px !important;display:flex;gap:8px;align-items:center;margin-bottom:4px !important}
+.box h2 .n{color:#07090a;background:var(--accent);padding:0 6px;border-radius:3px;font-size:13px}
+.box p,.box li{color:#e2ece5 !important;font-weight:500 !important;font-size:14.4px !important;line-height:1.32 !important}
+.box li{margin-bottom:2px !important}
+.box b,.box strong{color:#ffffff !important;font-weight:750 !important}
+.c1,.c3,.c5,.c7,.c9{--accent:#39ff6a}.c2,.c4,.c6,.c8,.c10{--accent:#ffb000}
+.code{font-family:'JBM',monospace !important;background:#030504 !important;color:#7dffa0 !important;border:1px solid #2f4d39 !important;white-space:pre-wrap !important;font-size:12.8px !important;line-height:1.4 !important;margin:3px 0 2px !important;padding:5px 8px !important}
+.tbl{margin-top:3px !important}
+.tbl td,.tbl th{border:1px solid #2f4d39 !important;color:#e2ece5 !important;font-size:12.9px !important;padding:2px 6px !important;line-height:1.28}
+.tbl th{background:#173022 !important;color:#39ff6a !important;font-family:'JBM',monospace}
+.tbl td:first-child code{white-space:nowrap}
+.tbl td code,.box li code,.box p code,.iq code,.kp code{font-family:'JBM',monospace;color:#ffcc55;font-weight:600}
+.pill{background:#102018 !important;border:1px solid #39ff6a !important;color:#e9ffee !important;font-family:'JBM',monospace;font-size:12.4px !important;padding:3px 7px !important;white-space:nowrap;display:inline-block !important;margin:3px 0 !important}
+.arr{color:#ffb000 !important}
+.iq,.kp,.flowbox{--accent:#39ff6a}.iq{--accent:#ffb000}
+.iq h2{color:#ffb000 !important}
+.iq ol{color:#e2ece5 !important;font-size:13.6px !important;line-height:1.34 !important}
+.bottom{grid-template-columns:1.2fr 1.05fr .85fr !important;gap:8px !important}
+.flowbox p{line-height:2 !important}
+.footer{border-top:1px solid #2f4d39 !important;color:#9fb3a5 !important}
+.footer .handle{color:#39ff6a !important;font-family:'JBM',monospace !important;font-weight:700}
+.vf{display:flex;flex-direction:column;align-items:flex-start;margin-top:2px}
+.vf .pill{margin:0 !important}
+.vf .dn{color:#ffb000;font-weight:800;font-size:14px;line-height:1;margin:1px 0 1px 14px;font-family:'JBM',monospace}
+.bottom{grid-template-columns:1.25fr 1.05fr .8fr !important}
+</style>
+
+<div class="box c1"><h2><span class="n">1</span>Three levels of security</h2><ul>
+<li><b>User ID and Password</b>: required to use the HxGN EAM Mobile Offline app</li>
+<li><b>HxGN EAM security configuration</b>: controls what data the user can see and what actions they can take on it</li>
+<li><b>Data Protection</b>: handled by the mobile OS (iOS / Android)</li></ul></div>
+<div class="box c2"><h2><span class="n">2</span>Login: User ID and password</h2><ul>
+<li>The app user must enter a <b>valid User ID and Password</b> combination to get access</li>
+<li>Password rules are configured in the <b>HxGN EAM application</b> through Install Parameters</li>
+<li>11 password parameters: <code>PASS*</code> (9) and <code>SECUPW*</code> (2)</li></ul></div>
+<div class="box c3"><h2><span class="n">3</span>Password complexity parameters</h2>
+<table class="tbl"><tr><th style="white-space:nowrap">Parameter</th><th>Description</th></tr>
+<tr><td><code>PASSMINL</code></td><td>Minimum password length</td></tr>
+<tr><td><code>PASSMNAN</code></td><td>Minimum number of non-alphanumeric characters</td></tr>
+<tr><td><code>PASSMNLR</code></td><td>Minimum number of lower-case characters</td></tr>
+<tr><td><code>PASSMNNB</code></td><td>Minimum number of numerical characters</td></tr>
+<tr><td><code>PASSMNUP</code></td><td>Minimum number of upper-case characters</td></tr>
+<tr><td><code>PASSSAID</code></td><td>Can the User's ID be used as their password? <b>YES</b> or <b>NO</b></td></tr>
+<tr><td><code>PASSUPER</code></td><td>Is password verification case sensitive or not?</td></tr></table></div>
+<div class="box c4"><h2><span class="n">4</span>Password age, reuse and reset</h2>
+<table class="tbl"><tr><th style="white-space:nowrap">Parameter</th><th>Description</th></tr>
+<tr><td><code>PASSMNLF</code></td><td>Minimum days before a user can change the password again; <b>0</b> turns this check off</td></tr>
+<tr><td><code>SECUPWEP</code></td><td>Days after which the user must change the password</td></tr>
+<tr><td><code>SECUPWRP</code></td><td>Days after which a user can reuse a password</td></tr>
+<tr><td><code>PASSRSET</code></td><td>Shows the <b>Password Reset</b> option on the Login screen</td></tr></table>
+<ul><li><b>PASSRSET flow:</b> user enters a valid User ID → if an email address is set for it, the password is reset to a <b>random value</b> and marked <b>expired</b> → user must change it right after logging in with the system-generated password</li></ul></div>
+<div class="box c5"><h2><span class="n">5</span>IdP login with OAuth</h2><ul>
+<li>Mobile Offline also supports logging in <b>directly using a customer-specified IdP with OAuth</b></li>
+<li>The app does <b>not</b> have access to the user's credentials</li>
+<li>The app does <b>not</b> store the credentials on the device</li>
+<li>It receives a <b>token</b> to access data from the HxGN EAM application server</li></ul>
+<div class="code">IdP (OAuth) → token → EAM application server
+credentials never stored on the device</div></div>
+<div class="box c6"><h2><span class="n">6</span>EAM security: access scope</h2><ul>
+<li><b>Organization Security</b>: which Organizations the user has access to, and their permissions within each</li>
+<li><b>User Security</b>: privileges such as <b>Mobile Administrator</b>, <b>Biometrics</b>, <b>Mobile Setting Changes</b></li>
+<li><b>User Group Security</b>: which screens and associated panels the user can access, and their <b>Query/Insert/Update/Delete</b> privileges on them</li>
+<li><b>Department Security</b>: which Departments the user can access, and their privileges within that Department</li></ul></div>
+<div class="box c7"><h2><span class="n">7</span>EAM security: status and WOs</h2><ul>
+<li><b>Status Authorization</b>: for a particular record status, which statuses the user is authorized to change to</li>
+<li><b>eRecords and eSignature</b>: based on status change, which record types record an <b>eRecord</b> (snapshot) and/or an <b>eSignature</b> (re-enter user id and password)</li>
+<li><b>Work Order Authorizations</b>: Query/Insert/Update/Delete privileges for particular work orders based on <b>WO Type + WO Status</b> combinations</li></ul></div>
+<div class="box c8"><h2><span class="n">8</span>Data protection on the device</h2><ul>
+<li>The app uses the <b>native OS capabilities</b> to protect data on the device</li></ul>
+<table class="tbl"><tr><th>OS</th><th>How data is protected</th></tr>
+<tr><td><b>iOS</b></td><td>Data protection turns on automatically once the user sets an active passcode; the system encrypts and decrypts behind the scenes. Apple offers several levels; Mobile Offline applies the <b>highest, "Complete"</b>: the app file is accessible <b>only when the device is unlocked</b></td></tr>
+<tr><td><b>Android</b></td><td>Three ways to store data exist; Mobile Offline uses <b>"Internal Storage"</b>: data is accessible <b>only to the EAM Mobile Offline app</b></td></tr></table></div>
+<div class="bottom">
+<div class="box flowbox"><h2>Flow</h2><div class="vf"><span class="pill">1 · Set password parameters</span><span class="dn">↓</span><span class="pill">2 · Login: User ID + password, or IdP (OAuth)</span><span class="dn">↓</span><span class="pill">3 · EAM security: Org, Dept, User, User Group</span><span class="dn">↓</span><span class="pill">4 · Status Auth, eRecords/eSignature, WO Auth</span><span class="dn">↓</span><span class="pill">5 · OS data protection (iOS / Android)</span></div></div>
+<div class="box iq"><h2>Consultant tips</h2><ol>
+<li>Review all 7 EAM security areas (Org, User, User Group, Status, eRecords/eSignature, Department, WO Authorizations) for mobile users</li>
+<li>With <code>PASSRSET</code>, the reset only happens if the User ID has an email address specified</li>
+<li>IdP/OAuth login keeps credentials off the device: only a token is used</li></ol></div>
+<div class="box kp"><h2>Key points</h2><ul>
+<li>3 layers: login, EAM config, OS</li>
+<li>11 password parameters</li>
+<li>iOS: "Complete"</li>
+<li>Android: Internal Storage</li></ul></div>
+</div>
