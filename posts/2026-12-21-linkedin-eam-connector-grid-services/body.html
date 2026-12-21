@@ -1,0 +1,116 @@
+<style>
+@font-face{font-family:'OUT';src:url('file:///usr/share/fonts/truetype/sand-box/google/Outfit/Outfit-VariableFont_wght.ttf');font-weight:100 900}
+@font-face{font-family:'DMS';src:url('file:///usr/share/fonts/truetype/sand-box/google/DM Sans/DMSans-VariableFont_opsz,wght.ttf');font-weight:100 900}
+@font-face{font-family:'DMM';src:url('file:///usr/share/fonts/truetype/sand-box/google/DM Mono/DMMono-Medium.ttf');font-weight:500}
+body{background:#e9ecf1 !important;color:#1f2733 !important;font-family:'DMS',sans-serif !important}
+body::before{background:radial-gradient(ellipse 60% 35% at 100% 0%,rgba(186,160,255,.25),transparent 60%),radial-gradient(ellipse 55% 30% at 0% 100%,rgba(140,220,190,.25),transparent 60%) !important}
+body::after{display:none}
+.accent-bar{height:8px;background:linear-gradient(90deg,#8fd3b6,#a9c7f5 25%,#c6b5f5 50%,#f5b9c9 75%,#f7d38c) !important}
+.eyebrow{color:#5b6475 !important;font-family:'OUT',sans-serif !important;font-weight:600 !important}.eyebrow .dot{background:#8a6cf0 !important;box-shadow:none !important}
+.product{color:#4a5363 !important;font-family:'OUT',sans-serif !important;font-weight:600 !important;font-size:16px !important}
+.title{color:#18202b !important;font-family:'OUT',sans-serif !important;font-weight:800 !important;font-size:38px !important}
+.title .badge{background:#f5b9c9 !important;color:#5a1d2e !important;font-family:'OUT',sans-serif !important;border-radius:999px !important;font-weight:700 !important}
+.tagline{color:#3a4352 !important;font-size:15.5px !important}
+.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;gap:9px !important;margin-top:8px !important}
+.box{background:var(--bg) !important;border:1px solid var(--bd) !important;border-radius:14px !important;box-shadow:0 1px 2px rgba(20,30,50,.06) !important;padding:8px 12px 9px !important}
+.box::before{display:none !important}
+.box h2{color:var(--accent) !important;font-family:'OUT',sans-serif !important;font-weight:800 !important;font-size:18px !important;display:flex;gap:8px;align-items:center;margin-bottom:4px !important}
+.box h2 .n{color:#fff;background:var(--accent);width:22px;height:22px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:13px}
+.box p,.box li{color:#1f2733 !important;font-weight:500 !important;font-size:15px !important;line-height:1.32 !important}
+.box li{margin-bottom:2px !important}
+.box b,.box strong{color:#0f1620 !important;font-weight:750 !important}
+.c1{--bg:#e2f5ec;--bd:#b7e2cd;--accent:#1d7a55}.c2{--bg:#e6effc;--bd:#bcd2f3;--accent:#2457a6}
+.c3{--bg:#eee8fc;--bd:#d0c3f3;--accent:#5b3cc4}.c4{--bg:#fde9ef;--bd:#f3c3d1;--accent:#a8264e}
+.c5{--bg:#fdf3dc;--bd:#efd8a0;--accent:#8a5a00}.c6{--bg:#e0f3f6;--bd:#b2dde5;--accent:#0f6f80}
+.c7{--bg:#fdeadf;--bd:#f2c7ad;--accent:#a6461a}.c8{--bg:#eaf3df;--bd:#c8dfae;--accent:#4b7a1c}
+.code{font-family:'DMM',monospace !important;background:#ffffff !important;color:#1f2733 !important;border:1px solid var(--bd) !important;border-radius:8px !important;white-space:pre-wrap !important;font-size:12.8px !important;line-height:1.4 !important;margin:4px 0 2px !important;padding:5px 8px !important}
+.tbl{margin-top:3px !important;background:#fff;border-radius:6px}
+.tbl td,.tbl th{border:1px solid var(--bd) !important;color:#1f2733 !important;font-size:12.8px !important;padding:2px 6px !important;line-height:1.28}
+.tbl th{background:var(--accent) !important;color:#fff !important;font-family:'OUT',sans-serif}
+.tbl td code,.box li code,.box p code,.iq code,.kp code{font-family:'DMM',monospace;color:var(--accent);font-weight:500;font-size:.93em}
+.pill{background:#fff !important;border:1px solid var(--bd) !important;color:#1f2733 !important;font-family:'DMM',monospace;font-size:12.2px !important;padding:3px 8px !important;border-radius:999px !important;white-space:nowrap;display:inline-block !important;margin:0 !important}
+.flowbox{--bg:#eee8fc;--bd:#d0c3f3;--accent:#5b3cc4}.iq{--bg:#e2f5ec;--bd:#b7e2cd;--accent:#1d7a55}.kp{--bg:#fdf3dc;--bd:#efd8a0;--accent:#8a5a00}
+.iq ol,.kp ul{color:#1f2733 !important;font-size:13.4px !important;line-height:1.33 !important}
+.bottom{grid-template-columns:1.2fr 1.1fr .9fr !important;gap:9px !important}
+.footer{border-top:1px solid #c9ced8 !important;color:#5b6475 !important}
+.footer .handle{color:#5b3cc4 !important;font-family:'OUT',sans-serif !important;font-weight:700}
+.vf{display:flex;flex-direction:column;align-items:flex-start;margin-top:2px}
+.vf .dn{color:#5b3cc4;font-weight:800;font-size:13px;line-height:1;margin:1px 0 1px 16px}
+</style>
+<div class="box c1"><h2><span class="n">1</span>What grid web services are</h2><ul>
+<li>Web services that run <b>predefined database queries</b> and return <b>multiple records in XML</b></li>
+<li>Used to query <b>business data</b> or as a <b>list of values (LOV)</b> to validate field entry</li>
+<li><b>Grid</b> = base query (tables + joins). Security checks on the user ID are embedded, so this part <b>cannot be changed</b></li>
+<li><b>Dataspy</b> = filters, sort and displayed fields on top of a grid. A default Dataspy always exists</li></ul></div>
+<div class="box c2"><h2><span class="n">2</span>The three grid services</h2>
+<table class="tbl"><tr><th>Service</th><th>Returns</th></tr>
+<tr><td><code>MP0118_GetGridHeaderData_001</code></td><td>Data <b>+ definitions</b>: FIELDS, Dataspy names/IDs in TOOLBAR</td></tr>
+<tr><td><code>MP0116_GetGridDataOnly_001</code></td><td>Same query, <b>no TOOLBAR / FIELDS</b>, so a smaller response</td></tr>
+<tr><td><code>MP0117_GetGridDataOnlyCache_001</code></td><td>More rows from the <b>server cache</b> of the same session</td></tr></table>
+<ul><li>Responses are XML: grid SOAP bodies, with headers as in the Web Services Toolkit</li></ul></div>
+<div class="box c3"><h2><span class="n">3</span>REQUEST_TYPE + GRID_TYPE</h2>
+<div class="code">HeaderData : LIST.HEAD_DATA.STORED | LOV.HEAD_DATA.STORED
+DataOnly   : LIST.DATA_ONLY.STORED | LOV.DATA_ONLY.STORED
+DataCache  : LIST.DATA_ONLY.CACHE</div>
+<ul><li><code>GRID_TYPE TYPE</code> is <b>"LIST"</b> or <b>"LOV"</b></li>
+<li>LOV grids accept substitution values via <code>LOV_PARAMETER</code> (ALIAS_NAME, TYPE, VALUE)</li>
+<li>System LOV params: <code>parameter.language</code>, <code>parameter.r5user</code>, <code>parameter.userfunction</code>, <code>parameter.gridname</code></li></ul></div>
+<div class="box c4"><h2><span class="n">4</span>Key GRID attributes</h2>
+<table class="tbl"><tr><th>Attribute</th><th>Meaning</th></tr>
+<tr><td><code>GRID_NAME / GRID_ID</code></td><td>One of them is required</td></tr>
+<tr><td><code>NUMBER_OF_ROWS_FIRST_RETURNED</code></td><td>An optimum, not a maximum (default <b>500</b>)</td></tr>
+<tr><td><code>CURSOR_POSITION</code></td><td>Start row (default <b>1</b>)</td></tr>
+<tr><td><code>USER_FUNCTION_NAME</code></td><td>Presentation security; required for most grids, set to the <b>screen's function name</b></td></tr>
+<tr><td><code>TERSERESPONSE</code></td><td>Abbreviated XML (default false)</td></tr>
+<tr><td><code>CACHE_REQUEST</code> / <code>LOCALIZE_RESULT</code></td><td>Both default <b>true</b></td></tr></table></div>
+<div class="box c5"><h2><span class="n">5</span>Runtime filters + sort</h2>
+<div class="code">&lt;MULTIADDON_FILTERS&gt;
+ &lt;MADDON_FILTER SEQNUM="1" LPAREN="true"
+  ALIAS_NAME="organization" OPERATOR="BEGINS"
+  VALUE="rg" RPAREN="false" JOINER="OR"/&gt;
+ &lt;MADDON_FILTER SEQNUM="2" LPAREN="false"
+  ALIAS_NAME="organization" OPERATOR="BEGINS"
+  VALUE="o" RPAREN="true" JOINER="AND"/&gt;
+ &lt;MADDON_FILTER SEQNUM="3" ALIAS_NAME="workordernum"
+  OPERATOR="BEGINS" VALUE="100"/&gt;
+&lt;/MULTIADDON_FILTERS&gt;
+&lt;ADDON_SORT ALIAS_NAME="workordernum" TYPE="ASC"/&gt;</div>
+<ul><li>Adds: <code>(organization like 'rg%' or organization like 'o%') and workordernum like '100%'</code></li>
+<li>Filters are <b>AND-ed</b> to the existing where clause; the last JOINER is ignored</li></ul></div>
+<div class="box c6"><h2><span class="n">6</span>Comparison operators</h2>
+<table class="tbl"><tr><th>OPERATOR</th><th>SQL equivalent</th></tr>
+<tr><td><code>=</code> / <code>!=</code></td><td>equal / not equal</td></tr>
+<tr><td><code>IS EMPTY</code> / <code>NOT EMPTY</code></td><td>IS NULL / IS NOT NULL</td></tr>
+<tr><td><code>CONTAINS</code></td><td>LIKE '%value%'</td></tr>
+<tr><td><code>BEGINS</code> / <code>ENDS</code></td><td>LIKE 'value%' / LIKE '%value'</td></tr>
+<tr><td><code>IN</code></td><td>IN (1,2,3) or IN ('a','b','c')</td></tr>
+<tr><td><code>&gt; &lt; &gt;= &lt;=</code></td><td>also accepts <code>=&gt;</code> and <code>=&lt;</code></td></tr></table>
+<ul><li>Relative dates: last week = <code>&gt;= "-7"</code></li></ul></div>
+<div class="box c7"><h2><span class="n">7</span>Reading the response</h2>
+<div class="code">GRIDRESULT &gt; GRID &gt; METADATA | DATA | FIELDS
+&lt;ROW id="1"&gt;&lt;d n="16"&gt;Released&lt;/d&gt;...&lt;/ROW&gt;</div>
+<ul><li><code>d n="…"</code> maps to <code>FIELDS aliasnum</code>; the <b>name</b> attribute gives the column alias</li>
+<li>Only <b>GetGridHeaderData</b> returns FIELDS: save them to parse later responses</li>
+<li>METADATA: <code>RECORDS</code>, <code>CLIENTROWS</code>, <code>MORERECORDPRESENT</code>, <code>CURRENTCURSORPOSITION</code>, <code>GRIDID</code>, <code>DATASPYID</code></li>
+<li>No rows returned = the DATA element is missing</li></ul></div>
+<div class="box c8"><h2><span class="n">8</span>Paging and the session cache</h2><ul>
+<li>10,000 records: first call returns 500, then each <b>GetGridDataOnlyCache</b> call returns the next 500 (cursor <b>501</b>, then +500)</li>
+<li>Set <code>CURSOR_POSITION</code> from the last <code>CURRENTCURSORPOSITION</code></li>
+<li>Reuse the <b>SOAP session ID</b>: a new session every call soon exceeds the <b>seat limit</b></li>
+<li>Cache holds only the <b>last three different grids</b> per session and is flushed when the session drops</li></ul></div>
+<div class="bottom">
+<div class="box flowbox"><h2>Flow</h2><div class="vf">
+<span class="pill">GetGridHeaderData → save FIELDS + session ID</span><span class="dn">↓</span>
+<span class="pill">MORERECORDPRESENT? → GetGridDataOnlyCache</span><span class="dn">↓</span>
+<span class="pill">CURSOR_POSITION = CURRENTCURSORPOSITION</span><span class="dn">↓</span>
+<span class="pill">Fresh data later → GetGridDataOnly</span></div></div>
+<div class="box iq"><h2>Consultant tips</h2><ol>
+<li>Filter with <b>MULTIADDON_FILTERS</b> instead of pulling the whole grid</li>
+<li>Always set <b>USER_FUNCTION_NAME</b> to the screen function</li>
+<li>Use <b>TERSERESPONSE</b> to shrink the XML</li>
+<li>Read grid/Dataspy metadata via the <code>BEWS*</code> grids (Appendix B)</li></ol></div>
+<div class="box kp"><h2>Key points</h2><ul>
+<li>Grid = fixed, secured base query</li>
+<li>Dataspy = what you can change</li>
+<li><code>MP0123_ConnectorRequest_001</code> writes only to <b>R5OP*</b> and a few related tables</li></ul></div>
+</div>
