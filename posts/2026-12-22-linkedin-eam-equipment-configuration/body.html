@@ -1,0 +1,161 @@
+<style>
+@font-face{font-family:'HDG';src:url('file:///usr/share/fonts/truetype/sand-box/google/Bitter/Bitter-VariableFont_wght.ttf');font-weight:100 900}
+@font-face{font-family:'BDY';src:url('file:///usr/share/fonts/truetype/sand-box/google/Albert Sans/AlbertSans-VariableFont_wght.ttf');font-weight:100 900}
+@font-face{font-family:'MNO';src:url('file:///usr/share/fonts/truetype/sand-box/google/DM Mono/DMMono-Medium.ttf');font-weight:400 700}
+
+/* Theme (5): Warm Sand / Cream with Charcoal Text & Burnt-Orange Accents */
+body{background:#f5efe4 !important;color:#231f1a !important;font-family:'BDY',sans-serif !important}
+body::before{background:radial-gradient(ellipse 65% 32% at 95% 0%,rgba(194,65,12,.11),transparent 60%),radial-gradient(ellipse 55% 28% at 5% 100%,rgba(180,83,9,.09),transparent 60%) !important}
+body::after{display:none}
+.accent-bar{height:8px;background:linear-gradient(90deg,#9a3412 0%,#c2410c 35%,#d97706 70%,#2f6f5e 100%) !important}
+.eyebrow{color:#6b5b4b !important;font-family:'MNO',monospace !important;font-weight:600 !important;letter-spacing:.08em !important}
+.eyebrow .dot{background:#c2410c !important;box-shadow:none !important}
+.product{color:#574a3d !important;font-family:'BDY',sans-serif !important;font-weight:700 !important;font-size:16px !important;letter-spacing:.01em !important}
+.title{color:#1c1612 !important;font-family:'HDG',Georgia,serif !important;font-weight:800 !important;font-size:39px !important;letter-spacing:-.015em !important}
+.title .badge{background:#c2410c !important;color:#fff9f0 !important;font-family:'MNO',monospace !important;border-radius:6px !important;font-weight:700 !important;font-size:13px !important;letter-spacing:.08em !important;padding:4px 10px !important}
+.tagline{color:#4a3f35 !important;font-size:15.5px !important;font-weight:500 !important;border-bottom:2px solid #dfd3bf;padding-bottom:8px;margin-bottom:2px !important}
+.grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr) !important;gap:10px !important;margin-top:8px !important}
+.box{background:#fffcf6 !important;border:1.5px solid #dfd3bf !important;border-top:4px solid var(--accent) !important;border-radius:10px !important;box-shadow:0 2px 5px rgba(58,38,18,.06) !important;padding:9px 13px 10px !important}
+.box::before{display:none !important}
+.box h2{color:#1c1612 !important;font-family:'HDG',Georgia,serif !important;font-weight:800 !important;font-size:17.5px !important;display:flex;gap:8px;align-items:center;margin-bottom:5px !important}
+.box h2 .n{color:#fff9f0;background:var(--accent);min-width:22px;height:22px;border-radius:5px;display:inline-flex;align-items:center;justify-content:center;font-family:'MNO',monospace;font-size:12.5px;font-weight:700;padding:0 5px}
+.box p,.box li{color:#29231d !important;font-weight:500 !important;font-size:14.8px !important;line-height:1.33 !important}
+.box li{margin-bottom:3px !important}
+.box li::before{background:var(--accent) !important}
+.box b,.box strong{color:#17120e !important;font-weight:750 !important}
+.c1{--accent:#c2410c}.c2{--accent:#9a3412}.c3{--accent:#b45309}.c4{--accent:#2f6f5e}
+.c5{--accent:#92400e}.c6{--accent:#c2410c}.c7{--accent:#7c2d12}.c8{--accent:#2f6f5e}
+.code{font-family:'MNO',monospace !important;background:#241e19 !important;color:#f7ede0 !important;border:1px solid #3c3128 !important;border-radius:7px !important;white-space:pre-wrap !important;font-size:12.5px !important;line-height:1.4 !important;margin:5px 0 3px !important;padding:6px 9px !important}
+.code .hl{color:#fb923c;font-weight:700}
+.tbl{margin-top:4px !important;background:#fffcf6;border-radius:6px;overflow:hidden;border-collapse:collapse;width:100%}
+.tbl td,.tbl th{border:1px solid #dfd3bf !important;color:#29231d !important;font-size:12.8px !important;padding:3px 6px !important;line-height:1.28}
+.tbl th{background:#2a221b !important;color:#fff9f0 !important;font-family:'MNO',monospace;font-weight:700;font-size:12px !important}
+.tbl td code,.box li code,.box p code,.iq code,.kp code{font-family:'MNO',monospace;color:#9a3412;background:#f7ead9;padding:0 4px;border-radius:4px;font-weight:600;font-size:.9em}
+.bottom{grid-template-columns:1.15fr 1.15fr .95fr !important;gap:10px !important;margin-top:10px !important}
+.flowbox{--accent:#c2410c;background:#fbf4e8 !important}.iq{--accent:#2f6f5e;background:#f3f7f4 !important}.kp{--accent:#b45309;background:#fdf6e7 !important}
+.vf{display:flex;flex-direction:column;gap:3px;align-items:flex-start;margin-top:4px}
+.dn{color:#c2410c;font-weight:800;font-size:13px;line-height:1;padding-left:10px}
+.pill{background:#fffcf6 !important;border:1.5px solid #d4bfa3 !important;color:#1c1612 !important;font-family:'MNO',monospace;font-size:12px !important;font-weight:600;padding:3px 8px !important;border-radius:6px !important;white-space:nowrap;display:inline-block !important;margin:0 !important}
+.iq ol,.kp ul{color:#29231d !important;font-size:13.5px !important;line-height:1.34 !important}
+.iq li,.kp li{margin-bottom:3px !important}
+.footer{border-top:1.5px solid #d8cab3 !important;color:#6b5b4b !important;font-weight:600 !important}
+.footer .handle{color:#9a3412 !important;font-family:'HDG',Georgia,serif !important;font-weight:800 !important}
+</style>
+
+  <div class="box c1">
+    <h2><span class="n">1</span>What It Is &amp; Two Core Screens</h2>
+    <ul>
+      <li>Replaces Upload Utility &amp; DB scripts for <b>fast, repeatable bulk equipment creation</b></li>
+      <li><b>Equipment Configurations</b>: defines a reusable template (stored internally as a <b>Profile</b>) for an <b>Asset, Position, or System</b> (<code>OBTP</code>)</li>
+      <li><b>Equipment Generation</b>: session-based screen that creates <i>N</i> records, full parent-child hierarchies (<b>infinite depth</b>), attachments &amp; commissioning WOs</li>
+      <li>Hidden <code>Object Code</code> &amp; <code>Object Type</code> (Profile) are system-assigned — useful in Flex Business Rules &amp; Grid Designer</li>
+    </ul>
+  </div>
+
+  <div class="box c2">
+    <h2><span class="n">2</span>Revision Control &amp; Approval (ETST)</h2>
+    <ul>
+      <li>Editable only in <b>Unfinished</b>; all fields &amp; tabs lock in <b>Request Approval</b> and <b>Approved</b></li>
+      <li>Approving a new revision automatically <b>supersedes</b> the prior approved revision and validates <b>org security + hierarchy rules</b> (e.g., System cannot be child of Asset)</li>
+      <li><b>Create New Revision</b> can copy <i>any</i> earlier revision — even Superseded — to revert cleanly</li>
+      <li><b>Not under revision control</b>: <b>Comments</b>, <b>Documents</b>, and <b>Translations</b> remain editable in any status</li>
+    </ul>
+  </div>
+
+  <div class="box c3">
+    <h2><span class="n">3</span>Coding Strategy vs Auto Number</h2>
+    <ul>
+      <li>Check <b>Auto Number</b> for standard EAM sequences, or build a <b>Manual Coding Strategy</b>: Prefix + Sequence Length (zero-padded from 1) + Suffix</li>
+      <li>Optional <b>Include Parent Code</b> + <b>Parent Code Separator</b> when created as a child</li>
+    </ul>
+    <div class="code"><span class="hl">Prefix  Suffix  Len  Sample       With Parent (-)</span>
+BUS-    -LX      3   BUS-012-LX   &lt;?&gt;-BUS-012-LX
+PU               5   PU01234      &lt;?&gt;-PU01234
+        -EXT     2   01-EXT       &lt;?&gt;-01-EXT</div>
+    <p style="margin-top:3px"><b>Sample Code</b> previews the format before generation.</p>
+  </div>
+
+  <div class="box c4">
+    <h2><span class="n">4</span>Child Structure &amp; Variable Qty</h2>
+    <ul>
+      <li><b>Configurations Associated</b> tab links approved or superseded child configs</li>
+      <li><b>Use Approved Revision</b>: checked = auto-updates when child gets a new approved rev; unchecked = <b>pins</b> an older child rev (e.g., legacy engine)</li>
+      <li>Use <b>EMRS</b> levels (System / Assembly / Component) + <b>Component Location</b> (e.g., <i>Left front</i>) to attach multiple identical children uniquely</li>
+      <li>Set <b>Default Qty</b> or enable <b>Allow Variable Quantity</b> (requires Min &amp; Max); <b>Exclude Equipment</b> on Details tab skips a branch (sets Qty = 0)</li>
+    </ul>
+  </div>
+
+  <div class="box c5">
+    <h2><span class="n">5</span>Template Tabs (Setup Data Only)</h2>
+    <ul>
+      <li>Define <b>Parts Associated, Meters, Warranties, Calibration, Test Points, PM Schedules, Maintenance Patterns, Safety, Permits, Depreciation</b></li>
+      <li>Only <b>setup attributes</b> are stored — no meter readings, warranty dates, PM due dates, or <code>From Date</code></li>
+      <li><b>Depreciation</b> uses <b>Relative Start</b> (e.g., <code>0 Days</code> at generation, or <code>1 Year</code> for a planned book-value step)</li>
+      <li><b>Structure</b> tab previews the full tree (child configs + parts); <b>Where Used</b> shows all parent configs</li>
+    </ul>
+  </div>
+
+  <div class="box c6">
+    <h2><span class="n">6</span>Generation Session &amp; Org Rules</h2>
+    <ul>
+      <li>Session requires a <b>non-common Organization</b>; set <b>Equipment Status</b> to <b>Installed</b>, <b>In Store</b>, or <b>Awaiting Purchase</b></li>
+      <li><i>In Store</i> / <i>Awaiting Purchase</i> require <code>Asset</code> type + Part + <b>Store / Bin / Lot</b></li>
+      <li><b>Create As Specific</b> (config) or <b>All Specific</b> (session) converts common templates into the session's specific org</li>
+      <li><b>Copy Data</b> checkboxes toggle each tab; <b>Details</b> tab overrides Dept, Location, Cost Code, Assigned To &amp; child Qty per hierarchy level</li>
+    </ul>
+  </div>
+
+  <div class="box c7">
+    <h2><span class="n">7</span>Two-Step Generation &amp; Batch Drivers</h2>
+    <p style="margin-bottom:4px"><b>Sync</b> if Generate Count &le; <code>GENEQMAX</code> (default 100); <b>Async</b> if &gt; <code>GENEQMAX</code>.</p>
+    <table class="tbl">
+      <tr><th>Status</th><th>Step 1: Equipment</th><th>Step 2: Transactional</th></tr>
+      <tr><td><b>Installed / In Store</b></td><td>Sync or <code>ECDRV</code></td><td>Sync or <code>ECDRV</code></td></tr>
+      <tr><td><b>Awaiting Purchase</b></td><td>Sync or <code>ECDRV</code></td><td>Delayed until receipt</td></tr>
+      <tr><td><b>Received (AP)</b></td><td>Already created</td><td>Batch driver <code>ECAPDRV</code></td></tr>
+    </table>
+    <ul style="margin-top:4px">
+      <li><b>Step 1</b>: Equipment + structure + Comments, Docs, Parts, Safety, Permits, Calibration, Test Points</li>
+      <li><b>Step 2</b>: Meters, Warranties, PMs, MPs, Depreciation, Commissioning WO</li>
+    </ul>
+  </div>
+
+  <div class="box c8">
+    <h2><span class="n">8</span>Org Options, Security &amp; Currency</h2>
+    <ul>
+      <li><code>GENEQMAX</code> (100): max count for synchronous generation</li>
+      <li><code>GENEQWRN</code> (<code>YES</code>/<code>NO</code>): allow generation when warnings exist</li>
+      <li><code>GENEQPMR</code> (<code>YES</code>/<code>NO</code>/<code>WARNING</code>): PM revision control behavior</li>
+      <li><b>Security at Generation</b>: Dept Security (not enforced on config screen), Status Auth, Job Type Auth &amp; e-Signatures are all validated before creating records</li>
+      <li><b>Cross-currency</b> common config: <code>Equip Value = Config Value / Exchange Rate</code> (valid rate required)</li>
+    </ul>
+  </div>
+
+<div class="bottom">
+  <div class="box flowbox">
+    <h2>Generation Flow</h2>
+    <div class="vf">
+      <span class="pill">1. Define &amp; Approve Config (ETST)</span><span class="dn">↓</span>
+      <span class="pill">2. New Session + Org + Count</span><span class="dn">↓</span>
+      <span class="pill">3. Details Overrides &amp; Preview</span><span class="dn">↓</span>
+      <span class="pill">4. Generate (Sync &le;100 / ECDRV)</span><span class="dn">↓</span>
+      <span class="pill">5. Equip &rarr; Transactional (ECAPDRV)</span>
+    </div>
+  </div>
+  <div class="box iq">
+    <h2>Consultant Tips</h2>
+    <ol>
+      <li>Size <b>Sequence Length</b> for lifetime volume — expanding 2&rarr;3 digits restarts numbering at <code>001</code></li>
+      <li>Activate <b>ECDRV</b> &amp; <b>ECAPDRV</b> on Job Setup; stalled async runs auto-retry after <b>60 min</b> via <i>Process Last Updated</i></li>
+      <li>Uncheck <b>Use Approved Revision</b> when modelling legacy or second-hand fleets with older subcomponents</li>
+    </ol>
+  </div>
+  <div class="box kp">
+    <h2>Key Points</h2>
+    <ul>
+      <li><b>Preview</b> codes are not reserved — another user can claim them before Generate</li>
+      <li><b>Categories</b> screen can push Calibration / Test Point updates to non-superseded configs</li>
+      <li><b>Commissioning WO</b> uses the config's Standard WO (locked on session)</li>
+    </ul>
+  </div>
+</div>
