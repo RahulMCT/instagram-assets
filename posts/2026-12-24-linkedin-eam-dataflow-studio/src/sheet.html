@@ -1,0 +1,410 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>/* Octave Attune EAM LinkedIn cheat-sheet theme
+   Colours from octave.com CSS tokens (--oct-*), Nov 2026.
+   Fonts: Inter / Geist Mono stand in for proprietary Octave Sans / Display.
+   Do NOT embed the Octave logo (trademark). */
+
+@font-face{font-family:'Inter';src:url('file:///usr/share/fonts/truetype/sand-box/google/Inter/Inter-VariableFont_opsz,wght.ttf');font-weight:100 900;font-style:normal}
+@font-face{font-family:'Geist Mono';src:url('file:///usr/share/fonts/truetype/sand-box/google/Geist Mono/GeistMono-VariableFont_wght.ttf');font-weight:100 900;font-style:normal}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1620px;overflow:hidden}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  background:#1a1a1f;
+  color:#e7ebf2;
+  position:relative;
+}
+/* subtle orbit / wireframe feel — no logo */
+body::before{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 80% 50% at 110% -10%, rgba(0,0,255,.18), transparent 55%),
+    radial-gradient(ellipse 60% 40% at -15% 110%, rgba(244,102,0,.14), transparent 50%),
+    radial-gradient(ellipse 50% 35% at 90% 90%, rgba(255,0,199,.10), transparent 55%);
+}
+body::after{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.35;
+  background:
+    repeating-linear-gradient(115deg, transparent 0 46px, rgba(178,183,196,.04) 46px 47px);
+}
+
+.frame{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;padding:18px 24px 14px}
+.accent-bar{
+  height:4px;border-radius:2px;margin-bottom:10px;flex:0 0 auto;
+  background:linear-gradient(90deg,#0000ff 0%,#03ffff 22%,#f46600 48%,#ff00c7 74%,#9933ff 100%);
+}
+
+.header{flex:0 0 auto;margin-bottom:8px}
+.eyebrow{
+  display:flex;align-items:center;gap:10px;margin-bottom:6px;
+  font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#b2b7c4;font-weight:600;
+}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:#03ffff;box-shadow:0 0 8px #03ffff}
+.product{
+  font-size:14px;color:#6f7480;font-weight:500;letter-spacing:.02em;margin-bottom:8px;
+}
+.title{
+  font-size:32px;font-weight:700;color:#fff;letter-spacing:-.02em;line-height:1.15;
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.title .badge{
+  font-size:12px;font-weight:700;letter-spacing:.14em;
+  background:linear-gradient(90deg,#0000ff,#03ffff);
+  color:#fff;padding:5px 10px;border-radius:999px;text-transform:uppercase;
+}
+.tagline{font-size:15px;color:#b2b7c4;margin-top:6px;line-height:1.35;font-weight:450}
+
+.grid{
+  flex:1 1 auto;min-height:0;
+  display:grid;grid-template-columns:1fr 1fr;gap:9px;align-content:stretch;
+}
+.box{
+  background:rgba(62,64,71,.55);
+  border:1px solid rgba(178,183,196,.18);
+  border-radius:10px;
+  padding:9px 11px;
+  position:relative;
+  overflow:hidden;
+  backdrop-filter:blur(2px);
+}
+.box::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--accent,#03ffff);
+}
+.box h2{
+  font-size:17px;font-weight:700;color:var(--accent,#03ffff);
+  margin-bottom:5px;line-height:1.2;letter-spacing:-.01em;
+}
+.box p,.box li{font-size:14.2px;line-height:1.30;color:#e7ebf2;font-weight:450}
+.box ul{list-style:none;padding:0}
+.box li{padding-left:14px;position:relative;margin-bottom:3px}
+.box li:before{
+  content:'';position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:1px;
+  background:var(--accent,#03ffff);opacity:.85;
+}
+.box b,.box strong{color:#fff;font-weight:650}
+
+/* accent cycle for numbered sections */
+.c1{--accent:#03ffff}.c2{--accent:#f46600}.c3{--accent:#7890ee}
+.c4{--accent:#4fff00}.c5{--accent:#ff00c7}.c6{--accent:#fff500}
+.c7{--accent:#03ffff}.c8{--accent:#9933ff}.c9{--accent:#f46600}.c10{--accent:#1e88e5}
+
+.code{
+  font-family:'Geist Mono',ui-monospace,monospace;
+  font-size:12.5px;line-height:1.4;color:#e7ebf2;
+  background:rgba(26,26,31,.75);
+  border:1px dashed rgba(178,183,196,.28);
+  border-radius:6px;padding:6px 8px;margin:4px 0 6px;
+  white-space:pre-wrap;word-break:break-word;
+}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.tbl th,.tbl td{
+  border:1px solid rgba(178,183,196,.22);
+  padding:3px 6px;text-align:left;color:#e7ebf2;
+}
+.tbl th{
+  background:rgba(0,0,255,.22);color:#fff;font-weight:650;
+}
+.flow{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:4px;row-gap:6px}
+.pill{
+  background:rgba(0,0,255,.18);
+  border:1px solid rgba(3,255,255,.35);
+  border-radius:6px;padding:4px 8px;
+  font-size:12.5px;color:#03ffff;font-weight:650;
+}
+.arr{color:#f46600;font-size:14px;font-weight:700}
+
+.bottom{
+  grid-column:1/-1;
+  display:grid;grid-template-columns:1.15fr 1.05fr .9fr;gap:10px;
+}
+.bottom .box{min-height:0}
+.iq h2{color:#f46600}
+.iq{--accent:#f46600}
+.iq ol{padding-left:18px;font-size:13.5px;line-height:1.35;color:#e7ebf2}
+.iq li{margin-bottom:3px;padding-left:0}
+.iq li:before{content:none;display:none}
+.kp{--accent:#4fff00}
+.kp h2{color:#4fff00}
+.flowbox{--accent:#03ffff}
+.flowbox h2{color:#03ffff}
+
+.footer{
+  flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;
+  margin-top:8px;padding-top:7px;
+  border-top:1px solid rgba(178,183,196,.16);
+  font-size:12px;color:#6f7480;
+}
+.footer .handle{font-family:'Geist Mono',monospace;color:#b2b7c4;font-size:13px}
+.footer .note{letter-spacing:.04em}
+</style></head>
+<body>
+<div class="frame">
+  <div class="accent-bar"></div>
+  <div class="header">
+  <div class="eyebrow"><span class="dot"></span>Asset Performance · Attune EAM</div>
+  <div class="product">Octave Attune EAM (formerly HxGN EAM)</div>
+  <div class="title">Integrating with Dataflow Studio <span class="badge">Cheat sheet</span></div>
+  <div class="tagline">HXGN-DFS partner, DFS Catalog endpoints, UUID tracking & Provenance Events (v12.3)</div>
+</div>
+<div class="grid">
+<style>
+/* Theme (7): Teal & Slate Corporate with rounded cards */
+body{
+  background:#eef3f6 !important;
+  color:#0f172a !important;
+}
+body::before{
+  background:
+    radial-gradient(ellipse 75% 40% at 105% -5%, rgba(13,148,136,.14), transparent 55%),
+    radial-gradient(ellipse 55% 35% at -10% 105%, rgba(15,118,110,.10), transparent 50%) !important;
+}
+body::after{
+  opacity:.18 !important;
+  background:radial-gradient(#0f766e 1px, transparent 1px) !important;
+  background-size:22px 22px !important;
+}
+.frame{padding:20px 26px 16px !important;}
+.accent-bar{
+  height:5px !important;border-radius:999px !important;margin-bottom:12px !important;
+  background:linear-gradient(90deg,#0f3d4c 0%,#0d9488 38%,#0284c7 72%,#0f766e 100%) !important;
+}
+.header{
+  background:linear-gradient(135deg,#0f3d4c 0%,#134e5e 52%,#1e293b 100%) !important;
+  border-radius:14px !important;
+  padding:16px 20px 15px !important;
+  margin-bottom:12px !important;
+  box-shadow:0 8px 22px rgba(15,23,42,.12) !important;
+}
+.eyebrow{color:#99f6e4 !important;margin-bottom:4px !important;font-size:12.5px !important;}
+.eyebrow .dot{background:#2dd4bf !important;box-shadow:0 0 8px #2dd4bf !important;}
+.product{color:#cbd5e1 !important;margin-bottom:6px !important;font-size:14px !important;font-weight:600 !important;}
+.title{color:#ffffff !important;font-size:32px !important;}
+.title .badge{
+  background:linear-gradient(90deg,#14b8a6,#0284c7) !important;
+  color:#ffffff !important;
+  box-shadow:0 2px 8px rgba(20,184,166,.35) !important;
+}
+.tagline{color:#e2e8f0 !important;font-size:14.8px !important;margin-top:6px !important;}
+
+.grid{gap:11px !important;}
+.box{
+  background:#ffffff !important;
+  border:1px solid #cbd5e1 !important;
+  border-radius:14px !important;
+  padding:11px 14px 11px 16px !important;
+  box-shadow:0 3px 10px rgba(15,23,42,.05) !important;
+  backdrop-filter:none !important;
+}
+.box::before{
+  width:5px !important;
+  border-radius:14px 0 0 14px !important;
+}
+.box h2{
+  font-size:16.8px !important;
+  margin-bottom:6px !important;
+  color:var(--accent,#0f766e) !important;
+}
+.box p,.box li{
+  font-size:14px !important;
+  line-height:1.34 !important;
+  color:#1e293b !important;
+  font-weight:480 !important;
+}
+.box b,.box strong{color:#0f172a !important;font-weight:700 !important;}
+.box li{margin-bottom:4px !important;padding-left:15px !important;}
+.box li:before{
+  width:6px !important;height:6px !important;border-radius:50% !important;
+  top:.52em !important;opacity:.95 !important;
+}
+
+.c1{--accent:#0f766e;}
+.c2{--accent:#0369a1;}
+.c3{--accent:#0d9488;}
+.c4{--accent:#1d4ed8;}
+.c5{--accent:#0f766e;}
+.c6{--accent:#b45309;}
+.c7{--accent:#4338ca;}
+.c8{--accent:#0e7490;}
+
+.code{
+  background:#f1f5f9 !important;
+  border:1px solid #cbd5e1 !important;
+  border-left:3px solid var(--accent,#0f766e) !important;
+  color:#0f172a !important;
+  font-size:12.4px !important;
+  padding:6px 9px !important;
+  margin:5px 0 6px !important;
+}
+.tbl{font-size:12.3px !important;margin-top:5px !important;border-radius:6px !important;overflow:hidden !important;}
+.tbl th,.tbl td{
+  border:1px solid #cbd5e1 !important;
+  padding:4px 6px !important;
+  color:#1e293b !important;
+  line-height:1.25 !important;
+}
+.tbl th{
+  background:#0f3d4c !important;
+  color:#ffffff !important;
+  font-weight:650 !important;
+}
+.tbl tr:nth-child(even) td{background:#f8fafc !important;}
+
+.bottom{gap:11px !important;}
+.flowbox{--accent:#0f766e !important;background:#f0fdfa !important;border-color:#99f6e4 !important;}
+.flowbox h2{color:#0f766e !important;}
+.pill{
+  background:#ffffff !important;
+  border:1.5px solid #0d9488 !important;
+  color:#0f3d4c !important;
+  font-size:12.3px !important;
+  padding:4px 8px !important;
+  border-radius:8px !important;
+  box-shadow:0 1px 3px rgba(15,23,42,.06) !important;
+}
+.arr{color:#0284c7 !important;font-size:15px !important;}
+.iq{--accent:#b45309 !important;background:#fffbeb !important;border-color:#fde68a !important;}
+.iq h2{color:#b45309 !important;}
+.iq ol{color:#1e293b !important;font-size:13.4px !important;line-height:1.36 !important;}
+.kp{--accent:#0369a1 !important;background:#f0f9ff !important;border-color:#bae6fd !important;}
+.kp h2{color:#0369a1 !important;}
+.kp li{font-size:13.4px !important;line-height:1.36 !important;}
+
+.footer{
+  margin-top:10px !important;padding-top:8px !important;
+  border-top:1px solid #cbd5e1 !important;
+  color:#475569 !important;font-size:12.5px !important;
+}
+.footer .handle{color:#0f3d4c !important;font-weight:700 !important;font-size:13.5px !important;}
+</style>
+
+<div class="box c1">
+  <h2>1. What It Is &amp; Cloud Scope</h2>
+  <ul>
+    <li><b>Dataflow Studio</b> (part of Databridge Pro, powered by <b>Apache NiFi</b>) is the graphical middleware for cloud integrations.</li>
+    <li>Dedicated partner <b>HXGN-DFS</b> — no other EAM partner can use Endpoint Catalog capabilities.</li>
+    <li><b>Hexagon Cloud only</b> — not available in Infor Cloud or On-Premise EAM deployments.</li>
+    <li>Supporting web services have <b>no external exposure</b> (strictly cloud-to-cloud, no browser path).</li>
+  </ul>
+</div>
+
+<div class="box c2">
+  <h2>2. EAM Partner &amp; Security Setup</h2>
+  <ul>
+    <li>Enable <b>HXGN-DFS</b> on Databridge Partners; <b>disable</b> both <b>INFOR-ONRAMP</b> and <b>INFOR-IMS</b>.</li>
+    <li>Set Install Parameter <b>DFSCID</b> (<i>Admin &gt; Security &gt; Install Parameters</i>) to a customer-managed ClientID string harvested by Dataflow Studio.</li>
+    <li>Enable <b>Databridge</b> during tenant provisioning (separate from Databridge Pro enablement).</li>
+    <li>Keep the <b>*</b> partner <b>Active</b> with valid Credentials (User ID &amp; Password).</li>
+  </ul>
+</div>
+
+<div class="box c3">
+  <h2>3. BOD Subscriptions (HXGN-DFS)</h2>
+  <ul>
+    <li>Pre-configured from <b>EAM 12.1 2024201</b>; enable required events on HXGN-DFS <b>Subscriptions</b> tab.</li>
+    <li>Set <b>Document Type</b> to the BOD name (e.g., <b>SyncPurchaseOrder</b> / <b>ProcessPurchaseOrder</b> for <b>ADDPO</b>).</li>
+    <li>Populate <b>Special Handling</b> (handler, version, delivery channel) by copying from <b>INFOR-ONRAMP</b> for the same Event + Document Type.</li>
+    <li>Do <b>not</b> alter Special Handling unless instructed by the EAM team.</li>
+  </ul>
+</div>
+
+<div class="box c4">
+  <h2>4. DFS Catalog Tab &amp; Delivered Records</h2>
+  <ul>
+    <li>Open <b>Databridge Partners → HXGN-DFS → DFS Catalog</b> tab to manage external delivery endpoints &amp; auth.</li>
+    <li>Core fields: <b>Endpoint ID</b> (system sequence), <b>Description</b>, <b>Active</b> checkbox.</li>
+  </ul>
+  <table class="tbl">
+    <tr><th>ID</th><th>Delivered Record</th><th>Type / Method</th><th>Processor</th></tr>
+    <tr><td><b>1</b></td><td>BOD Outbound from EAM</td><td>BOD / Outbound</td><td>BODFromEAM_V2</td></tr>
+    <tr><td><b>2</b></td><td>BOD Inbound to EAM</td><td>BOD / Inbound</td><td>BODToEAM</td></tr>
+  </table>
+  <p style="font-size:12.6px;margin-top:5px;color:#475569;">Both start inactive with null properties; Description &amp; Active are editable (or records can be deleted).</p>
+</div>
+
+<div class="box c5">
+  <h2>5. Endpoint Types (DFTP) &amp; Processors</h2>
+  <p style="margin-bottom:4px;">Picking <b>Type</b> (<b>DFTP</b>) + <b>Method</b> (<b>DMTH</b>) auto-assigns the NiFi processor &amp; reveals required properties:</p>
+  <table class="tbl">
+    <tr><th>Type (DFTP)</th><th>Methods (DMTH)</th><th>Dataflow Processor</th></tr>
+    <tr><td>AWS Kinesis (AWSK)</td><td>Put, Consume</td><td>PutKinesisStream / Consume…</td></tr>
+    <tr><td>AWS S3 (S3)</td><td>Put, Fetch, List, Delete</td><td>Put/Fetch/DeleteS3Object, ListS3</td></tr>
+    <tr><td>Azure Blob (AZBS)</td><td>Put, Fetch, List, Delete</td><td>*AzureBlobStorage_v12</td></tr>
+    <tr><td>Azure DataLake (AZDS)</td><td>Put, Fetch, List, Move, Del</td><td>*AzureDatalakeStorage</td></tr>
+    <tr><td>HTTPS (HG) / AWS GW (HAS)</td><td>HTTP Method</td><td>InvokeHTTP / InvokeAWSGatewayApi</td></tr>
+    <tr><td>SFTP (SFTP)</td><td>Fetch, Get, List, Put</td><td>Fetch/Get/List/PutSFTP</td></tr>
+  </table>
+</div>
+
+<div class="box c6">
+  <h2>6. Canvas Build, Sync &amp; Regions</h2>
+  <ul>
+    <li>Drag <b>EAM Endpoint Processor</b> icon onto canvas → shows all <b>Active</b> EAM catalog records (<b>1 added per dialog</b>).</li>
+    <li>Hover node → drag connection icon to next processor → pick routing relationship in <b>Create Connection</b>; right-click → <b>Start</b>.</li>
+    <li>Updating an EAM catalog record calls Databridge 2.0 REST API for every linked UUID:</li>
+  </ul>
+  <div class="code">Path: /processors/update-processors (syncs edits to DFS)</div>
+  <ul>
+    <li><b>Region</b> (<b>DFRG</b> entity): 23+ AWS/cloud regions; <b>US West (Oregon)</b> (<b>UWOR</b>) is system default.</li>
+  </ul>
+</div>
+
+<div class="box c7">
+  <h2>7. UUID References Pop-up</h2>
+  <ul>
+    <li>Adding an endpoint to the canvas generates a <b>UUID</b> in Dataflow Studio and sends it back to EAM.</li>
+    <li>View via <b>DFS Catalog → Actions → UUID References</b> (also shown on processor <b>Settings</b> tab in DFS).</li>
+    <li>Using the same endpoint <b>twice</b> in one flow assigns <b>two UUIDs</b> (copy on canvas or re-select).</li>
+    <li>Tracks <b>Date Created</b>, <b>Date Updated</b>, and 5 valid states:</li>
+  </ul>
+  <div class="code">Statuses: Disabled | Enabled | Invalid | Running | Stopped</div>
+</div>
+
+<div class="box c8">
+  <h2>8. Dataflow Events &amp; Payload Viewer</h2>
+  <ul>
+    <li>Open <b>Databridge Message Status → Dataflow Events</b> tab for <b>HXGN-DFS</b> messages.</li>
+    <li>EAM maps Message ID → Dataflow UUIDs via cross-reference table, calls the <b>Provenance API</b>, and shows a chronological grid grouped by UUID.</li>
+    <li>Columns: Dataflow UUID, Timestamp, <b>Event ID</b>, Provenance Event, Event Type, Component Name/Type, Flowfile ref.</li>
+    <li>Click any <b>Event ID</b> hyperlink to fetch, view, copy &amp; save payload:</li>
+  </ul>
+  <div class="code">GET /provenance-events/{id}/content/output</div>
+</div>
+
+<div class="bottom">
+  <div class="box flowbox">
+    <h2>Flow</h2>
+    <div class="flow">
+      <span class="pill">Enable HXGN-DFS &amp; DFSCID</span><span class="arr">→</span>
+      <span class="pill">Define DFS Catalog</span><span class="arr">→</span>
+      <span class="pill">Add to Canvas (UUID)</span><span class="arr">→</span>
+      <span class="pill">Connect &amp; Start</span><span class="arr">→</span>
+      <span class="pill">Dataflow Events</span>
+    </div>
+  </div>
+  <div class="box iq">
+    <h2>Consultant tips</h2>
+    <ol>
+      <li>Disable <b>INFOR-ONRAMP</b> &amp; <b>INFOR-IMS</b> when enabling <b>HXGN-DFS</b></li>
+      <li>Plan all flow steps first (dialog adds 1 processor at a time)</li>
+      <li>Verify <b>*</b> partner credentials &amp; BOD Special Handling pre-go-live</li>
+    </ol>
+  </div>
+  <div class="box kp">
+    <h2>Key points</h2>
+    <ul>
+      <li>Hexagon Cloud only; zero external WS exposure</li>
+      <li>Catalog edits auto-sync to every linked UUID</li>
+      <li>Event ID click = live flowfile payload viewer</li>
+    </ul>
+  </div>
+</div>
+
+</div>
+  <div class="footer">
+    <span class="note">Not affiliated with Octave · educational summary</span>
+    <span class="handle">Rahul Kumar</span>
+  </div>
+</div>
+</body></html>
