@@ -1,0 +1,469 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><style>/* Octave Attune EAM LinkedIn cheat-sheet theme
+   Colours from octave.com CSS tokens (--oct-*), Nov 2026.
+   Fonts: Inter / Geist Mono stand in for proprietary Octave Sans / Display.
+   Do NOT embed the Octave logo (trademark). */
+
+@font-face{font-family:'Inter';src:url('file:///usr/share/fonts/truetype/sand-box/google/Inter/Inter-VariableFont_opsz,wght.ttf');font-weight:100 900;font-style:normal}
+@font-face{font-family:'Geist Mono';src:url('file:///usr/share/fonts/truetype/sand-box/google/Geist Mono/GeistMono-VariableFont_wght.ttf');font-weight:100 900;font-style:normal}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:1080px;height:1620px;overflow:hidden}
+body{
+  font-family:'Inter',system-ui,sans-serif;
+  background:#1a1a1f;
+  color:#e7ebf2;
+  position:relative;
+}
+/* subtle orbit / wireframe feel — no logo */
+body::before{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:
+    radial-gradient(ellipse 80% 50% at 110% -10%, rgba(0,0,255,.18), transparent 55%),
+    radial-gradient(ellipse 60% 40% at -15% 110%, rgba(244,102,0,.14), transparent 50%),
+    radial-gradient(ellipse 50% 35% at 90% 90%, rgba(255,0,199,.10), transparent 55%);
+}
+body::after{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:0;opacity:.35;
+  background:
+    repeating-linear-gradient(115deg, transparent 0 46px, rgba(178,183,196,.04) 46px 47px);
+}
+
+.frame{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;padding:18px 24px 14px}
+.accent-bar{
+  height:4px;border-radius:2px;margin-bottom:10px;flex:0 0 auto;
+  background:linear-gradient(90deg,#0000ff 0%,#03ffff 22%,#f46600 48%,#ff00c7 74%,#9933ff 100%);
+}
+
+.header{flex:0 0 auto;margin-bottom:8px}
+.eyebrow{
+  display:flex;align-items:center;gap:10px;margin-bottom:6px;
+  font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:#b2b7c4;font-weight:600;
+}
+.eyebrow .dot{width:6px;height:6px;border-radius:50%;background:#03ffff;box-shadow:0 0 8px #03ffff}
+.product{
+  font-size:14px;color:#6f7480;font-weight:500;letter-spacing:.02em;margin-bottom:8px;
+}
+.title{
+  font-size:32px;font-weight:700;color:#fff;letter-spacing:-.02em;line-height:1.15;
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+}
+.title .badge{
+  font-size:12px;font-weight:700;letter-spacing:.14em;
+  background:linear-gradient(90deg,#0000ff,#03ffff);
+  color:#fff;padding:5px 10px;border-radius:999px;text-transform:uppercase;
+}
+.tagline{font-size:15px;color:#b2b7c4;margin-top:6px;line-height:1.35;font-weight:450}
+
+.grid{
+  flex:1 1 auto;min-height:0;
+  display:grid;grid-template-columns:1fr 1fr;gap:9px;align-content:stretch;
+}
+.box{
+  background:rgba(62,64,71,.55);
+  border:1px solid rgba(178,183,196,.18);
+  border-radius:10px;
+  padding:9px 11px;
+  position:relative;
+  overflow:hidden;
+  backdrop-filter:blur(2px);
+}
+.box::before{
+  content:'';position:absolute;left:0;top:0;bottom:0;width:3px;
+  background:var(--accent,#03ffff);
+}
+.box h2{
+  font-size:17px;font-weight:700;color:var(--accent,#03ffff);
+  margin-bottom:5px;line-height:1.2;letter-spacing:-.01em;
+}
+.box p,.box li{font-size:14.2px;line-height:1.30;color:#e7ebf2;font-weight:450}
+.box ul{list-style:none;padding:0}
+.box li{padding-left:14px;position:relative;margin-bottom:3px}
+.box li:before{
+  content:'';position:absolute;left:0;top:.55em;width:6px;height:6px;border-radius:1px;
+  background:var(--accent,#03ffff);opacity:.85;
+}
+.box b,.box strong{color:#fff;font-weight:650}
+
+/* accent cycle for numbered sections */
+.c1{--accent:#03ffff}.c2{--accent:#f46600}.c3{--accent:#7890ee}
+.c4{--accent:#4fff00}.c5{--accent:#ff00c7}.c6{--accent:#fff500}
+.c7{--accent:#03ffff}.c8{--accent:#9933ff}.c9{--accent:#f46600}.c10{--accent:#1e88e5}
+
+.code{
+  font-family:'Geist Mono',ui-monospace,monospace;
+  font-size:12.5px;line-height:1.4;color:#e7ebf2;
+  background:rgba(26,26,31,.75);
+  border:1px dashed rgba(178,183,196,.28);
+  border-radius:6px;padding:6px 8px;margin:4px 0 6px;
+  white-space:pre-wrap;word-break:break-word;
+}
+.tbl{width:100%;border-collapse:collapse;font-size:12.5px;margin-top:4px}
+.tbl th,.tbl td{
+  border:1px solid rgba(178,183,196,.22);
+  padding:3px 6px;text-align:left;color:#e7ebf2;
+}
+.tbl th{
+  background:rgba(0,0,255,.22);color:#fff;font-weight:650;
+}
+.flow{display:flex;align-items:center;gap:5px;flex-wrap:wrap;margin-top:4px;row-gap:6px}
+.pill{
+  background:rgba(0,0,255,.18);
+  border:1px solid rgba(3,255,255,.35);
+  border-radius:6px;padding:4px 8px;
+  font-size:12.5px;color:#03ffff;font-weight:650;
+}
+.arr{color:#f46600;font-size:14px;font-weight:700}
+
+.bottom{
+  grid-column:1/-1;
+  display:grid;grid-template-columns:1.15fr 1.05fr .9fr;gap:10px;
+}
+.bottom .box{min-height:0}
+.iq h2{color:#f46600}
+.iq{--accent:#f46600}
+.iq ol{padding-left:18px;font-size:13.5px;line-height:1.35;color:#e7ebf2}
+.iq li{margin-bottom:3px;padding-left:0}
+.iq li:before{content:none;display:none}
+.kp{--accent:#4fff00}
+.kp h2{color:#4fff00}
+.flowbox{--accent:#03ffff}
+.flowbox h2{color:#03ffff}
+
+.footer{
+  flex:0 0 auto;display:flex;justify-content:space-between;align-items:center;
+  margin-top:8px;padding-top:7px;
+  border-top:1px solid rgba(178,183,196,.16);
+  font-size:12px;color:#6f7480;
+}
+.footer .handle{font-family:'Geist Mono',monospace;color:#b2b7c4;font-size:13px}
+.footer .note{letter-spacing:.04em}
+</style></head>
+<body>
+<div class="frame">
+  <div class="accent-bar"></div>
+  <div class="header">
+  <div class="eyebrow"><span class="dot"></span>Asset Performance · Attune EAM</div>
+  <div class="product">Octave Attune EAM (formerly HxGN EAM)</div>
+  <div class="title">Supervisor Dispatch Overview (WSSPDO) <span class="badge">Cheat sheet</span></div>
+  <div class="tagline">Monitor dispatched crews, live mobile breadcrumbs, dispatch feedback & shift timelines on Google Maps.</div>
+</div>
+<div class="grid">
+<style>
+/* Theme (8): High-Contrast Black & Yellow with Bold Headers */
+body{
+  background:#0d0f12 !important;
+  color:#f1f5f9 !important;
+  font-family:'Inter',system-ui,sans-serif !important;
+}
+body::before{
+  background:
+    radial-gradient(ellipse 75% 40% at 100% 0%, rgba(250,204,21,.13), transparent 55%),
+    radial-gradient(ellipse 60% 35% at 0% 100%, rgba(234,179,8,.10), transparent 50%) !important;
+}
+body::after{
+  opacity:.18 !important;
+  background:
+    repeating-linear-gradient(135deg, transparent 0 38px, rgba(250,204,21,.05) 38px 39px) !important;
+}
+.frame{padding:18px 24px 14px !important;}
+.accent-bar{
+  height:6px !important;border-radius:3px !important;margin-bottom:11px !important;
+  background:linear-gradient(90deg,#facc15 0%,#f59e0b 45%,#fde047 80%,#facc15 100%) !important;
+}
+.header{
+  background:#15181e !important;
+  border:1.5px solid #facc15 !important;
+  border-left:8px solid #facc15 !important;
+  border-radius:10px !important;
+  padding:14px 18px 13px !important;
+  margin-bottom:11px !important;
+  box-shadow:0 6px 20px rgba(0,0,0,.45) !important;
+}
+.eyebrow{color:#fde047 !important;font-size:12.5px !important;letter-spacing:.14em !important;margin-bottom:4px !important;}
+.eyebrow .dot{background:#facc15 !important;box-shadow:0 0 8px #facc15 !important;}
+.product{color:#cbd5e1 !important;font-size:13.5px !important;font-weight:600 !important;margin-bottom:5px !important;}
+.title{color:#ffffff !important;font-size:31px !important;font-weight:800 !important;letter-spacing:-.02em !important;}
+.title .badge{
+  background:#facc15 !important;
+  color:#0d0f12 !important;
+  font-weight:800 !important;
+  font-size:12px !important;
+  letter-spacing:.14em !important;
+  padding:5px 11px !important;
+  border-radius:6px !important;
+}
+.tagline{color:#e2e8f0 !important;font-size:13.5px !important;margin-top:5px !important;}
+
+.grid{gap:10px !important;}
+.box{
+  background:#161920 !important;
+  border:1px solid #2b303b !important;
+  border-top:3px solid #facc15 !important;
+  border-radius:9px !important;
+  padding:11px 13px !important;
+  box-shadow:0 4px 14px rgba(0,0,0,.35) !important;
+}
+.box h3{
+  color:#facc15 !important;
+  font-size:14.5px !important;
+  font-weight:800 !important;
+  letter-spacing:.01em !important;
+  margin-bottom:7px !important;
+  display:flex !important;
+  align-items:center !important;
+  gap:8px !important;
+  border-bottom:1px solid #262b36 !important;
+  padding-bottom:5px !important;
+}
+.box h3 .num{
+  background:#facc15 !important;
+  color:#0d0f12 !important;
+  font-weight:800 !important;
+  font-size:12px !important;
+  width:22px !important;height:22px !important;
+  border-radius:5px !important;
+  display:inline-flex !important;align-items:center !important;justify-content:center !important;
+  flex:0 0 auto !important;
+}
+.box::before{background:#facc15 !important;width:4px !important;}
+.box.c2::before, .box.c4::before, .box.c6::before, .box.c8::before{background:#f59e0b !important;}
+.bottom .box::before{background:#fde047 !important;}
+.box.c2 h3 .num, .box.c6 h3 .num{background:#fbbf24 !important;}
+.box.c3 h3 .num, .box.c7 h3 .num{background:#fde047 !important;}
+.box.c4 h3 .num, .box.c8 h3 .num{background:#f59e0b !important;}
+
+.box ul{margin:0 !important;padding-left:0 !important;list-style:none !important;}
+.box li{
+  color:#e2e8f0 !important;
+  font-size:13.2px !important;
+  line-height:1.42 !important;
+  margin-bottom:4.5px !important;
+  padding-left:13px !important;
+  position:relative !important;
+}
+.box li::before{
+  content:'▸' !important;
+  position:absolute !important;left:0 !important;top:0 !important;
+  color:#facc15 !important;font-weight:700 !important;
+  background:none !important;width:auto !important;height:auto !important;
+}
+.box li strong{color:#ffffff !important;font-weight:700 !important;}
+
+.code{
+  background:#0a0c0f !important;
+  border:1px solid #333947 !important;
+  border-left:3px solid #facc15 !important;
+  color:#fef08a !important;
+  font-family:'Geist Mono','JetBrains Mono',monospace !important;
+  font-size:12px !important;
+  line-height:1.45 !important;
+  padding:6px 9px !important;
+  border-radius:6px !important;
+  margin:5px 0 !important;
+  white-space:pre !important;
+}
+code{
+  background:#232833 !important;
+  color:#fde047 !important;
+  padding:1px 4px !important;
+  border-radius:4px !important;
+  font-family:'Geist Mono','JetBrains Mono',monospace !important;
+  font-size:11.5px !important;
+}
+
+.tbl{
+  width:100% !important;
+  border-collapse:collapse !important;
+  margin-top:4px !important;
+  font-size:12.2px !important;
+}
+.tbl th{
+  background:#232833 !important;
+  color:#facc15 !important;
+  font-weight:700 !important;
+  text-align:left !important;
+  padding:4px 6px !important;
+  border:1px solid #333947 !important;
+}
+.tbl td{
+  color:#e2e8f0 !important;
+  padding:3.8px 6px !important;
+  border:1px solid #2b303b !important;
+  line-height:1.32 !important;
+}
+.tbl tr:nth-child(even) td{background:#1c2029 !important;}
+
+.bottom{
+  grid-column:1 / -1 !important;
+  display:grid !important;
+  grid-template-columns:1.05fr 1fr 0.95fr !important;
+  gap:10px !important;
+}
+.bottom .box{
+  border-top:3px solid #f59e0b !important;
+  background:#14171d !important;
+}
+.flow{display:flex !important;flex-wrap:wrap !important;align-items:center !important;gap:5px !important;margin-top:4px !important;}
+.pill{
+  background:#232833 !important;
+  border:1px solid #facc15 !important;
+  color:#fef08a !important;
+  font-size:11.5px !important;
+  font-weight:700 !important;
+  padding:4px 8px !important;
+  border-radius:6px !important;
+}
+.arr{color:#facc15 !important;font-weight:800 !important;font-size:13px !important;}
+
+.footer{
+  margin-top:9px !important;
+  padding-top:7px !important;
+  border-top:1px solid #2b303b !important;
+  color:#94a3b8 !important;
+  font-size:12px !important;
+}
+.footer .handle{
+  color:#facc15 !important;
+  font-weight:800 !important;
+  font-size:13px !important;
+}
+</style>
+
+<div class="box c1">
+  <h3><span class="num">1</span> What WSSPDO Does (View-Only Monitor)</h3>
+  <ul>
+    <li><strong>Google Maps live overview</strong> for field supervisors to track dispatched crews, employees &amp; WO activities.</li>
+    <li>Shows <strong>dispatch sequence</strong>, live crew locations, running timers &amp; <strong>Early / On-Time / Late</strong> feedback.</li>
+    <li><strong>Strictly view-only:</strong> cannot create, edit, or reassign dispatches here — use <strong>GIS Map WO Dispatching</strong> (no ESRI license needed).</li>
+    <li><strong>Prerequisites:</strong> Google Maps license; <strong>Digital Work</strong> for feedback &amp; travel timers; mobile breadcrumbs for live pins.</li>
+  </ul>
+</div>
+
+<div class="box c2">
+  <h3><span class="num">2</span> Menu &amp; Install Parameters Setup</h3>
+  <ul>
+    <li>Add <code>WSSPDO</code> via <strong>User Groups → Menus</strong> (not delivered in the default R5 menu).</li>
+    <li>Log out &amp; back in after changing Install Parameters.</li>
+  </ul>
+  <table class="tbl">
+    <thead><tr><th>Parameter</th><th>Req</th><th>Purpose / Valid Values</th></tr></thead>
+    <tbody>
+      <tr><td><code>GMAPIKEY</code></td><td>Yes</td><td>Google Cloud API Key (encrypted on save)</td></tr>
+      <tr><td><code>GMAPID</code></td><td>Yes</td><td>Map ID (<code>Type = JavaScript</code>, Vector/Raster; encrypted)</td></tr>
+      <tr><td><code>GMAPTYPE</code></td><td>No</td><td><code>Map</code> (default), <code>Satellite</code>, <code>Terrain</code>, <code>Labels</code></td></tr>
+      <tr><td><code>GMAPCOOR</code></td><td>Yes</td><td>Initial center <code>&lt;lat&gt;, &lt;lng&gt;</code> when map opens</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="box c3">
+  <h3><span class="num">3</span> Supervisor, Crew &amp; Shift Eligibility</h3>
+  <ul>
+    <li>Logged-in user <strong>MUST</strong> match <code>Associated User</code> on a Supervisor record — otherwise <strong>WSSPDO will not load</strong>.</li>
+    <li>Crews/employees appear only if: <strong>Supervisor</strong> matches, Org matches <code>WO Org.</code> (or common), has <code>Associated User</code>, and active on a <strong>Shift</strong> for system date.</li>
+    <li><strong>Crews:</strong> ≥1 member needs <code>Determines Crew Location for Dispatching</code> checked + linked user (avoid checking multiple).</li>
+    <li>Crew members show individually <strong>only</strong> if dispatched to ≥1 individual WO activity.</li>
+  </ul>
+</div>
+
+<div class="box c4">
+  <h3><span class="num">4</span> WO Activity Filter &amp; Coordinates</h3>
+  <ul>
+    <li>WO must match <code>WO Org.</code>, system status <code>&lt;&gt;</code> Awaiting Release / Completed, Activity &amp; Dispatch <code>Completed = unchecked</code>, Assignment Status <code>&lt;&gt; ACTDISCP</code>.</li>
+    <li>Equipment <strong>must</strong> have valid coordinates or the WO pin will not render:</li>
+  </ul>
+  <div class="code">X Location = Longitude  (e.g. -77.03651)
+Y Location = Latitude   (e.g.  38.89786)</div>
+  <ul>
+    <li><code>Shift</code> parameter filters the crew list, which in turn determines which WO pins display.</li>
+  </ul>
+</div>
+
+<div class="box c5">
+  <h3><span class="num">5</span> Map Icons, Badge Priority &amp; Colors</h3>
+  <ul>
+    <li><strong>Crew / Employee:</strong> circle icon from latest breadcrumb in <code>R5MOBILELBSDATA</code> (default Red <code>FF0000</code>).</li>
+    <li><strong>WO Activity:</strong> inverted tear-drop in the dispatched crew's color (<code>Assign Display Color</code> persists per supervisor).</li>
+    <li><strong>Pin badge priority</strong> (single badge to avoid clutter):</li>
+  </ul>
+  <div class="code">1. Feedback  &gt;  2. Activity Started (Timer)  &gt;  3. Sequence</div>
+  <ul>
+    <li>Multi-crew WO uses earliest dispatched crew color; map does <strong>not</strong> auto-refresh (refresh manually).</li>
+  </ul>
+</div>
+
+<div class="box c6">
+  <h3><span class="num">6</span> View WO Activities &amp; Feedback Pop-ups</h3>
+  <ul>
+    <li>Right-click crew → <strong>View WO Activities</strong>: <strong>non-modal</strong> pop-up that stays open &amp; auto-refreshes when you click another crew.</li>
+    <li>Shows <code>Activity Started</code>, <code>Dispatch Feedback Available</code> &amp; <code>Dispatch Status</code> (<code>On-Time</code>, <code>Early</code>, <code>Late</code>).</li>
+    <li><strong>View Dispatch Feedback</strong> shows original vs updated ETA, notes, and source (manual vs notification).</li>
+    <li>Selecting a crew in the list does <strong>not</strong> filter the map — all listed crews' WOs stay visible.</li>
+  </ul>
+</div>
+
+<div class="box c7">
+  <h3><span class="num">7</span> Timeline Panel &amp; Overflow Logic</h3>
+  <ul>
+    <li>Displays <strong>24h today + ≥8h next day</strong> (15-min ticks); white = shift hours, gray = outside shift; defaults to current time.</li>
+    <li>Widget width ignores Hours Remaining &amp; feedback:</li>
+  </ul>
+  <div class="code">Timeline Hrs = round(Est. Hours / (People Req × Duration), 2)</div>
+  <ul>
+    <li>Travel gaps &amp; distance (<code>CODSTUOM</code>) come from <strong>Constraint Optimizer</strong>; manual dispatches have <code>null</code> travel (flush).</li>
+    <li>Flags overloaded crews past shift end; today's completed WOs appear in gray (<code>808080</code>). <strong>No web service</strong> for WSSPDO.</li>
+  </ul>
+</div>
+
+<div class="box c8">
+  <h3><span class="num">8</span> Screen Sections &amp; Pop-ups Reference</h3>
+  <table class="tbl">
+    <thead><tr><th>Section / Pop-up</th><th>Key Behavior</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Parameters</strong></td><td><code>WO Org.</code> (req), <code>Shift</code> (opt), Completed WO Color</td></tr>
+      <tr><td><strong>Crews &amp; Employees</strong></td><td>Shift-active resources + color icon + right-click menu</td></tr>
+      <tr><td><strong>Map Area</strong></td><td>Pan/zoom/full-screen, basemap toggle, pin hover tips</td></tr>
+      <tr><td><strong>Assign Display Color</strong></td><td>Palette hex/picker; colors crew + all their WO pins</td></tr>
+      <tr><td><strong>View WO Activities</strong></td><td>View-only non-modal list + Dispatch Feedback drill-down</td></tr>
+      <tr><td><strong>Timeline Panel</strong></td><td>Shift fit, travel gaps, overflow flags, Map return icon</td></tr>
+    </tbody>
+  </table>
+</div>
+
+<div class="bottom">
+  <div class="box flowbox">
+    <h3><span class="num">→</span> End-to-End Flow</h3>
+    <div class="flow">
+      <span class="pill">Set GMAP* Params</span><span class="arr">→</span>
+      <span class="pill">Link Supervisor &amp; Shifts</span><span class="arr">→</span>
+      <span class="pill">Dispatch WOs</span><span class="arr">→</span>
+      <span class="pill">Breadcrumbs &amp; Digital Work</span><span class="arr">→</span>
+      <span class="pill">Monitor Map &amp; Timeline</span>
+    </div>
+  </div>
+  <div class="box iq">
+    <h3><span class="num">★</span> Consultant Tips</h3>
+    <ul>
+      <li>Check <code>X = Long</code> / <code>Y = Lat</code> — swapping them drops pins in the wrong hemisphere.</li>
+      <li>Check <code>Determines Crew Location</code> on only <strong>one</strong> crew member.</li>
+      <li>Leave <code>Color Indicator</code> at the end of the Dataspy; it always renders.</li>
+    </ul>
+  </div>
+  <div class="box kp">
+    <h3><span class="num">!</span> Key Points</h3>
+    <ul>
+      <li>View-only screen; no ESRI GIS license and no web service.</li>
+      <li>Completed WOs leave the map but stay on the Timeline (gray).</li>
+      <li>Breadcrumbs live in <code>R5MOBILELBSDATA</code>; refresh map manually.</li>
+    </ul>
+  </div>
+</div>
+
+</div>
+  <div class="footer">
+    <span class="note">Not affiliated with Octave · educational summary</span>
+    <span class="handle">Rahul Kumar</span>
+  </div>
+</div>
+</body></html>
